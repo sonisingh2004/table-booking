@@ -146,7 +146,7 @@ export default function StayExperienceSection() {
                 src={heritageSculpture}
                 alt="Carved stone heritage sculpture at Shakti Heritage Inn"
                 loading="lazy"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover scale-[1.28] origin-[66%_48%]"
               />
             </div>
           </div>

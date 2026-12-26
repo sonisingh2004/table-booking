@@ -44,7 +44,7 @@ export default function AboutPage() {
                     src={introduction.image}
                     alt={introduction.imageAlt}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover scale-[1.28] origin-[66%_48%]"
                   />
                 </div>
                 <div
@@ -62,7 +62,7 @@ export default function AboutPage() {
               >
                 <span
                   aria-hidden="true"
-                  className="font-serif text-7xl sm:text-8xl text-[#D7B77C]/30 leading-none select-none block mb-2"
+                  className="font-serif text-7xl sm:text-8xl text-[#C66B4E]/35 leading-none select-none block mb-2"
                 >
                   01
                 </span>
@@ -73,7 +73,7 @@ export default function AboutPage() {
                   {introduction.heading}
                 </h2>
                 <div className="w-16 h-[2px] bg-[#D7B77C] mb-7" aria-hidden="true" />
-                <div className="space-y-5 text-base sm:text-lg text-[#77716C] leading-relaxed">
+                <div className="space-y-5 text-base sm:text-lg text-[#4F4844] leading-relaxed">
                   {introduction.paragraphs.map((text, idx) => (
                     <p key={idx}>{text}</p>
                   ))}
@@ -159,7 +159,7 @@ export default function AboutPage() {
                   {atmosphere.heading}
                 </h2>
               </div>
-              <p className="lg:col-span-5 text-base text-[#77716C] leading-relaxed">
+              <p className="lg:col-span-5 text-base text-[#4F4844] leading-relaxed">
                 {atmosphere.description}
               </p>
             </motion.div>

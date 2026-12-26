@@ -48,7 +48,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/about" className="hover:text-[#C66B4E] transition-colors">
-                  About
+                  Our Story
                 </Link>
               </li>
               <li>
@@ -128,7 +128,7 @@ export default function Footer() {
                 </div>
               )}
               {!phone && !email && (
-                <p className="text-xs text-[#77716C] italic pt-1">
+                <p className="text-xs text-[#F8F5EF]/65 italic pt-1">
                   Telephone, email, and social links will be updated once
                   verified details are provided.
                 </p>
@@ -138,7 +138,7 @@ export default function Footer() {
         </div>
 
         {/* Champagne Divider & Bottom Bar */}
-        <div className="pt-8 border-t border-[#D7B77C]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#77716C]">
+        <div className="pt-8 border-t border-[#D7B77C]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F8F5EF]/65">
           <p>
             &copy; {CURRENT_YEAR} {BRAND.name}. All rights reserved.
           </p>

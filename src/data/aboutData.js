@@ -1,7 +1,7 @@
 import exterior from '../assets/images/real/exterior.jpg';
-import lobbyLounge from '../assets/images/real/lobby-lounge.jpg';
-import restaurantMain from '../assets/images/real/restaurant-main.jpg';
-import diningBanquet from '../assets/images/real/dining-banquet.jpg';
+import lobbyWide from '../assets/images/real/lobby-wide.jpg';
+import reception from '../assets/images/real/reception.jpg';
+import restaurantWindow from '../assets/images/real/restaurant-window.jpg';
 import heritageSculpture from '../assets/images/real/heritage-sculpture.jpg';
 
 export const ABOUT_PAGE_CONTENT = {
@@ -53,14 +53,14 @@ export const ABOUT_PAGE_CONTENT = {
     heading: 'An Atmosphere Made for Togetherness.',
     description:
       'From our marble-floored lobby lounge to the warm wooden ceiling of Shakti Swaad and our celebration dining hall, every corner is designed for comfort.',
-    wideImage: lobbyLounge,
+    wideImage: lobbyWide,
     wideAlt:
-      'Lobby lounge with wood display niches, chandelier, and marble flooring at Shakti Heritage Inn',
-    portraitImage: restaurantMain,
+      'Marble-floored waiting lounge and vertical wall lighting at Shakti Heritage Inn',
+    portraitImage: reception,
     portraitAlt:
-      'Shakti Swaad Multi-Cuisine Restaurant dining room at Shakti Heritage Inn',
-    secondaryImage: diningBanquet,
+      'Backlit Shakti reception desk with warm wooden paneling',
+    secondaryImage: restaurantWindow,
     secondaryAlt:
-      'Spacious celebration and group dining hall at Shakti Heritage Inn',
+      'Intimate window-side table setting with olive pendant lamp at Shakti Swaad',
   },
 };

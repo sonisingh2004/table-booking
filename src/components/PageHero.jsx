@@ -21,7 +21,7 @@ export default function PageHero({
   return (
     <section
       ref={heroRef}
-      className={`relative min-h-[48vh] sm:min-h-[56vh] flex items-end overflow-hidden ${bgClass} pt-32 pb-16 sm:pb-20`}
+      className={`relative min-h-[56vh] sm:min-h-[64vh] flex items-end overflow-hidden ${bgClass} pt-32 pb-16 sm:pb-24`}
     >
       {image && (
         <motion.div
@@ -33,18 +33,18 @@ export default function PageHero({
           <img
             src={image}
             alt={imageAlt || heading}
-            className="w-full h-full object-cover object-center opacity-45"
+            className="w-full h-full object-cover object-[center_40%] opacity-60"
           />
         </motion.div>
       )}
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-10 bg-gradient-to-r from-[#241B1A]/90 via-[#241B1A]/65 to-[#241B1A]/35"
+        className="absolute inset-0 z-10 bg-gradient-to-r from-[#241B1A]/85 via-[#241B1A]/45 to-[#241B1A]/20"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-10 bg-gradient-to-t from-[#241B1A] via-transparent to-[#241B1A]/45"
+        className="absolute inset-0 z-10 bg-gradient-to-t from-[#241B1A] via-transparent to-[#241B1A]/35"
       />
 
       <motion.div

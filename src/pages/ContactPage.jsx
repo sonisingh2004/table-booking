@@ -111,11 +111,11 @@ export default function ContactPage() {
                   )}
                 </div>
 
-                {/* Contact Actions */}
-                <div className="pt-2 flex flex-wrap gap-3.5">
+                {/* Contact Actions — Balanced 2x2 Grid */}
+                <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-lg">
                   <Link
                     to="/reservation"
-                    className="group inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#C66B4E] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#241B1A] transition-colors"
+                    className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#C66B4E] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#241B1A] transition-colors"
                   >
                     <span>Reserve a Table</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -123,7 +123,7 @@ export default function ContactPage() {
 
                   <Link
                     to="/hotel-booking"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#241B1A] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#C66B4E] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#241B1A] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#C66B4E] transition-colors"
                   >
                     <span>Book a Room</span>
                   </Link>
@@ -131,7 +131,7 @@ export default function ContactPage() {
                   {phone && (
                     <a
                       href={`tel:${phone}`}
-                      className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#241B1A]/30 text-xs uppercase tracking-[0.2em] font-semibold text-[#241B1A] hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#241B1A]/30 text-xs uppercase tracking-[0.2em] font-semibold text-[#241B1A] hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors"
                     >
                       <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Call Us</span>
@@ -143,7 +143,7 @@ export default function ContactPage() {
                       href={mapsDirectionsUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#241B1A]/30 text-xs uppercase tracking-[0.2em] font-semibold text-[#241B1A] hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#241B1A]/30 text-xs uppercase tracking-[0.2em] font-semibold text-[#241B1A] hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors"
                     >
                       <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Get Directions</span>
@@ -160,7 +160,7 @@ export default function ContactPage() {
                 transition={{ duration: 0.75, delay: 0.1 }}
                 className="lg:col-span-5"
               >
-                <div className="bg-[#241B1A] text-[#F8F5EF] p-8 sm:p-10 border border-[#D7B77C]/30 shadow-xl">
+                <div className="bg-[#241B1A] text-[#F8F5EF] p-8 sm:p-10 border border-[#D7B77C]/35 shadow-[0_12px_36px_rgba(36,27,26,0.08)]">
                   <div className="flex items-center gap-3 mb-4">
                     <Clock className="w-5 h-5 text-[#C66B4E]" aria-hidden="true" />
                     <p className="text-xs uppercase tracking-[0.24em] text-[#D7B77C] font-medium">
@@ -183,7 +183,7 @@ export default function ContactPage() {
                     ))}
                   </dl>
 
-                  <p className="mt-6 pt-5 border-t border-[#D7B77C]/20 text-xs text-[#77716C] leading-relaxed">
+                  <p className="mt-6 pt-5 border-t border-[#D7B77C]/20 text-xs text-[#F8F5EF]/65 leading-relaxed">
                     {hoursNote}
                   </p>
                 </div>
