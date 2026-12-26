@@ -1,25 +1,25 @@
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
-import AboutSection from '../components/AboutSection';
-import SignatureDishes from '../components/SignatureDishes';
-import DiningExperience from '../components/DiningExperience';
+import HotelBookingIntro from '../components/HotelBookingIntro';
+import StayExperienceSection from '../components/StayExperienceSection';
+import RestaurantExperienceSection from '../components/RestaurantExperienceSection';
+import ExperiencesAmenitiesSection from '../components/ExperiencesAmenitiesSection';
 import GalleryPreview from '../components/GalleryPreview';
-import Testimonials from '../components/Testimonials';
-import ReservationCTA from '../components/ReservationCTA';
+import LocationContactSection from '../components/LocationContactSection';
 import Footer from '../components/Footer';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E7] text-[#211B1B]">
+    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#241B1A]">
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <AboutSection />
-        <SignatureDishes />
-        <DiningExperience />
+        <HotelBookingIntro />
+        <StayExperienceSection />
+        <RestaurantExperienceSection />
+        <ExperiencesAmenitiesSection />
         <GalleryPreview />
-        <Testimonials />
-        <ReservationCTA />
+        <LocationContactSection />
       </main>
       <Footer />
     </div>

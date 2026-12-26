@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { UtensilsCrossed } from 'lucide-react';
 import Navbar from '../components/Navbar';
@@ -26,8 +26,18 @@ const FLOW_STEPS = [
 ];
 
 export default function HotelBookingPage() {
-  const [bookingData, setBookingData] = useState(INITIAL_HOTEL_BOOKING);
-  const [hasSearched, setHasSearched] = useState(false);
+  const location = useLocation();
+  const prefill = location.state || {};
+  const [bookingData, setBookingData] = useState(() => ({
+    ...INITIAL_HOTEL_BOOKING,
+    ...(prefill.checkIn ? { checkIn: prefill.checkIn } : {}),
+    ...(prefill.checkOut ? { checkOut: prefill.checkOut } : {}),
+    ...(prefill.adults ? { adults: prefill.adults } : {}),
+    ...(prefill.numberOfRooms ? { numberOfRooms: prefill.numberOfRooms } : {}),
+  }));
+  const [hasSearched, setHasSearched] = useState(
+    Boolean(prefill.checkIn && prefill.checkOut)
+  );
   const [activeCategory, setActiveCategory] = useState('All');
   const [view, setView] = useState('search'); // 'search' | 'details' | 'guest' | 'review' | 'success'
   const contentRef = useRef(null);

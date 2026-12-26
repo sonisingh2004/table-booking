@@ -29,15 +29,15 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: 'AN EXPERIENCE BEYOND DINING',
-  headline: 'Where Heritage Meets the Art of Dining.',
+  eyebrow: 'BHUBANESWAR, ODISHA • BOUTIQUE STAY & DINING',
+  headline: 'Where Warmth, Craft & Hospitality Come Together.',
   description:
-    'Discover exceptional flavours, thoughtful hospitality and memorable moments at Shakti Heritage Inn, Bhubaneswar.',
-  primaryCta: 'Explore Our Menu',
+    'Discover restful boutique stays and contemporary Indian dining at Shakti Heritage Inn, Bhubaneswar.',
+  primaryCta: 'Explore Rooms',
   secondaryCta: 'Reserve a Table',
   image: heroInterior,
   imageAlt:
-    'Warmly lit contemporary dining room at Shakti Heritage Inn featuring dark wood, brass accents, and candlelit tables',
+    'Warmly lit contemporary interior at Shakti Heritage Inn featuring dark wood, brass accents, and candlelit tables',
 };
 
 export const ABOUT_CONTENT = {
