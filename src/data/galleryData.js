@@ -120,7 +120,7 @@ export const GALLERY_ITEMS = [
   },
   {
     id: 'g-12',
-    title: 'Culinary Craft (Sample)',
+    title: 'Culinary Craft',
     category: 'Food & Presentation',
     image: dish1,
     alt: 'Slow-cooked saffron curry in a hammered copper bowl',
@@ -128,7 +128,7 @@ export const GALLERY_ITEMS = [
   },
   {
     id: 'g-13',
-    title: 'Tandoori Selection (Sample)',
+    title: 'Tandoori Selection',
     category: 'Food & Presentation',
     image: dish2,
     alt: 'Charred tandoori skewers plated on matte charcoal ceramic',

@@ -32,7 +32,7 @@ export default function RoomCard({ room, onSelect }) {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#211B1B]/80 pb-5 border-b border-[#B99A62]/20">
             <span className="inline-flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5 text-[#B99A62]" aria-hidden="true" />
-              Up to {room.maxGuests} Guests (Sample)
+              Up to {room.maxGuests} Guests
             </span>
             {room.roomSize && <span>{room.roomSize}</span>}
             {room.pricePerNight !== null && (

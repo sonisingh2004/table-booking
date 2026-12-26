@@ -46,7 +46,7 @@ test('formatHotelWhatsAppMessage formats stay details, nights, and optional requ
       mobile: '+91 9876543210',
       specialRequests: '',
     },
-    { name: 'Heritage Classic Room (Sample)' }
+    { name: 'Heritage Classic Room' }
   );
 
   assert.match(msg, /\*STAY DETAILS\*/);

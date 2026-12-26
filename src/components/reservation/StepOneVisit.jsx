@@ -221,7 +221,7 @@ export default function StepOneVisit({ data, onChange, onNext }) {
           {/* Lunch Slots */}
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#77716C] font-medium mb-3">
-              Lunch Seating (Sample)
+              Lunch Seating
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
               {SAMPLE_TIME_SLOTS.lunch.map((slot) => {
@@ -248,7 +248,7 @@ export default function StepOneVisit({ data, onChange, onNext }) {
           {/* Dinner Slots */}
           <div className="pt-4 border-t border-[#B99A62]/20">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#77716C] font-medium mb-3">
-              Dinner Seating (Sample)
+              Dinner Seating
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
               {SAMPLE_TIME_SLOTS.dinner.map((slot) => {
