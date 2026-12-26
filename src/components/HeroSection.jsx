@@ -1,8 +1,9 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { BRAND, HERO_CONTENT } from '../data/homeContent';
+import heroBgVideo from '../assets/Shakti Heritage Inn - Property Introduction Shoot  - A premium place to Stay in Bhubaneswar_41_55.mp4';
 
 export default function HeroSection() {
   const sectionRef = useRef(null);
@@ -11,124 +12,131 @@ export default function HeroSection() {
     offset: ['start start', 'end start'],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
+  const titleY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
 
   return (
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-[92vh] lg:min-h-[96vh] flex items-center overflow-hidden bg-[#241B1A]"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#241B1A] text-[#F8F5EF]"
     >
-      {/* Parallax Background Photography with Gentle Slow Zoom */}
+      {/* Full-bleed Native-Scale Background Video for Maximum Sharpness */}
       <motion.div
-        style={{ y: bgY, scale: bgScale }}
-        initial={{ opacity: 0.75, scale: 1.08 }}
-        animate={{ opacity: 1, scale: 1.04 }}
-        transition={{ duration: 1.6, ease: 'easeOut' }}
-        className="absolute inset-0 z-0 will-change-transform"
+        initial={{ clipPath: 'inset(4% 2% 4% 2%)' }}
+        animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 z-0 overflow-hidden"
       >
-        <img
-          src={HERO_CONTENT.image}
-          alt={HERO_CONTENT.imageAlt}
+        <video
+          src={heroBgVideo}
+          poster={HERO_CONTENT.image}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
           className="w-full h-full object-cover object-center"
+        />
+
+        {/* Subtle Scrim Only Behind Text Areas so Video Clarity Shines */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#241B1A]/75 via-[#241B1A]/25 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#241B1A]/80 via-transparent to-[#241B1A]/30"
         />
       </motion.div>
 
-      {/* Editorial Dark Espresso Overlays */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-10 bg-gradient-to-r from-[#241B1A]/90 via-[#241B1A]/60 to-[#241B1A]/25"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-10 bg-gradient-to-t from-[#241B1A]/85 via-transparent to-[#241B1A]/40"
-      />
+      {/* Top Spacer for Fixed Navbar */}
+      <div className="h-24 sm:h-28 relative z-20" />
 
-      {/* Editorial Hero Content */}
-      <div className="relative z-20 max-w-7xl mx-auto px-6 lg:px-10 w-full pt-32 pb-28 lg:pb-32">
-        <div className="max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[#D7B77C] font-medium mb-5"
-          >
-            <MapPin className="w-3.5 h-3.5 text-[#C66B4E]" aria-hidden="true" />
-            <span>{HERO_CONTENT.eyebrow}</span>
+      {/* Center Editorial Composition */}
+      <div className="relative z-20 max-w-7xl mx-auto px-6 lg:px-10 w-full py-12 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          {/* Left: Oversized Editorial Typography */}
+          <motion.div style={{ y: titleY }} className="lg:col-span-8">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="text-[11px] uppercase tracking-[0.32em] text-[#D7B77C] font-medium mb-6 drop-shadow"
+            >
+              {BRAND.name} — Bhubaneswar, Odisha
+            </motion.p>
+
+            <h1 className="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] font-normal text-white leading-[0.98] tracking-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]">
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: '100%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="block"
+                >
+                  Where Warmth,
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: '100%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                  className="block italic text-[#D7B77C]"
+                >
+                  Craft &amp; Hospitality
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: '100%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.47, ease: [0.22, 1, 0.36, 1] }}
+                  className="block"
+                >
+                  Come Together.
+                </motion.span>
+              </span>
+            </h1>
           </motion.div>
 
-          {/* Masked Headline Reveal */}
-          <div className="overflow-hidden mb-6">
-            <motion.h1
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium text-white leading-[1.06] tracking-tight"
-            >
-              {HERO_CONTENT.headline}
-            </motion.h1>
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="text-base sm:text-xl text-[#F8F5EF]/85 leading-relaxed max-w-xl mb-10 font-light"
-          >
-            {HERO_CONTENT.description}
-          </motion.p>
-
+          {/* Right: Clean Editorial Supporting Copy & Table CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+            transition={{ duration: 0.85, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-4 lg:border-l lg:border-[#D7B77C]/50 lg:pl-8 space-y-6 pb-2"
           >
-            <Link
-              to="/hotel-booking"
-              className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#C66B4E] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#D7B77C] hover:text-[#241B1A] transition-all duration-300 shadow-lg"
-            >
-              <span>{HERO_CONTENT.primaryCta}</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            <p className="text-sm sm:text-base text-[#F8F5EF]/95 leading-relaxed font-light max-w-sm drop-shadow">
+              {HERO_CONTENT.description}
+            </p>
 
-            <Link
-              to="/reservation"
-              className="inline-flex items-center justify-center px-8 py-4 border border-[#F8F5EF]/45 text-white text-xs uppercase tracking-[0.2em] font-medium hover:border-[#D7B77C] hover:text-[#D7B77C] transition-colors duration-300"
-            >
-              {HERO_CONTENT.secondaryCta}
-            </Link>
+            <div>
+              <Link
+                to="/reservation"
+                className="group inline-flex items-center gap-2.5 px-7 py-4 bg-[#C66B4E] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#D7B77C] hover:text-[#241B1A] transition-colors shadow-lg"
+              >
+                <span>Reserve a Table</span>
+                <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </Link>
+            </div>
           </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6, duration: 0.7 }}
-            className="mt-8 text-xs text-[#F8F5EF]/60 tracking-wider uppercase"
-          >
-            {BRAND.name} • {BRAND.location}
-          </motion.p>
         </div>
       </div>
 
-      {/* Subtle Scroll Indicator */}
-      <motion.a
-        href="#booking-intro"
-        aria-label="Scroll to explore"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.8 }}
-        className="hidden sm:flex flex-col items-center gap-1.5 absolute bottom-16 lg:bottom-20 right-8 lg:right-12 z-20 text-[#F8F5EF]/70 hover:text-[#D7B77C] transition-colors"
-      >
-        <span className="text-[10px] uppercase tracking-[0.28em]">Scroll</span>
-        <motion.span
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <ArrowDown className="w-4 h-4 text-[#D7B77C]" />
-        </motion.span>
-      </motion.a>
+      {/* Bottom Editorial Bar */}
+      <div className="relative z-20 border-t border-white/15 bg-[#241B1A]/65 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3.5 flex items-center justify-between text-[11px] uppercase tracking-[0.24em] text-[#D7B77C]/85">
+          <span>Shakti Swaad &bull; Plot No. 2, Bapuji Nagar</span>
+          <a
+            href="#booking-intro"
+            className="hover:text-white transition-colors"
+          >
+            Scroll to Explore ↓
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

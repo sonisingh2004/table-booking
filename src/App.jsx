@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import ScrollToTop from './components/ScrollToTop';
-import ScrollProgressBar from './components/ScrollProgressBar';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import MenuPage from './pages/MenuPage';
@@ -14,7 +13,6 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <ScrollProgressBar />
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<HomePage />} />

@@ -104,7 +104,7 @@ export default function SignatureDishes() {
         >
           <Link
             to="/menu"
-            className="btn-gold-shimmer group inline-flex items-center gap-3 px-8 py-4 rounded-full text-xs uppercase tracking-[0.2em] font-semibold text-[#211B1B] shadow-lg hover:-translate-y-0.5 transition-all"
+            className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#C66B4E] text-white text-xs uppercase tracking-[0.2em] font-semibold shadow-lg hover:bg-[#D7B77C] hover:text-[#241B1A] hover:-translate-y-0.5 transition-all"
           >
             <span>{SIGNATURE_DISHES.ctaLabel}</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

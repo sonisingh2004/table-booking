@@ -51,7 +51,7 @@ export default function ReservationPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E7] text-[#211B1B]">
+    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#241B1A]">
       <Navbar />
 
       <main className="flex-1">
@@ -65,16 +65,16 @@ export default function ReservationPage() {
         />
 
         {/* Clear Separation Banner: Switch to Hotel Stay */}
-        <div className="bg-[#211B1B] text-[#F5F0E7] border-b border-[#B99A62]/20">
+        <div className="bg-[#241B1A] text-[#F8F5EF] border-y border-[#D7B77C]/25">
           <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <span className="uppercase tracking-[0.2em] text-[#B99A62] font-medium">
-              Restaurant Table Reservations
+            <span className="uppercase tracking-[0.2em] text-[#D7B77C] font-medium">
+              Shakti Swaad • Table Reservations
             </span>
             <Link
               to="/hotel-booking"
-              className="inline-flex items-center gap-2 text-[#F5F0E7]/85 hover:text-[#B99A62] transition-colors"
+              className="inline-flex items-center gap-2 text-[#F8F5EF]/85 hover:text-[#C66B4E] transition-colors"
             >
-              <BedDouble className="w-3.5 h-3.5 text-[#B99A62]" aria-hidden="true" />
+              <BedDouble className="w-3.5 h-3.5 text-[#D7B77C]" aria-hidden="true" />
               <span>Looking to book a Hotel Room? Switch to Hotel Stay →</span>
             </Link>
           </div>

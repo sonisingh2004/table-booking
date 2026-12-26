@@ -15,8 +15,8 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection />
         <HotelBookingIntro />
-        <StayExperienceSection />
         <RestaurantExperienceSection />
+        <StayExperienceSection />
         <ExperiencesAmenitiesSection />
         <GalleryPreview />
         <LocationContactSection />

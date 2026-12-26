@@ -1,7 +1,8 @@
-import { useState, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { UtensilsCrossed } from 'lucide-react';
+import { Calendar, Edit3, UtensilsCrossed } from 'lucide-react';
+import { formatStayDate, calculateNights } from '../utils/hotelDateUtils';
 import Navbar from '../components/Navbar';
 import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
@@ -35,12 +36,22 @@ export default function HotelBookingPage() {
     ...(prefill.adults ? { adults: prefill.adults } : {}),
     ...(prefill.numberOfRooms ? { numberOfRooms: prefill.numberOfRooms } : {}),
   }));
-  const [hasSearched, setHasSearched] = useState(
-    Boolean(prefill.checkIn && prefill.checkOut)
-  );
+  const hasPrefilledDates = Boolean(prefill.checkIn && prefill.checkOut);
+  const [hasSearched, setHasSearched] = useState(hasPrefilledDates);
+  const [showSearchForm, setShowSearchForm] = useState(!hasPrefilledDates);
   const [activeCategory, setActiveCategory] = useState('All');
   const [view, setView] = useState('search'); // 'search' | 'details' | 'guest' | 'review' | 'success'
   const contentRef = useRef(null);
+  const resultsRef = useRef(null);
+
+  useEffect(() => {
+    if (hasPrefilledDates) {
+      const timer = setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 180);
+      return () => clearTimeout(timer);
+    }
+  }, [hasPrefilledDates]);
 
   const scrollToContent = () => {
     contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -62,7 +73,11 @@ export default function HotelBookingPage() {
 
   const handleSearch = () => {
     setHasSearched(true);
+    setShowSearchForm(false);
     setView('search');
+    setTimeout(() => {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
   };
 
   const handleSelectRoom = (roomId) => {
@@ -74,6 +89,7 @@ export default function HotelBookingPage() {
   const handleReset = () => {
     setBookingData(INITIAL_HOTEL_BOOKING);
     setHasSearched(false);
+    setShowSearchForm(true);
     setActiveCategory('All');
     setView('search');
     scrollToContent();
@@ -82,7 +98,7 @@ export default function HotelBookingPage() {
   const currentStepIndex = FLOW_STEPS.findIndex((s) => s.key === view);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E7] text-[#211B1B]">
+    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#241B1A]">
       <Navbar />
 
       <main className="flex-1">
@@ -95,16 +111,16 @@ export default function HotelBookingPage() {
         />
 
         {/* Clear Separation Banner: Switch between Hotel Stay & Restaurant Dining */}
-        <div className="bg-[#211B1B] text-[#F5F0E7] border-b border-[#B99A62]/20">
+        <div className="bg-[#241B1A] text-[#F8F5EF] border-y border-[#D7B77C]/25">
           <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <span className="uppercase tracking-[0.2em] text-[#B99A62] font-medium">
-              Hotel Room Booking (Frontend Preview)
+            <span className="uppercase tracking-[0.2em] text-[#D7B77C] font-medium">
+              Shakti Heritage Inn • Room Enquiry
             </span>
             <Link
               to="/reservation"
-              className="inline-flex items-center gap-2 text-[#F5F0E7]/85 hover:text-[#B99A62] transition-colors"
+              className="inline-flex items-center gap-2 text-[#F8F5EF]/85 hover:text-[#C66B4E] transition-colors"
             >
-              <UtensilsCrossed className="w-3.5 h-3.5 text-[#B99A62]" aria-hidden="true" />
+              <UtensilsCrossed className="w-3.5 h-3.5 text-[#D7B77C]" aria-hidden="true" />
               <span>Looking for Restaurant Table Reservations? Switch to Dining →</span>
             </Link>
           </div>
@@ -164,27 +180,64 @@ export default function HotelBookingPage() {
                   transition={{ duration: 0.3 }}
                   className="space-y-14"
                 >
-                  <HotelSearchForm
-                    data={bookingData}
-                    onChange={handleFieldChange}
-                    onSearch={handleSearch}
-                  />
+                  {hasSearched && !showSearchForm ? (
+                    <div className="rounded-2xl bg-white border border-[#B99A62]/35 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#211B1B]">
+                        <span className="inline-flex items-center gap-2 font-medium">
+                          <Calendar className="w-4 h-4 text-[#B99A62]" aria-hidden="true" />
+                          {formatStayDate(bookingData.checkIn)} –{' '}
+                          {formatStayDate(bookingData.checkOut)} (
+                          {calculateNights(bookingData.checkIn, bookingData.checkOut)}{' '}
+                          {calculateNights(bookingData.checkIn, bookingData.checkOut) === 1
+                            ? 'Night'
+                            : 'Nights'}
+                          )
+                        </span>
+                        <span className="text-[#77716C]">
+                          {bookingData.adults}{' '}
+                          {bookingData.adults === 1 ? 'Adult' : 'Adults'}
+                          {bookingData.children > 0
+                            ? `, ${bookingData.children} ${
+                                bookingData.children === 1 ? 'Child' : 'Children'
+                              }`
+                            : ''}{' '}
+                          &bull; {bookingData.numberOfRooms}{' '}
+                          {bookingData.numberOfRooms === 1 ? 'Room' : 'Rooms'}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setShowSearchForm(true)}
+                        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#642B35] hover:text-[#211B1B] cursor-pointer self-start sm:self-auto"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Modify Search</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <HotelSearchForm
+                      data={bookingData}
+                      onChange={handleFieldChange}
+                      onSearch={handleSearch}
+                    />
+                  )}
 
                   {/* Room Results Section */}
                   {hasSearched && (
-                    <div className="space-y-8">
+                    <div ref={resultsRef} className="space-y-8 scroll-mt-24">
                       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#B99A62]/25">
                         <div>
                           <p className="text-xs uppercase tracking-[0.26em] text-[#642B35] font-semibold mb-2">
-                            DEMONSTRATION ROOM OPTIONS
+                            AVAILABLE OPTIONS
                           </p>
                           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#211B1B]">
-                            Available Room Concepts
+                            Select Your Room
                           </h2>
                         </div>
 
                         {/* Category Filter */}
-                        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <div className="relative z-0 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
                           {ROOM_CATEGORIES.map((cat) => {
                             const isActive = activeCategory === cat;
                             return (
@@ -192,7 +245,7 @@ export default function HotelBookingPage() {
                                 key={cat}
                                 type="button"
                                 onClick={() => setActiveCategory(cat)}
-                                className={`relative shrink-0 px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                                className={`relative z-10 shrink-0 px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                                   isActive
                                     ? 'text-[#F5F0E7]'
                                     : 'text-[#211B1B]/80 hover:text-[#642B35]'

@@ -1,13 +1,13 @@
-import reservationBg from '../assets/images/reservation-bg.jpg';
+import restaurantWindow from '../assets/images/real/restaurant-window.jpg';
 
 export const RESERVATION_HERO = {
   eyebrow: 'A TABLE AWAITS',
   heading: 'Reserve Your Dining Experience',
   description:
-    'Select your preferred dining date, party size, and time to prepare a table reservation request at Shakti Heritage Inn, Bhubaneswar.',
-  image: reservationBg,
+    'Select your preferred dining date, party size, and time to prepare a table reservation request at Shakti Swaad, Shakti Heritage Inn.',
+  image: restaurantWindow,
   imageAlt:
-    'Softly lit luxury dining table with crystal glassware and warm candlelight at Shakti Heritage Inn',
+    'Intimate window-side table setting at Shakti Swaad, Shakti Heritage Inn',
 };
 
 export const RESERVATION_STEPS = [

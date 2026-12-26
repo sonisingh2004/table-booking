@@ -59,11 +59,10 @@ export default function GalleryPage() {
     selectedIndex !== null ? filteredItems[selectedIndex] : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E7] text-[#211B1B]">
+    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#241B1A]">
       <Navbar />
 
       <main className="flex-1">
-        {/* Section A — Gallery Hero */}
         <PageHero
           eyebrow={GALLERY_HERO.eyebrow}
           heading={GALLERY_HERO.heading}
@@ -73,12 +72,12 @@ export default function GalleryPage() {
         />
 
         {/* Category Filter Bar */}
-        <div className="sticky top-[60px] sm:top-[64px] z-30 bg-[#F5F0E7]/95 backdrop-blur-md border-b border-[#B99A62]/25">
+        <div className="sticky top-[60px] sm:top-[64px] z-30 bg-[#F8F5EF]/95 backdrop-blur-md border-b border-[#D7B77C]/35">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div
               role="tablist"
               aria-label="Gallery Categories"
-              className="flex items-center gap-2 sm:gap-3 overflow-x-auto py-4 no-scrollbar"
+              className="relative z-0 flex items-center gap-2 sm:gap-3 overflow-x-auto py-4 no-scrollbar"
             >
               {GALLERY_CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
@@ -92,10 +91,10 @@ export default function GalleryPage() {
                       setActiveCategory(category);
                       setSelectedIndex(null);
                     }}
-                    className={`relative shrink-0 px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-300 cursor-pointer ${
+                    className={`relative z-10 shrink-0 px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-300 cursor-pointer ${
                       isActive
-                        ? 'text-[#F5F0E7]'
-                        : 'text-[#211B1B]/75 hover:text-[#642B35]'
+                        ? 'text-white'
+                        : 'text-[#241B1A]/75 hover:text-[#C66B4E]'
                     }`}
                   >
                     {isActive && (
@@ -106,7 +105,7 @@ export default function GalleryPage() {
                           stiffness: 380,
                           damping: 30,
                         }}
-                        className="absolute inset-0 rounded-full bg-[#211B1B] -z-10 shadow-sm"
+                        className="absolute inset-0 rounded-full bg-[#241B1A] -z-10 shadow-sm"
                       />
                     )}
                     {category}
@@ -117,8 +116,8 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        {/* Section B — Editorial Gallery Grid */}
-        <section className="py-16 lg:py-24 bg-[#F5F0E7]">
+        {/* Asymmetric Editorial Gallery Grid */}
+        <section className="py-16 lg:py-24 bg-[#F8F5EF]">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <AnimatePresence mode="wait">
               <motion.div
@@ -127,16 +126,20 @@ export default function GalleryPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.35 }}
-                className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-5 lg:gap-6 auto-rows-[250px] lg:auto-rows-[270px]"
+                className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-5 lg:gap-6 auto-rows-[250px] lg:auto-rows-[280px]"
               >
                 {filteredItems.map((item, idx) => (
                   <motion.figure
                     key={item.id}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ clipPath: 'inset(5% 0 5% 0)', opacity: 0.65 }}
+                    whileInView={{ clipPath: 'inset(0% 0 0% 0)', opacity: 1 }}
                     viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.6, delay: (idx % 6) * 0.06 }}
-                    className={`group relative overflow-hidden rounded-2xl bg-[#211B1B] border border-[#B99A62]/20 hover:border-[#B99A62]/60 shadow-md hover:shadow-2xl transition-all duration-500 ${
+                    transition={{
+                      duration: 0.75,
+                      delay: (idx % 6) * 0.05,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={`group relative overflow-hidden bg-[#241B1A] border border-[#D7B77C]/25 hover:border-[#C66B4E]/60 shadow-md transition-colors duration-500 ${
                       activeCategory === 'All'
                         ? item.span
                         : 'md:col-span-4 md:row-span-1'
@@ -156,18 +159,18 @@ export default function GalleryPage() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#211B1B]/80 via-[#211B1B]/10 to-transparent opacity-65 group-hover:opacity-90 transition-opacity duration-500"
+                        className="absolute inset-0 bg-gradient-to-t from-[#241B1A]/85 via-[#241B1A]/10 to-transparent opacity-65 group-hover:opacity-90 transition-opacity duration-500"
                       />
                       <figcaption className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
                         <div>
-                          <span className="block text-[10px] uppercase tracking-[0.22em] text-[#B99A62] mb-1">
+                          <span className="block text-[10px] uppercase tracking-[0.22em] text-[#D7B77C] mb-1">
                             {item.category}
                           </span>
                           <span className="font-serif text-lg sm:text-xl text-white tracking-wide">
                             {item.title}
                           </span>
                         </div>
-                        <span className="p-2 bg-[#211B1B]/70 border border-[#B99A62]/40 text-[#F5F0E7] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span className="p-2 bg-[#241B1A]/75 border border-[#D7B77C]/40 text-[#F8F5EF] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                           <Expand className="w-4 h-4" aria-hidden="true" />
                         </span>
                       </figcaption>
@@ -179,13 +182,12 @@ export default function GalleryPage() {
           </div>
         </section>
 
-        {/* Section D — Reservation CTA */}
         <ReservationCTA />
       </main>
 
       <Footer />
 
-      {/* Section C — Interactive Lightbox */}
+      {/* Interactive Lightbox */}
       <AnimatePresence>
         {activeItem && (
           <motion.div
@@ -197,19 +199,17 @@ export default function GalleryPage() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={closeLightbox}
-            className="fixed inset-0 z-50 bg-[#120E0E]/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#150F0E]/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
           >
-            {/* Close Button */}
             <button
               type="button"
               onClick={closeLightbox}
               aria-label="Close image viewer"
-              className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20 p-3 text-[#F5F0E7] hover:text-[#B99A62] transition-colors cursor-pointer"
+              className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20 p-3 text-[#F8F5EF] hover:text-[#D7B77C] transition-colors cursor-pointer"
             >
               <X className="w-7 h-7" />
             </button>
 
-            {/* Previous Button */}
             {filteredItems.length > 1 && (
               <button
                 type="button"
@@ -218,13 +218,12 @@ export default function GalleryPage() {
                   showPrev();
                 }}
                 aria-label="Previous image"
-                className="absolute left-3 sm:left-6 z-20 p-3 bg-[#211B1B]/80 border border-[#B99A62]/30 text-[#F5F0E7] hover:text-[#B99A62] hover:border-[#B99A62] transition-colors cursor-pointer"
+                className="absolute left-3 sm:left-6 z-20 p-3 bg-[#241B1A]/85 border border-[#D7B77C]/30 text-[#F8F5EF] hover:text-[#D7B77C] hover:border-[#D7B77C] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
             )}
 
-            {/* Image Container */}
             <motion.div
               key={activeItem.id}
               initial={{ opacity: 0, scale: 0.96 }}
@@ -237,10 +236,10 @@ export default function GalleryPage() {
               <img
                 src={activeItem.image}
                 alt={activeItem.alt}
-                className="max-h-[74vh] w-auto max-w-full object-contain border border-[#B99A62]/25 shadow-2xl"
+                className="max-h-[74vh] w-auto max-w-full object-contain border border-[#D7B77C]/25 shadow-2xl"
               />
               <div className="mt-4 text-center px-4">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-[#B99A62] mb-1">
+                <p className="text-[11px] uppercase tracking-[0.24em] text-[#D7B77C] mb-1">
                   {activeItem.category}
                 </p>
                 <p className="font-serif text-2xl text-white">
@@ -252,7 +251,6 @@ export default function GalleryPage() {
               </div>
             </motion.div>
 
-            {/* Next Button */}
             {filteredItems.length > 1 && (
               <button
                 type="button"
@@ -261,7 +259,7 @@ export default function GalleryPage() {
                   showNext();
                 }}
                 aria-label="Next image"
-                className="absolute right-3 sm:right-6 z-20 p-3 bg-[#211B1B]/80 border border-[#B99A62]/30 text-[#F5F0E7] hover:text-[#B99A62] hover:border-[#B99A62] transition-colors cursor-pointer"
+                className="absolute right-3 sm:right-6 z-20 p-3 bg-[#241B1A]/85 border border-[#D7B77C]/30 text-[#F8F5EF] hover:text-[#D7B77C] hover:border-[#D7B77C] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>

@@ -16,11 +16,10 @@ export default function AboutPage() {
   const { hero, introduction, philosophy, atmosphere } = ABOUT_PAGE_CONTENT;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E7] text-[#211B1B]">
+    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#241B1A]">
       <Navbar />
 
       <main className="flex-1">
-        {/* Section A — Hero */}
         <PageHero
           eyebrow={hero.eyebrow}
           heading={hero.heading}
@@ -29,18 +28,18 @@ export default function AboutPage() {
           imageAlt={hero.imageAlt}
         />
 
-        {/* Section B — Restaurant Introduction */}
-        <section className="py-20 lg:py-32 bg-[#F5F0E7] overflow-hidden">
+        {/* 01 — Editorial Introduction */}
+        <section className="py-24 lg:py-36 bg-[#F8F5EF] overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ clipPath: 'inset(6% 0 6% 0)', opacity: 0.7 }}
+                whileInView={{ clipPath: 'inset(0% 0 0% 0)', opacity: 1 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                 className="lg:col-span-6 relative"
               >
-                <div className="overflow-hidden aspect-[3/4] max-w-lg mx-auto lg:mx-0 shadow-xl">
+                <div className="overflow-hidden aspect-[3/4] max-w-lg mx-auto lg:mx-0 shadow-2xl">
                   <img
                     src={introduction.image}
                     alt={introduction.imageAlt}
@@ -50,7 +49,7 @@ export default function AboutPage() {
                 </div>
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute -bottom-5 -right-5 lg:right-8 w-32 h-32 border border-[#B99A62]/45 pointer-events-none"
+                  className="hidden sm:block absolute -bottom-5 -right-5 lg:right-8 w-36 h-36 border border-[#D7B77C]/50 pointer-events-none"
                 />
               </motion.div>
 
@@ -58,16 +57,22 @@ export default function AboutPage() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.8, delay: 0.1 }}
                 className="lg:col-span-6 lg:pl-6"
               >
-                <p className="text-xs uppercase tracking-[0.26em] text-[#642B35] font-semibold mb-4">
+                <span
+                  aria-hidden="true"
+                  className="font-serif text-7xl sm:text-8xl text-[#D7B77C]/30 leading-none select-none block mb-2"
+                >
+                  01
+                </span>
+                <p className="text-xs uppercase tracking-[0.26em] text-[#C66B4E] font-semibold mb-4">
                   {introduction.eyebrow}
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#211B1B] leading-[1.15] mb-6">
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#241B1A] leading-[1.12] mb-6">
                   {introduction.heading}
                 </h2>
-                <div className="w-16 h-[1px] bg-[#B99A62] mb-7" aria-hidden="true" />
+                <div className="w-16 h-[2px] bg-[#D7B77C] mb-7" aria-hidden="true" />
                 <div className="space-y-5 text-base sm:text-lg text-[#77716C] leading-relaxed">
                   {introduction.paragraphs.map((text, idx) => (
                     <p key={idx}>{text}</p>
@@ -78,89 +83,94 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Section C — Dining Philosophy */}
-        <section className="py-20 lg:py-28 bg-[#211B1B] text-[#F5F0E7] overflow-hidden">
+        {/* 02 — Property Highlights (Typographic Editorial Rows) */}
+        <section className="py-24 lg:py-32 bg-[#241B1A] text-[#F8F5EF] overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-2xl mb-16"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="h-[1px] w-8 bg-[#B99A62]" aria-hidden="true" />
-                <p className="text-xs uppercase tracking-[0.26em] text-[#B99A62] font-medium">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.75 }}
+                className="lg:col-span-5 lg:sticky lg:top-28"
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-serif text-7xl text-[#D7B77C]/20 leading-none select-none block mb-2"
+                >
+                  02
+                </span>
+                <p className="text-xs uppercase tracking-[0.26em] text-[#D7B77C] font-medium mb-4">
                   {philosophy.eyebrow}
                 </p>
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-white leading-[1.15]">
-                {philosophy.heading}
-              </h2>
-            </motion.div>
+                <h2 className="font-serif text-4xl sm:text-5xl font-normal text-white leading-[1.1]">
+                  {philosophy.heading}
+                </h2>
+              </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-              {philosophy.pillars.map((pillar, idx) => {
-                const Icon = PILLAR_ICONS[pillar.id] || UtensilsCrossed;
-                return (
-                  <motion.div
-                    key={pillar.id}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{
-                      duration: 0.75,
-                      delay: idx * 0.1,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="border-t border-[#B99A62]/30 pt-8"
-                  >
-                    <Icon
-                      className="w-6 h-6 text-[#B99A62] mb-5"
-                      strokeWidth={1.35}
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-serif text-2xl sm:text-3xl text-white font-medium mb-3">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#F5F0E7]/75 leading-relaxed font-light">
-                      {pillar.description}
-                    </p>
-                  </motion.div>
-                );
-              })}
+              <div className="lg:col-span-7 divide-y divide-[#D7B77C]/25 border-y border-[#D7B77C]/25">
+                {philosophy.pillars.map((pillar, idx) => {
+                  const Icon = PILLAR_ICONS[pillar.id] || UtensilsCrossed;
+                  return (
+                    <motion.div
+                      key={pillar.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.7, delay: idx * 0.1 }}
+                      className="py-8 sm:py-10 flex items-start gap-6 group"
+                    >
+                      <Icon
+                        className="w-6 h-6 text-[#C66B4E] shrink-0 mt-1"
+                        strokeWidth={1.35}
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <h3 className="font-serif text-2xl sm:text-3xl text-white font-medium mb-2 group-hover:text-[#D7B77C] transition-colors">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-sm sm:text-base text-[#F8F5EF]/75 leading-relaxed font-light">
+                          {pillar.description}
+                        </p>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Section D — Dining Atmosphere */}
-        <section className="py-20 lg:py-32 bg-[#F5F0E7] overflow-hidden">
+        {/* 03 — Asymmetric Space Collage */}
+        <section className="py-24 lg:py-36 bg-[#F8F5EF] overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-2xl mb-14"
+              transition={{ duration: 0.75 }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16"
             >
-              <p className="text-xs uppercase tracking-[0.26em] text-[#642B35] font-semibold mb-4">
-                {atmosphere.eyebrow}
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#211B1B] leading-[1.15] mb-5">
-                {atmosphere.heading}
-              </h2>
-              <p className="text-base sm:text-lg text-[#77716C] leading-relaxed">
+              <div className="lg:col-span-7">
+                <p className="text-xs uppercase tracking-[0.26em] text-[#78816A] font-semibold mb-3">
+                  03 — {atmosphere.eyebrow}
+                </p>
+                <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#241B1A] leading-[1.1]">
+                  {atmosphere.heading}
+                </h2>
+              </div>
+              <p className="lg:col-span-5 text-base text-[#77716C] leading-relaxed">
                 {atmosphere.description}
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               <motion.div
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ clipPath: 'inset(5% 0 5% 0)', opacity: 0.7 }}
+                whileInView={{ clipPath: 'inset(0% 0 0% 0)', opacity: 1 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.75 }}
-                className="lg:col-span-8 overflow-hidden aspect-[16/10] shadow-md"
+                transition={{ duration: 0.85 }}
+                className="lg:col-span-8 overflow-hidden aspect-[16/10] shadow-xl"
               >
                 <img
                   src={atmosphere.wideImage}
@@ -170,13 +180,13 @@ export default function AboutPage() {
                 />
               </motion.div>
 
-              <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 lg:gap-8">
+              <div className="lg:col-span-4 lg:mt-14 space-y-6 lg:space-y-8">
                 <motion.div
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ clipPath: 'inset(5% 0 5% 0)', opacity: 0.7 }}
+                  whileInView={{ clipPath: 'inset(0% 0 0% 0)', opacity: 1 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.75, delay: 0.1 }}
-                  className="overflow-hidden aspect-[3/2] shadow-md"
+                  transition={{ duration: 0.85, delay: 0.1 }}
+                  className="overflow-hidden aspect-[3/2] shadow-lg"
                 >
                   <img
                     src={atmosphere.portraitImage}
@@ -187,11 +197,11 @@ export default function AboutPage() {
                 </motion.div>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ clipPath: 'inset(5% 0 5% 0)', opacity: 0.7 }}
+                  whileInView={{ clipPath: 'inset(0% 0 0% 0)', opacity: 1 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.75, delay: 0.2 }}
-                  className="overflow-hidden aspect-[3/2] shadow-md"
+                  transition={{ duration: 0.85, delay: 0.2 }}
+                  className="overflow-hidden aspect-[3/2] shadow-lg"
                 >
                   <img
                     src={atmosphere.secondaryImage}
@@ -205,7 +215,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Section E — Reservation CTA */}
         <ReservationCTA />
       </main>
 

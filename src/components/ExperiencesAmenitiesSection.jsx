@@ -1,83 +1,117 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { HeartHandshake, Sparkles, Users, UtensilsCrossed } from 'lucide-react';
 import { DINING_EXPERIENCES } from '../data/homeContent';
 
 const EXPERIENCE_ICONS = [Users, Sparkles, UtensilsCrossed];
 
 export default function ExperiencesAmenitiesSection() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeItem =
+    DINING_EXPERIENCES.highlights[activeIdx] ||
+    DINING_EXPERIENCES.highlights[0];
+
   return (
     <section
       id="experiences"
-      className="bg-[#F8F5EF] text-[#241B1A] py-24 lg:py-32 overflow-hidden"
+      className="bg-[#F8F5EF] text-[#241B1A] py-24 lg:py-36 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Sticky Editorial Summary */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.75 }}
-            className="lg:col-span-4 lg:sticky lg:top-28 space-y-5"
-          >
-            <p className="text-xs uppercase tracking-[0.26em] text-[#78816A] font-semibold">
-              EXPERIENCES &amp; HOSPITALITY
+        {/* Top Heading */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
+          <div className="lg:col-span-7">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#78816A] font-semibold mb-4">
+              03 — EXPERIENCES &amp; HOSPITALITY
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#241B1A] leading-[1.12]">
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#241B1A] leading-[1.06]">
               {DINING_EXPERIENCES.heading}
             </h2>
-            <div className="w-14 h-[2px] bg-[#C66B4E]" aria-hidden="true" />
-            <p className="text-base text-[#77716C] leading-relaxed">
-              {DINING_EXPERIENCES.description}
-            </p>
+          </div>
 
-            <div className="pt-4 border-t border-[#D7B77C]/35 flex items-start gap-3 text-sm text-[#241B1A]/85">
-              <HeartHandshake
-                className="w-5 h-5 text-[#C66B4E] shrink-0 mt-0.5"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-              <p className="leading-relaxed">
-                Attentive, unhurried service across both our boutique rooms and
-                our dining room.
-              </p>
+          <div className="lg:col-span-5 flex items-start gap-3 text-sm text-[#77716C] leading-relaxed">
+            <HeartHandshake
+              className="w-5 h-5 text-[#C66B4E] shrink-0 mt-0.5"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            <p>{DINING_EXPERIENCES.description}</p>
+          </div>
+        </div>
+
+        {/* Interactive Split: Masked Image Frame + Oversized Typographic List */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left: Dynamic Large Photograph */}
+          <div className="lg:col-span-6">
+            <div className="relative overflow-hidden aspect-[4/3] bg-[#241B1A] shadow-xl">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeItem.id}
+                  src={activeItem.image}
+                  alt={activeItem.imageAlt}
+                  initial={{ opacity: 0.35, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.35 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full h-full object-cover"
+                />
+              </AnimatePresence>
+              <div className="absolute top-4 left-4 bg-[#241B1A]/80 backdrop-blur-sm px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#D7B77C]">
+                {activeItem.number} — {activeItem.title}
+              </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right Varied Editorial List */}
-          <div className="lg:col-span-8 space-y-10">
+          {/* Right: Interactive Editorial List */}
+          <div className="lg:col-span-6 divide-y divide-[#D7B77C]/40 border-y border-[#D7B77C]/40">
             {DINING_EXPERIENCES.highlights.map((item, idx) => {
               const Icon = EXPERIENCE_ICONS[idx % EXPERIENCE_ICONS.length];
+              const isActive = idx === activeIdx;
+
               return (
-                <motion.article
+                <button
                   key={item.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.75, delay: idx * 0.1 }}
-                  className="group grid grid-cols-1 sm:grid-cols-12 gap-6 items-center bg-white border border-[#D7B77C]/30 p-5 sm:p-6 hover:border-[#C66B4E]/50 transition-colors duration-300"
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  className="w-full text-left py-7 sm:py-8 group cursor-pointer focus-visible:outline-none"
                 >
-                  <div className="sm:col-span-5 overflow-hidden aspect-[3/2] bg-[#241B1A]">
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="sm:col-span-7 space-y-2.5">
-                    <div className="flex items-center gap-2.5 text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold">
-                      <Icon className="w-4 h-4 text-[#78816A]" aria-hidden="true" />
-                      <span>{item.number}</span>
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <Icon
+                        className={`w-5 h-5 transition-colors ${
+                          isActive ? 'text-[#C66B4E]' : 'text-[#78816A]/60'
+                        }`}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                      <h3
+                        className={`font-serif text-3xl sm:text-4xl transition-colors ${
+                          isActive
+                            ? 'text-[#241B1A] font-medium'
+                            : 'text-[#241B1A]/50 group-hover:text-[#241B1A]'
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
                     </div>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-[#241B1A] font-medium group-hover:text-[#C66B4E] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#77716C] leading-relaxed">
-                      {item.description}
-                    </p>
+
+                    <span
+                      className={`font-serif text-xl transition-colors ${
+                        isActive ? 'text-[#C66B4E]' : 'text-[#77716C]/60'
+                      }`}
+                    >
+                      {item.number}
+                    </span>
                   </div>
-                </motion.article>
+
+                  <p
+                    className={`mt-3 pl-9 text-sm sm:text-base leading-relaxed transition-colors ${
+                      isActive ? 'text-[#77716C]' : 'text-[#77716C]/65'
+                    }`}
+                  >
+                    {item.description}
+                  </p>
+                </button>
               );
             })}
           </div>

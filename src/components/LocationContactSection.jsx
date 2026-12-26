@@ -4,8 +4,7 @@ import { ArrowRight, BedDouble, MapPin, UtensilsCrossed } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantInfo';
 
 export default function LocationContactSection() {
-  const { name, addressLine, fullLocation, phone, email, mapsEmbedUrl } =
-    RESTAURANT_INFO;
+  const { name, fullLocation, phone, email, mapsEmbedUrl } = RESTAURANT_INFO;
 
   return (
     <section
@@ -39,7 +38,7 @@ export default function LocationContactSection() {
                 <span>
                   <strong className="font-medium">{name}</strong>
                   <br />
-                  {addressLine ? `${addressLine}, ${fullLocation}` : fullLocation}
+                  {fullLocation}
                 </span>
               </p>
 

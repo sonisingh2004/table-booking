@@ -1,50 +1,50 @@
-import aboutTable from '../assets/images/about-table.jpg';
-import expFamily from '../assets/images/exp-family.jpg';
-import expCelebration from '../assets/images/exp-celebration.jpg';
-import expGathering from '../assets/images/exp-gathering.jpg';
-import heroInterior from '../assets/images/hero-interior.jpg';
+import exterior from '../assets/images/real/exterior.jpg';
+import lobbyLounge from '../assets/images/real/lobby-lounge.jpg';
+import restaurantMain from '../assets/images/real/restaurant-main.jpg';
+import diningBanquet from '../assets/images/real/dining-banquet.jpg';
+import heritageSculpture from '../assets/images/real/heritage-sculpture.jpg';
 
 export const ABOUT_PAGE_CONTENT = {
   hero: {
-    eyebrow: 'OUR STORY',
+    eyebrow: 'OUR STORY • BAPUJI NAGAR, BHUBANESWAR',
     heading: 'A Tradition of Hospitality.',
     intro:
-      'Discover a dining space in Bhubaneswar shaped around warmth, unhurried conversation, and memorable meals.',
-    image: heroInterior,
-    imageAlt: 'Warmly lit contemporary dining room at Shakti Heritage Inn',
+      'A 3-star boutique hotel and multi-cuisine dining destination in the heart of Bapuji Nagar, rated 4.6★ across 427 Google reviews.',
+    image: exterior,
+    imageAlt: 'Shakti Heritage Inn illuminated exterior in Bapuji Nagar, Bhubaneswar',
   },
   introduction: {
-    eyebrow: 'WELCOME TO SHAKTI',
-    heading: 'Where Every Meal Becomes a Memory.',
+    eyebrow: 'WELCOME TO SHAKTI HERITAGE INN',
+    heading: 'Where Every Stay & Meal Becomes a Memory.',
     paragraphs: [
-      'At Shakti Heritage Inn, we believe that a great meal is defined as much by the feeling around the table as by the dishes placed upon it.',
-      'Designed as a welcoming sanctuary in Bhubaneswar, our dining room brings together contemporary comfort and timeless Indian hospitality—an inviting setting for quiet dinners, family gatherings, and meaningful celebrations.',
+      'Situated at Plot No. 2, near Nidan Diagnostic in the Bapuji Nagar / Sishu Bhawan Square area of Bhubaneswar, Shakti Heritage Inn is a 4-story boutique property featuring around 35 well-maintained, air-conditioned rooms and suites.',
+      'Conveniently located approximately 1 km from Bhubaneswar Railway Station and 2 km from Biju Patnaik International Airport (BBI), the property pairs restful stays with Shakti Swaad—our in-house multi-cuisine restaurant serving North Indian, Indo-Chinese, Continental, and South Indian favourites daily from 11:00 AM to 10:00 PM.',
     ],
-    image: aboutTable,
+    image: heritageSculpture,
     imageAlt:
-      'Handcrafted stoneware, brass cutlery, and warm candlelight on a dark wood dining table',
+      'Carved stone heritage sculpture inside Shakti Heritage Inn, Bhubaneswar',
   },
   philosophy: {
-    eyebrow: 'OUR APPROACH',
-    heading: 'Guided by Three Simple Principles.',
+    eyebrow: 'PROPERTY HIGHLIGHTS',
+    heading: 'Comfort, Convenience & Care.',
     pillars: [
       {
         id: 'hospitality',
         title: 'Thoughtful Hospitality',
         description:
-          'Attentive, unhurried service that makes every guest feel genuinely welcomed from arrival to the final course.',
+          '24-hour front desk support, private check-in and check-out (12:00 PM), and attentive travel assistance for business and family guests.',
       },
       {
         id: 'flavours',
-        title: 'Flavours to Enjoy',
+        title: 'Shakti Swaad Dining',
         description:
-          'A curated dining menu crafted to bring comfort, balance, and satisfaction to every palate at the table.',
+          'On-site multi-cuisine restaurant offering North Indian, Chinese, Continental, and South Indian dishes, including vegetarian and vegan options.',
       },
       {
         id: 'moments',
-        title: 'Moments Together',
+        title: 'Well-Appointed Stays',
         description:
-          'An atmosphere intentionally paced for conversation, connection, and unhurried time with the people who matter.',
+          'Deluxe, Super Deluxe, Family Rooms, and Suites equipped with air conditioning, free Wi-Fi, flat-screen TVs, work desks, plus terrace and fitness room access.',
       },
     ],
   },
@@ -52,15 +52,15 @@ export const ABOUT_PAGE_CONTENT = {
     eyebrow: 'THE SPACE',
     heading: 'An Atmosphere Made for Togetherness.',
     description:
-      'Soft ambient lighting, warm textures, and thoughtfully arranged seating create a calm backdrop for every dining occasion.',
-    wideImage: expGathering,
+      'From our marble-floored lobby lounge to the warm wooden ceiling of Shakti Swaad and our celebration dining hall, every corner is designed for comfort.',
+    wideImage: lobbyLounge,
     wideAlt:
-      'Refined evening dining room with velvet banquettes and warm brass sconces',
-    portraitImage: expCelebration,
+      'Lobby lounge with wood display niches, chandelier, and marble flooring at Shakti Heritage Inn',
+    portraitImage: restaurantMain,
     portraitAlt:
-      'Intimate candlelit table setting with fresh florals and crystal glassware',
-    secondaryImage: expFamily,
+      'Shakti Swaad Multi-Cuisine Restaurant dining room at Shakti Heritage Inn',
+    secondaryImage: diningBanquet,
     secondaryAlt:
-      'Warm family dining table with copper serving bowls and linen napkins',
+      'Spacious celebration and group dining hall at Shakti Heritage Inn',
   },
 };

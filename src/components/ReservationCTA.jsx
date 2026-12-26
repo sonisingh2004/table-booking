@@ -54,7 +54,7 @@ export default function ReservationCTA() {
 
           <Link
             to="/reservation"
-            className="btn-gold-shimmer group inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full text-[#211B1B] text-xs uppercase tracking-[0.22em] font-semibold shadow-xl hover:-translate-y-0.5 transition-all"
+            className="group inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-[#C66B4E] text-white text-xs uppercase tracking-[0.22em] font-semibold shadow-xl hover:bg-[#D7B77C] hover:text-[#241B1A] hover:-translate-y-0.5 transition-all"
           >
             <span>{RESERVATION_CTA.ctaLabel}</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

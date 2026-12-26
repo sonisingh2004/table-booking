@@ -1,19 +1,20 @@
-import heroInterior from '../assets/images/hero-interior.jpg';
-import aboutTable from '../assets/images/about-table.jpg';
-import expGathering from '../assets/images/exp-gathering.jpg';
-import expCelebration from '../assets/images/exp-celebration.jpg';
-import gallery1 from '../assets/images/gallery-1.jpg';
-import gallery3 from '../assets/images/gallery-3.jpg';
-import reservationBg from '../assets/images/reservation-bg.jpg';
+import lobbyLounge from '../assets/images/real/lobby-lounge.jpg';
+import lobbyWide from '../assets/images/real/lobby-wide.jpg';
+import reception from '../assets/images/real/reception.jpg';
+import roomDeluxe from '../assets/images/real/room-deluxe.jpg';
+import roomSuperDeluxe from '../assets/images/real/room-super-deluxe.jpg';
+import roomSuite from '../assets/images/real/room-suite.jpg';
+import exterior from '../assets/images/real/exterior.jpg';
+import heritageSculpture from '../assets/images/real/heritage-sculpture.jpg';
 
 export const HOTEL_HERO = {
   eyebrow: 'YOUR STAY BEGINS HERE',
   heading: 'Find Your Perfect Stay',
   description:
-    'Explore a calm, contemporary stay experience at Shakti Heritage Inn, Bhubaneswar. Select your dates and party size to preview room options.',
-  image: expGathering,
+    'Explore comfortable boutique stays at Shakti Heritage Inn in Bapuji Nagar, Bhubaneswar. Select your dates and party size to view room options.',
+  image: exterior,
   imageAlt:
-    'Warmly lit interior ambiance at Shakti Heritage Inn in Bhubaneswar',
+    'Shakti Heritage Inn illuminated building exterior in Bapuji Nagar, Bhubaneswar',
 };
 
 export const HOTEL_LIMITS = {
@@ -25,92 +26,146 @@ export const HOTEL_LIMITS = {
   maxRooms: 5,
 };
 
-export const ROOM_CATEGORIES = ['All', 'Classic', 'Deluxe', 'Suite'];
+export const ROOM_CATEGORIES = ['All', 'Deluxe', 'Super Deluxe', 'Family', 'Suite'];
 
-// Temporary demonstration room entries for Phase 4 frontend preview.
-// Replace with verified room inventory, sizes, bed types, amenities, and pricing from backend in Phase 5+.
 export const SAMPLE_ROOMS = [
   {
-    id: 'sample-room-1',
-    category: 'Classic',
-    name: 'Heritage Classic Room (Sample)',
+    id: 'deluxe-ac-room',
+    category: 'Deluxe',
+    name: 'Deluxe AC Room',
     maxGuests: 2,
     shortDescription:
-      'A serene, thoughtfully appointed room concept designed for restful stays in Bhubaneswar.',
+      'Well-maintained air-conditioned room with King or Queen bedding, work desk, and city views.',
     fullDescription:
-      'Designed with warm textures, soft ambient lighting, and calm contemporary proportions. This sample entry represents a standard guest room awaiting verified specifications from the hotel.',
-    bedConfiguration: 'Configuration to be confirmed',
+      'Comfortable air-conditioned accommodation designed for restful business or leisure stays in Bapuji Nagar, featuring free Wi-Fi, a flat-screen TV, electric kettle, and private bathroom.',
+    bedConfiguration: 'King or Queen Bed',
     roomSize: null,
     pricePerNight: null,
-    amenities: [],
+    amenities: [
+      'Air Conditioning',
+      'Free Wi-Fi',
+      'Flat-Screen TV',
+      'Work Desk',
+      'Electric Kettle',
+      'Private Bathroom',
+    ],
     images: [
       {
-        src: expGathering,
-        alt: 'Warmly lit contemporary hospitality interior',
+        src: roomDeluxe,
+        alt: 'Deluxe AC Room with warm cove ceiling lighting and king bed at Shakti Heritage Inn',
       },
       {
-        src: gallery1,
-        alt: 'Brass pendant lighting and carved wood architectural detail',
+        src: lobbyLounge,
+        alt: 'Warmly lit lobby lounge with display niches at Shakti Heritage Inn',
       },
       {
-        src: aboutTable,
-        alt: 'Handcrafted stoneware and warm hospitality details',
+        src: reception,
+        alt: 'Front desk reception at Shakti Heritage Inn',
       },
     ],
   },
   {
-    id: 'sample-room-2',
-    category: 'Deluxe',
-    name: 'Shakti Deluxe Room (Sample)',
+    id: 'super-deluxe-ac-room',
+    category: 'Super Deluxe',
+    name: 'Super Deluxe AC Room',
     maxGuests: 3,
     shortDescription:
-      'Spacious sample accommodation layout with warm wood accents and refined evening lighting.',
+      'Upgraded spacious layout with four-poster bedding, study desk, wardrobe, and warm lighting.',
     fullDescription:
-      'An elevated stay concept pairing contemporary comfort with subtle regional warmth. Exact room dimensions, bed configuration, and verified amenities will be connected once confirmed.',
-    bedConfiguration: 'Configuration to be confirmed',
+      'An upgraded, spacious air-conditioned room with four-poster wood bedding, study desk, free Wi-Fi, flat-screen TV, electric kettle, and private bath—ideal for guests seeking extra comfort.',
+    bedConfiguration: 'King Bed',
     roomSize: null,
     pricePerNight: null,
-    amenities: [],
+    amenities: [
+      'Air Conditioning',
+      'Free Wi-Fi',
+      'Flat-Screen TV',
+      'Electric Kettle',
+      'Work Desk',
+      'Private Bathroom',
+    ],
     images: [
       {
-        src: heroInterior,
-        alt: 'Contemporary luxury interior with dark wood and antique brass accents',
+        src: roomSuperDeluxe,
+        alt: 'Super Deluxe AC Room with four-poster bed and study desk at Shakti Heritage Inn',
       },
       {
-        src: expCelebration,
-        alt: 'Warm evening lighting and floral hospitality details',
+        src: roomDeluxe,
+        alt: 'Warm cove lighting and bedside lamps',
       },
       {
-        src: gallery3,
-        alt: 'Warm heritage setting with traditional brass accents',
+        src: heritageSculpture,
+        alt: 'Carved stone heritage sculpture inside Shakti Heritage Inn',
       },
     ],
   },
   {
-    id: 'sample-room-3',
-    category: 'Suite',
-    name: 'Heritage Signature Suite (Sample)',
+    id: 'family-room',
+    category: 'Family',
+    name: 'Family Room',
     maxGuests: 4,
     shortDescription:
-      'An expansive suite preview suited for families or extended stays seeking extra privacy.',
+      'Generous layout tailored for families or small groups, with comfortable seating and dining space.',
     fullDescription:
-      'A generous suite concept featuring separate lounging space and calm ambient lighting. Final suite details, verified inclusions, and nightly rates will be populated from the hotel inventory.',
-    bedConfiguration: 'Configuration to be confirmed',
+      'Spacious air-conditioned family accommodation featuring a sitting area, dining table, free Wi-Fi, flat-screen TV, and modern amenities for a relaxed group stay in Bhubaneswar.',
+    bedConfiguration: 'Double / Family Configuration',
     roomSize: null,
     pricePerNight: null,
-    amenities: [],
+    amenities: [
+      'Air Conditioning',
+      'Sitting Area',
+      'Free Wi-Fi',
+      'Flat-Screen TV',
+      'Electric Kettle',
+      'Private Bathroom',
+    ],
     images: [
       {
-        src: reservationBg,
-        alt: 'Softly lit luxury hospitality space with warm candlelight',
+        src: roomSuite,
+        alt: 'Spacious sitting and dining area in Family & Suite accommodation at Shakti Heritage Inn',
       },
       {
-        src: expGathering,
-        alt: 'Curved velvet seating and warm architectural sconces',
+        src: roomSuperDeluxe,
+        alt: 'Four-poster bedroom area at Shakti Heritage Inn',
       },
       {
-        src: gallery1,
-        alt: 'Warm brass lanterns and stone archway detail',
+        src: lobbyWide,
+        alt: 'Marble-floored lobby lounge at Shakti Heritage Inn',
+      },
+    ],
+  },
+  {
+    id: 'heritage-suite',
+    category: 'Suite',
+    name: 'Suite',
+    maxGuests: 4,
+    shortDescription:
+      'Our largest room tier offering a dedicated living and dining area for extended or luxury stays.',
+    fullDescription:
+      'The most spacious accommodation tier at Shakti Heritage Inn, offering an expanded living room, dining table, air conditioning, free Wi-Fi, flat-screen TV, and attentive room service.',
+    bedConfiguration: 'King Bed + Living Area',
+    roomSize: null,
+    pricePerNight: null,
+    amenities: [
+      'Expanded Living Space',
+      'Air Conditioning',
+      'Free Wi-Fi',
+      'Flat-Screen TV',
+      'Electric Kettle',
+      'Private Bathroom',
+    ],
+    images: [
+      {
+        src: roomSuite,
+        alt: 'Suite living room with sofa seating and dining table at Shakti Heritage Inn',
+      },
+      {
+        src: roomDeluxe,
+        alt: 'Suite bedroom with warm cove lighting',
+      },
+      {
+        src: exterior,
+        alt: 'Shakti Heritage Inn exterior in Bhubaneswar',
       },
     ],
   },

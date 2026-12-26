@@ -1,23 +1,29 @@
-// Central restaurant configuration.
-// Replace `null` fields with verified business details when available.
+// Verified property details for Shakti Heritage Inn, Bhubaneswar.
 export const RESTAURANT_INFO = {
   name: 'Shakti Heritage Inn',
+  restaurantName: 'Shakti Swaad (Multi-Cuisine Restaurant)',
   city: 'Bhubaneswar',
   state: 'Odisha',
+  postalCode: '751009',
   country: 'India',
-  addressLine: null, // e.g., 'Plot 123, ...' — pending verification
-  fullLocation: 'Bhubaneswar, Odisha, India',
-  phone: null, // Verified phone number to be added
-  email: null, // Verified email address to be added
-  mapsDirectionsUrl: null, // Verified Google Maps link to be added
-  mapsEmbedUrl: null, // Verified Google Maps embed URL to be added
-  socialLinks: [
-    // Add verified social profiles here, e.g. { label: 'Instagram', url: 'https://...' }
-  ],
+  addressLine: 'Plot No. 2, near Nidan Diagnostic, Bapuji Nagar',
+  fullLocation: 'Plot No. 2, near Nidan Diagnostic, Bapuji Nagar, Bhubaneswar, Odisha 751009',
+  phone: '+91 90909 52624',
+  email: null, // Verified email address to be added if available
+  googleRating: '4.6',
+  googleReviewCount: '427',
+  hotelCheckIn: '12:00 PM',
+  hotelCheckOut: '12:00 PM',
+  mapsDirectionsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Shakti+Heritage+Inn+Plot+No+2+near+Nidan+Diagnostic+Bapuji+Nagar+Bhubaneswar+Odisha+751009',
+  mapsEmbedUrl:
+    'https://www.google.com/maps?q=Shakti+Heritage+Inn+Plot+No.2+Bapuji+Nagar+Bhubaneswar+Odisha+751009&output=embed',
+  socialLinks: [],
   hours: [
-    { day: 'Monday – Friday', time: 'Hours to be confirmed' },
-    { day: 'Saturday – Sunday', time: 'Hours to be confirmed' },
+    { day: 'Restaurant (Shakti Swaad)', time: '11:00 AM – 10:00 PM (Daily)' },
+    { day: 'Hotel Check-in', time: '12:00 PM' },
+    { day: 'Hotel Check-out', time: '12:00 PM' },
   ],
   hoursNote:
-    'Official dining hours, telephone, and street address will be updated once confirmed.',
+    'Early check-in or late check-out may be available upon request, subject to room availability.',
 };

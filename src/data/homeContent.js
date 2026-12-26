@@ -1,15 +1,15 @@
-import heroInterior from '../assets/images/hero-interior.jpg';
-import aboutTable from '../assets/images/about-table.jpg';
+import lobbyLounge from '../assets/images/real/lobby-lounge.jpg';
+import restaurantMain from '../assets/images/real/restaurant-main.jpg';
+import restaurantWindow from '../assets/images/real/restaurant-window.jpg';
+import diningBanquet from '../assets/images/real/dining-banquet.jpg';
+import reception from '../assets/images/real/reception.jpg';
+import exterior from '../assets/images/real/exterior.jpg';
+import roomDeluxe from '../assets/images/real/room-deluxe.jpg';
+import heritageSculpture from '../assets/images/real/heritage-sculpture.jpg';
 import dish1 from '../assets/images/dish-1.jpg';
 import dish2 from '../assets/images/dish-2.jpg';
 import dish3 from '../assets/images/dish-3.jpg';
 import dish4 from '../assets/images/dish-4.jpg';
-import expFamily from '../assets/images/exp-family.jpg';
-import expCelebration from '../assets/images/exp-celebration.jpg';
-import expGathering from '../assets/images/exp-gathering.jpg';
-import gallery1 from '../assets/images/gallery-1.jpg';
-import gallery2 from '../assets/images/gallery-2.jpg';
-import gallery3 from '../assets/images/gallery-3.jpg';
 import reservationBg from '../assets/images/reservation-bg.jpg';
 
 export const BRAND = {
@@ -29,15 +29,15 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: 'BHUBANESWAR, ODISHA • BOUTIQUE STAY & DINING',
+  eyebrow: 'BHUBANESWAR, ODISHA • SHAKTI SWAAD & HERITAGE DINING',
   headline: 'Where Warmth, Craft & Hospitality Come Together.',
   description:
-    'Discover restful boutique stays and contemporary Indian dining at Shakti Heritage Inn, Bhubaneswar.',
+    'Reserve your dining table at Shakti Swaad, Shakti Heritage Inn, Bhubaneswar.',
   primaryCta: 'Explore Rooms',
   secondaryCta: 'Reserve a Table',
-  image: heroInterior,
+  image: lobbyLounge,
   imageAlt:
-    'Warmly lit contemporary interior at Shakti Heritage Inn featuring dark wood, brass accents, and candlelit tables',
+    'Warmly lit lobby lounge at Shakti Heritage Inn featuring wood-paneled display niches, chandelier, and marble flooring',
 };
 
 export const ABOUT_CONTENT = {
@@ -47,59 +47,57 @@ export const ABOUT_CONTENT = {
   description:
     'At Shakti Heritage Inn, dining is about more than what is served at the table. It is about the atmosphere, the flavours and the moments shared with the people who matter.',
   ctaLabel: 'Discover Our Story',
-  image: aboutTable,
+  image: heritageSculpture,
   imageAlt:
-    'Intimate table setting with handcrafted stoneware, antique brass cutlery, and warm candlelight at Shakti Heritage Inn',
+    'Carved stone heritage sculpture flanked by greenery inside Shakti Heritage Inn',
 };
 
-// Sample culinary showcase items for Phase 1 visual development.
-// Replace with verified menu items and pricing in a later phase.
 export const SIGNATURE_DISHES = {
-  eyebrow: 'CULINARY PREVIEW',
+  eyebrow: 'SHAKTI SWAAD MENU',
   heading: 'A Taste Worth Remembering.',
   description:
-    'Explore a selection of flavours crafted for memorable dining experiences.',
-  note: 'Sample culinary showcase — final seasonal menu items to be confirmed.',
+    'Popular North Indian, Indo-Chinese, and homestyle favourites from our kitchen in Bapuji Nagar.',
+  note: 'Listed prices reflect published Swiggy/restaurant rates; live dine-in menu confirmed at the restaurant.',
   ctaLabel: 'Explore Full Menu',
   items: [
     {
-      id: 'sample-curry',
-      category: 'Sample — Slow-Simmered',
-      name: 'Saffron & Heritage Spice Curry',
+      id: 'real-paneer-paratha',
+      category: 'Breads & Breakfast • ₹150',
+      name: 'Paneer Paratha (1 pc)',
       description:
-        'Aromatic slow-cooked preparation finished with saffron strands, fresh herbs, and warm artisanal flatbread.',
+        'Bestseller stuffed whole-wheat flatbread filled with seasoned cottage cheese and fresh herbs.',
       image: dish1,
-      imageAlt: 'Slow-cooked saffron curry in a hammered copper bowl with artisanal flatbread',
+      imageAlt: 'Artisanal stuffed Indian flatbread presentation',
       aspect: 'tall',
     },
     {
-      id: 'sample-tandoor',
-      category: 'Sample — Charred & Spiced',
-      name: 'Artisanal Tandoori Platter',
+      id: 'real-jeera-chicken',
+      category: 'Combos & Meals • ₹199',
+      name: 'Jeera Rice & Chicken Curry Combo',
       description:
-        'Delicately marinated and flame-charred selection plated with crisp botanicals and a warm amber reduction.',
-      image: dish2,
-      imageAlt: 'Charred tandoori spiced skewers plated on matte charcoal ceramic with microgreens',
-      aspect: 'standard',
-    },
-    {
-      id: 'sample-biryani',
-      category: 'Sample — Earthen Pot',
-      name: 'Handi Dum Biryani',
-      description:
-        'Fragrant aged basmati steamed in a sealed earthen pot with whole spices, served alongside cool spiced raita.',
+        'Fragrant cumin-tempered basmati rice paired with homestyle chicken curry.',
       image: dish3,
-      imageAlt: 'Steaming saffron dum biryani served in an earthen clay handi with brass katori',
+      imageAlt: 'Fragrant rice and curry combo presentation',
       aspect: 'standard',
     },
     {
-      id: 'sample-dessert',
-      category: 'Sample — Sweet Finale',
-      name: 'Saffron Cardamom Milk Cake',
+      id: 'real-egg-masala',
+      category: 'Main Course • ₹240',
+      name: 'Egg Masala',
       description:
-        'Velvety cardamom-infused delicacy garnished with roasted pistachios, rose petals, and delicate gold leaf.',
+        'Boiled eggs simmered in a rich home-style onion-tomato masala gravy.',
       image: dish4,
-      imageAlt: 'Saffron cardamom milk cake garnished with pistachios and rose petals on ceramic plate',
+      imageAlt: 'Spiced Indian main course presentation',
+      aspect: 'standard',
+    },
+    {
+      id: 'real-noodles-lollipop',
+      category: 'Indo-Chinese • ₹249',
+      name: 'Egg Hakka Noodles & Chicken Lollipop',
+      description:
+        'Wok-tossed egg hakka noodles served alongside crisp, spiced chicken lollipops.',
+      image: dish2,
+      imageAlt: 'Spiced Indo-Chinese starter presentation',
       aspect: 'tall',
     },
   ],
@@ -117,8 +115,8 @@ export const DINING_EXPERIENCES = {
       title: 'Family Dining',
       description:
         'Unforced warmth and generous shared plates designed for unhurried conversations around the table.',
-      image: expFamily,
-      imageAlt: 'Warm family dining table set with copper serving bowls and linen napkins',
+      image: restaurantMain,
+      imageAlt: 'Shakti Swaad dining room with warm wood ceiling and family tables',
     },
     {
       id: 'special-celebrations',
@@ -126,8 +124,8 @@ export const DINING_EXPERIENCES = {
       title: 'Special Celebrations',
       description:
         'Thoughtful candlelit settings and attentive service that honour life’s milestones with quiet grace.',
-      image: expCelebration,
-      imageAlt: 'Intimate celebratory dinner table with glowing taper candles and floral centerpiece',
+      image: diningBanquet,
+      imageAlt: 'Spacious banquet and celebratory dining hall at Shakti Heritage Inn',
     },
     {
       id: 'memorable-gatherings',
@@ -135,8 +133,8 @@ export const DINING_EXPERIENCES = {
       title: 'Memorable Gatherings',
       description:
         'An inviting evening ambiance where refined architecture and gentle lighting set the tone for connection.',
-      image: expGathering,
-      imageAlt: 'Refined evening dining room with curved velvet banquettes and warm brass sconces',
+      image: restaurantWindow,
+      imageAlt: 'Intimate window-side table setting with warm pendant lighting at Shakti Swaad',
     },
   ],
 };
@@ -148,37 +146,37 @@ export const GALLERY_PREVIEW = {
   tiles: [
     {
       id: 'gal-1',
-      image: gallery1,
-      alt: 'Warm brass pendant lanterns casting patterned light against carved stone and wood archways',
-      caption: 'Architectural Warmth',
+      image: exterior,
+      alt: 'Shakti Heritage Inn and Shakti Swaad Multi-Cuisine Restaurant illuminated exterior in Bapuji Nagar',
+      caption: 'Shakti Heritage Inn',
       span: 'md:col-span-5 md:row-span-2',
     },
     {
       id: 'gal-2',
-      image: gallery2,
-      alt: 'Artisanal Indian tasting presentation with seasonal chutneys and crisp accompaniments',
-      caption: 'Culinary Craft',
+      image: restaurantMain,
+      alt: 'Shakti Swaad Multi-Cuisine Restaurant main dining room',
+      caption: 'Shakti Swaad Dining',
       span: 'md:col-span-4 md:row-span-1',
     },
     {
       id: 'gal-3',
-      image: gallery3,
-      alt: 'Spiced botanical elixir served in crystal glassware on a dark marble counter',
-      caption: 'Botanical Infusions',
+      image: reception,
+      alt: 'Warmly backlit reception desk at Shakti Heritage Inn',
+      caption: 'The Reception',
       span: 'md:col-span-3 md:row-span-1',
     },
     {
       id: 'gal-4',
-      image: expCelebration,
-      alt: 'Candlelit dining table with brass holders and deep burgundy florals',
-      caption: 'Evening Ambience',
+      image: roomDeluxe,
+      alt: 'Deluxe AC Room with warm cove lighting and king bed',
+      caption: 'Deluxe Suites & Rooms',
       span: 'md:col-span-4 md:row-span-1',
     },
     {
       id: 'gal-5',
-      image: aboutTable,
-      alt: 'Handcrafted stoneware and antique brass cutlery on warm dark wood',
-      caption: 'Table Details',
+      image: lobbyLounge,
+      alt: 'Lobby lounge with wood display niches and chandelier',
+      caption: 'Lobby Lounge',
       span: 'md:col-span-3 md:row-span-1',
     },
   ],
