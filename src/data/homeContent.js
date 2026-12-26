@@ -6,10 +6,10 @@ import reception from '../assets/images/real/reception.jpg';
 import exterior from '../assets/images/real/exterior.jpg';
 import roomDeluxe from '../assets/images/real/room-deluxe.jpg';
 import heritageSculpture from '../assets/images/real/heritage-sculpture.jpg';
-import dish1 from '../assets/images/dish-1.jpg';
-import dish2 from '../assets/images/dish-2.jpg';
+import dishPaneerParatha from '../assets/images/real/dish-paneer-paratha.jpg';
+import dishEggMasala from '../assets/images/real/dish-egg-masala.jpg';
+import dishHakkaNoodles from '../assets/images/real/dish-hakka-noodles.jpg';
 import dish3 from '../assets/images/dish-3.jpg';
-import dish4 from '../assets/images/dish-4.jpg';
 import reservationBg from '../assets/images/reservation-bg.jpg';
 
 export const BRAND = {
@@ -66,8 +66,8 @@ export const SIGNATURE_DISHES = {
       name: 'Paneer Paratha (1 pc)',
       description:
         'Bestseller stuffed whole-wheat flatbread filled with seasoned cottage cheese and fresh herbs.',
-      image: dish1,
-      imageAlt: 'Artisanal stuffed Indian flatbread presentation',
+      image: dishPaneerParatha,
+      imageAlt: 'Golden Paneer Paratha served with butter and accompaniments',
       aspect: 'tall',
     },
     {
@@ -86,8 +86,8 @@ export const SIGNATURE_DISHES = {
       name: 'Egg Masala',
       description:
         'Boiled eggs simmered in a rich home-style onion-tomato masala gravy.',
-      image: dish4,
-      imageAlt: 'Spiced Indian main course presentation',
+      image: dishEggMasala,
+      imageAlt: 'Indian Egg Masala curry simmered in spiced onion-tomato gravy',
       aspect: 'standard',
     },
     {
@@ -96,8 +96,8 @@ export const SIGNATURE_DISHES = {
       name: 'Egg Hakka Noodles & Chicken Lollipop',
       description:
         'Wok-tossed egg hakka noodles served alongside crisp, spiced chicken lollipops.',
-      image: dish2,
-      imageAlt: 'Spiced Indo-Chinese starter presentation',
+      image: dishHakkaNoodles,
+      imageAlt: 'Wok-tossed Hakka Noodles served fresh',
       aspect: 'tall',
     },
   ],

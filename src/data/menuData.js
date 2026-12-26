@@ -1,8 +1,8 @@
-import dish1 from '../assets/images/dish-1.jpg';
-import dish2 from '../assets/images/dish-2.jpg';
+import dishPaneerParatha from '../assets/images/real/dish-paneer-paratha.jpg';
+import dishEggMasala from '../assets/images/real/dish-egg-masala.jpg';
+import dishHakkaNoodles from '../assets/images/real/dish-hakka-noodles.jpg';
 import dish3 from '../assets/images/dish-3.jpg';
 import restaurantMain from '../assets/images/real/restaurant-main.jpg';
-import restaurantWindow from '../assets/images/real/restaurant-window.jpg';
 
 export const MENU_HERO = {
   eyebrow: 'SHAKTI SWAAD • MULTI-CUISINE RESTAURANT',
@@ -32,9 +32,9 @@ export const MENU_ITEMS = [
       'Whole-wheat flatbread stuffed with spiced grated cauliflower, served warm.',
     price: '₹90',
     isVegetarian: true,
-    featured: false,
-    image: null,
-    imageAlt: null,
+    featured: true,
+    image: dishEggMasala,
+    imageAlt: 'Indian Egg Masala curry simmered in spiced gravy',
   },
   {
     id: 'bread-paneer-paratha',
@@ -45,8 +45,8 @@ export const MENU_ITEMS = [
     price: '₹150',
     isVegetarian: true,
     featured: true,
-    image: dish1,
-    imageAlt: 'Artisanal Indian flatbread and curry presentation',
+    image: dishPaneerParatha,
+    imageAlt: 'Golden Paneer Paratha served warm',
   },
   {
     id: 'bread-puri-bhaji',
@@ -56,9 +56,9 @@ export const MENU_ITEMS = [
       'Fluffy golden puris paired with comforting spiced potato bhaji.',
     price: '₹150',
     isVegetarian: true,
-    featured: false,
-    image: null,
-    imageAlt: null,
+    featured: true,
+    image: dishEggMasala,
+    imageAlt: 'Indian Egg Masala curry simmered in spiced gravy',
   },
   {
     id: 'combo-jeera-chicken',
@@ -80,9 +80,9 @@ export const MENU_ITEMS = [
       'Spiced minced chicken curry paired with freshly baked butter naan.',
     price: '₹199',
     isVegetarian: false,
-    featured: false,
-    image: null,
-    imageAlt: null,
+    featured: true,
+    image: dishEggMasala,
+    imageAlt: 'Indian Egg Masala curry simmered in spiced gravy',
   },
   {
     id: 'combo-paratha-kassa',
@@ -92,9 +92,9 @@ export const MENU_ITEMS = [
       'Two flaky parathas served alongside rich, slow-cooked regional Chicken Kassa.',
     price: 'As per daily menu',
     isVegetarian: false,
-    featured: false,
-    image: null,
-    imageAlt: null,
+    featured: true,
+    image: dishEggMasala,
+    imageAlt: 'Indian Egg Masala curry simmered in spiced gravy',
   },
   {
     id: 'main-egg-masala',
@@ -104,9 +104,9 @@ export const MENU_ITEMS = [
       'Boiled eggs simmered in a rich home-style onion-tomato masala gravy.',
     price: '₹240',
     isVegetarian: false,
-    featured: false,
-    image: null,
-    imageAlt: null,
+    featured: true,
+    image: dishEggMasala,
+    imageAlt: 'Indian Egg Masala curry simmered in spiced gravy',
   },
   {
     id: 'chinese-noodles-lollipop',
@@ -117,8 +117,8 @@ export const MENU_ITEMS = [
     price: '₹249',
     isVegetarian: false,
     featured: true,
-    image: dish2,
-    imageAlt: 'Spiced Indo-Chinese starter presentation',
+    image: dishHakkaNoodles,
+    imageAlt: 'Wok-tossed Hakka Noodles presentation',
   },
 ];
 
@@ -129,8 +129,8 @@ export const FEATURED_SPECIALTIES = [
     name: 'Paneer Paratha (₹150)',
     description:
       'A guest favourite from Shakti Swaad—generously stuffed with seasoned paneer and served warm.',
-    image: dish1,
-    imageAlt: 'Warm artisanal Indian bread and curry',
+    image: dishPaneerParatha,
+    imageAlt: 'Golden Paneer Paratha',
   },
   {
     id: 'spec-2',
@@ -147,7 +147,7 @@ export const FEATURED_SPECIALTIES = [
     name: 'Egg Hakka Noodles & Chicken Lollipop (₹249)',
     description:
       'Classic wok-tossed hakka noodles served alongside crisp Indo-Chinese chicken lollipops.',
-    image: restaurantWindow,
-    imageAlt: 'Intimate dining table at Shakti Swaad, Shakti Heritage Inn',
+    image: dishHakkaNoodles,
+    imageAlt: 'Wok-tossed Egg Hakka Noodles',
   },
 ];
