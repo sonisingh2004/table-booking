@@ -40,8 +40,8 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isSolid
-            ? 'bg-[#241B1A]/80 backdrop-blur-xl border-b border-[#D7B77C]/25 py-3.5 shadow-lg'
-            : 'bg-gradient-to-b from-[#241B1A]/80 via-[#241B1A]/40 to-transparent py-5'
+            ? 'bg-[#211914]/92 backdrop-blur-md border-b border-[#C9A96B]/20 py-3.5 shadow-lg'
+            : 'bg-gradient-to-b from-[#211914]/75 via-[#211914]/35 to-transparent py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between">
@@ -54,7 +54,7 @@ export default function Navbar() {
             <span className="font-serif text-xl sm:text-2xl tracking-wide text-white font-semibold leading-none">
               {BRAND.name}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.28em] text-[#D7B77C] mt-1 font-medium">
+            <span className="text-[10px] uppercase tracking-[0.28em] text-[#C9A96B] mt-1 font-medium">
               Bhubaneswar
             </span>
           </Link>
@@ -73,7 +73,7 @@ export default function Navbar() {
                   `group relative text-sm tracking-wide transition-colors py-1 ${
                     isActive
                       ? 'text-white font-medium'
-                      : 'text-[#F8F5EF]/85 hover:text-white'
+                      : 'text-[#F4EDE2]/85 hover:text-white'
                   }`
                 }
               >
@@ -81,7 +81,7 @@ export default function Navbar() {
                   <>
                     {link.label}
                     <span
-                      className={`absolute left-0 bottom-0 w-full h-[1.5px] bg-[#C66B4E] origin-left transition-transform duration-300 ${
+                      className={`absolute left-0 bottom-0 w-full h-[1.5px] bg-[#B96649] origin-left transition-transform duration-300 ${
                         isActive
                           ? 'scale-x-100'
                           : 'scale-x-0 group-hover:scale-x-100'
@@ -97,7 +97,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center">
             <Link
               to="/reservation"
-              className="px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-semibold bg-[#D7B77C] text-[#241B1A] hover:bg-[#C66B4E] hover:text-white transition-colors duration-300"
+              className="px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-semibold bg-[#C9A96B] text-[#211914] hover:bg-[#B96649] hover:text-white hover:-translate-y-0.5 transition-all duration-300"
             >
               Reserve a Table
             </Link>
@@ -110,7 +110,7 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 text-[#F8F5EF] hover:text-[#D7B77C] transition-colors"
+            className="md:hidden p-2 text-[#F4EDE2] hover:text-[#C9A96B] transition-colors"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -129,7 +129,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-[#241B1A] flex flex-col justify-between pt-28 pb-10 px-8 md:hidden"
+            className="fixed inset-0 z-40 bg-[#211914] flex flex-col justify-between pt-28 pb-10 px-8 md:hidden"
           >
             <nav className="flex flex-col gap-5" aria-label="Mobile Links">
               {NAV_LINKS.map((link, idx) => (
@@ -144,10 +144,10 @@ export default function Navbar() {
                     end={link.to === '/'}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `block font-serif text-3xl transition-colors border-b border-[#D7B77C]/15 pb-3 ${
+                      `block font-serif text-3xl transition-colors border-b border-[#C9A96B]/15 pb-3 ${
                         isActive
-                          ? 'text-[#D7B77C]'
-                          : 'text-[#F8F5EF] hover:text-[#D7B77C]'
+                          ? 'text-[#C9A96B]'
+                          : 'text-[#F4EDE2] hover:text-[#C9A96B]'
                       }`
                     }
                   >
@@ -166,7 +166,7 @@ export default function Navbar() {
               <Link
                 to="/reservation"
                 onClick={() => setMobileOpen(false)}
-                className="block w-full text-center py-4 text-xs uppercase tracking-[0.2em] font-semibold bg-[#D7B77C] text-[#241B1A] hover:bg-[#F8F5EF] transition-colors"
+                className="block w-full text-center py-4 text-xs uppercase tracking-[0.2em] font-semibold bg-[#C9A96B] text-[#211914] hover:bg-[#F4EDE2] transition-colors"
               >
                 Reserve a Table
               </Link>

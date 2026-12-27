@@ -63,7 +63,7 @@ export default function StepTwoDetails({ data, onChange, onBack, onNext }) {
       <div>
         <label
           htmlFor="customerName"
-          className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2.5"
+          className="block text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-2.5"
         >
           Full Name *
         </label>
@@ -77,17 +77,17 @@ export default function StepTwoDetails({ data, onChange, onBack, onNext }) {
           onChange={(e) => handleFieldChange('customerName', e.target.value)}
           aria-invalid={Boolean(errors.customerName)}
           aria-describedby={errors.customerName ? 'customerName-error' : undefined}
-          className={`w-full px-4 py-3.5 bg-white border text-sm text-[#241B1A] placeholder:text-[#77716C]/60 transition-colors focus:outline-none ${
+          className={`w-full px-4 py-3.5 bg-white border text-sm text-[#211914] placeholder:text-[#77716C]/60 transition-colors focus:outline-none ${
             errors.customerName
-              ? 'border-[#C66B4E] ring-1 ring-[#C66B4E]/30'
-              : 'border-[#D7B77C]/40 focus:border-[#C66B4E]'
+              ? 'border-[#B96649] ring-1 ring-[#B96649]/30'
+              : 'border-[#C9A96B]/40 focus:border-[#B96649]'
           }`}
         />
         {errors.customerName && (
           <p
             id="customerName-error"
             role="alert"
-            className="mt-1.5 text-xs text-[#C66B4E] font-medium"
+            className="mt-1.5 text-xs text-[#B96649] font-medium"
           >
             {errors.customerName}
           </p>
@@ -99,7 +99,7 @@ export default function StepTwoDetails({ data, onChange, onBack, onNext }) {
         <div>
           <label
             htmlFor="email"
-            className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2.5"
+            className="block text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-2.5"
           >
             Email Address *
           </label>
@@ -113,17 +113,17 @@ export default function StepTwoDetails({ data, onChange, onBack, onNext }) {
             onChange={(e) => handleFieldChange('email', e.target.value)}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'email-error' : undefined}
-            className={`w-full px-4 py-3.5 bg-white border text-sm text-[#241B1A] placeholder:text-[#77716C]/60 transition-colors focus:outline-none ${
+            className={`w-full px-4 py-3.5 bg-white border text-sm text-[#211914] placeholder:text-[#77716C]/60 transition-colors focus:outline-none ${
               errors.email
-                ? 'border-[#C66B4E] ring-1 ring-[#C66B4E]/30'
-                : 'border-[#D7B77C]/40 focus:border-[#C66B4E]'
+                ? 'border-[#B96649] ring-1 ring-[#B96649]/30'
+                : 'border-[#C9A96B]/40 focus:border-[#B96649]'
             }`}
           />
           {errors.email && (
             <p
               id="email-error"
               role="alert"
-              className="mt-1.5 text-xs text-[#C66B4E] font-medium"
+              className="mt-1.5 text-xs text-[#B96649] font-medium"
             >
               {errors.email}
             </p>
@@ -133,7 +133,7 @@ export default function StepTwoDetails({ data, onChange, onBack, onNext }) {
         <div>
           <label
             htmlFor="mobile"
-            className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2.5"
+            className="block text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-2.5"
           >
             Mobile Number *
           </label>
@@ -147,17 +147,17 @@ export default function StepTwoDetails({ data, onChange, onBack, onNext }) {
             onChange={(e) => handleFieldChange('mobile', e.target.value)}
             aria-invalid={Boolean(errors.mobile)}
             aria-describedby={errors.mobile ? 'mobile-error' : undefined}
-            className={`w-full px-4 py-3.5 bg-white border text-sm text-[#241B1A] placeholder:text-[#77716C]/60 transition-colors focus:outline-none ${
+            className={`w-full px-4 py-3.5 bg-white border text-sm text-[#211914] placeholder:text-[#77716C]/60 transition-colors focus:outline-none ${
               errors.mobile
-                ? 'border-[#C66B4E] ring-1 ring-[#C66B4E]/30'
-                : 'border-[#D7B77C]/40 focus:border-[#C66B4E]'
+                ? 'border-[#B96649] ring-1 ring-[#B96649]/30'
+                : 'border-[#C9A96B]/40 focus:border-[#B96649]'
             }`}
           />
           {errors.mobile && (
             <p
               id="mobile-error"
               role="alert"
-              className="mt-1.5 text-xs text-[#C66B4E] font-medium"
+              className="mt-1.5 text-xs text-[#B96649] font-medium"
             >
               {errors.mobile}
             </p>
@@ -169,7 +169,7 @@ export default function StepTwoDetails({ data, onChange, onBack, onNext }) {
       <div>
         <label
           htmlFor="specialRequests"
-          className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2.5"
+          className="block text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-2.5"
         >
           Special Requests{' '}
           <span className="text-[#77716C] font-normal">(Optional)</span>
@@ -181,16 +181,16 @@ export default function StepTwoDetails({ data, onChange, onBack, onNext }) {
           placeholder="Dietary preferences, seating notes, or celebration details..."
           value={data.specialRequests}
           onChange={(e) => handleFieldChange('specialRequests', e.target.value)}
-          className="w-full px-4 py-3 bg-white border border-[#D7B77C]/40 text-sm text-[#241B1A] placeholder:text-[#77716C]/60 focus:border-[#C66B4E] focus:outline-none transition-colors resize-y"
+          className="w-full px-4 py-3 bg-white border border-[#C9A96B]/40 text-sm text-[#211914] placeholder:text-[#77716C]/60 focus:border-[#B96649] focus:outline-none transition-colors resize-y"
         />
       </div>
 
       {/* Navigation Buttons */}
-      <div className="pt-4 border-t border-[#D7B77C]/25 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="pt-4 border-t border-[#C9A96B]/25 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#241B1A]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#241B1A] hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211914]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#211914] hover:border-[#B96649] hover:text-[#B96649] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
@@ -198,10 +198,10 @@ export default function StepTwoDetails({ data, onChange, onBack, onNext }) {
 
         <button
           type="submit"
-          className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#241B1A] text-[#F8F5EF] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#C66B4E] transition-colors cursor-pointer"
+          className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#211914] text-[#F4EDE2] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#B96649] transition-colors cursor-pointer"
         >
           <span>Continue to Review</span>
-          <ArrowRight className="w-4 h-4 text-[#D7B77C] transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRight className="w-4 h-4 text-[#C9A96B] transition-transform duration-300 group-hover:translate-x-1" />
         </button>
       </div>
     </form>

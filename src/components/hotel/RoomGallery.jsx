@@ -9,7 +9,7 @@ export default function RoomGallery({ images, roomName }) {
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#241B1A] border border-[#D7B77C]/25">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#211914] border border-[#C9A96B]/25">
         <AnimatePresence mode="wait">
           <motion.img
             key={current.src}
@@ -34,8 +34,8 @@ export default function RoomGallery({ images, roomName }) {
               aria-label={`View image ${idx + 1} of ${roomName}`}
               className={`relative aspect-[16/10] overflow-hidden border transition-all cursor-pointer ${
                 idx === activeIdx
-                  ? 'border-[#C66B4E] ring-2 ring-[#D7B77C]'
-                  : 'border-[#D7B77C]/25 opacity-70 hover:opacity-100'
+                  ? 'border-[#B96649] ring-2 ring-[#C9A96B]'
+                  : 'border-[#C9A96B]/25 opacity-70 hover:opacity-100'
               }`}
             >
               <img

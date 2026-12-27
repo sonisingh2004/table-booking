@@ -11,13 +11,13 @@ export default function RoomDetails({
   const nights = calculateNights(bookingData.checkIn, bookingData.checkOut);
 
   return (
-    <div className="bg-white border border-[#D7B77C]/35 p-6 sm:p-8 lg:p-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#D7B77C]/20">
+    <div className="bg-white border border-[#C9A96B]/35 p-6 sm:p-8 lg:p-10 space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#C9A96B]/20">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#C66B4E] font-semibold mb-1">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#B96649] font-semibold mb-1">
             {room.category} • SAMPLE ACCOMMODATION
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#241B1A]">
+          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#211914]">
             {room.name}
           </h2>
         </div>
@@ -25,7 +25,7 @@ export default function RoomDetails({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-[#C66B4E] hover:text-[#241B1A] transition-colors self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-[#B96649] hover:text-[#211914] transition-colors self-start sm:self-auto cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Rooms</span>
@@ -44,20 +44,20 @@ export default function RoomDetails({
             </p>
 
             {/* Selected Stay Summary */}
-            <div className="bg-[#F8F5EF]/80 border border-[#D7B77C]/25 p-5 space-y-3 text-sm">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#C66B4E] font-semibold">
+            <div className="bg-[#F4EDE2]/80 border border-[#C9A96B]/25 p-5 space-y-3 text-sm">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#B96649] font-semibold">
                 YOUR SELECTED STAY
               </p>
-              <div className="flex items-center gap-2.5 text-[#241B1A]">
-                <Calendar className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 text-[#211914]">
+                <Calendar className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
                 <span>
                   {formatStayDate(bookingData.checkIn)} —{' '}
                   {formatStayDate(bookingData.checkOut)} ({nights}{' '}
                   {nights === 1 ? 'Night' : 'Nights'})
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 text-[#241B1A]">
-                <Users className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 text-[#211914]">
+                <Users className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
                 <span>
                   {bookingData.adults}{' '}
                   {bookingData.adults === 1 ? 'Adult' : 'Adults'}
@@ -68,8 +68,8 @@ export default function RoomDetails({
                     : ''}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5 text-[#241B1A]">
-                <BedDouble className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 text-[#211914]">
+                <BedDouble className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
                 <span>
                   {bookingData.numberOfRooms}{' '}
                   {bookingData.numberOfRooms === 1 ? 'Room' : 'Rooms'} •{' '}
@@ -80,7 +80,7 @@ export default function RoomDetails({
 
             {room.amenities && room.amenities.length > 0 && (
               <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-[#C66B4E] font-semibold mb-2">
+                <p className="text-xs uppercase tracking-[0.18em] text-[#B96649] font-semibold mb-2">
                   Amenities
                 </p>
                 <ul className="grid grid-cols-2 gap-2 text-xs text-[#77716C]">
@@ -93,7 +93,7 @@ export default function RoomDetails({
 
             <div className="flex items-start gap-2.5 text-xs text-[#77716C] italic">
               <Info
-                className="w-4 h-4 text-[#D7B77C] shrink-0 mt-0.5"
+                className="w-4 h-4 text-[#C9A96B] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <p>
@@ -106,10 +106,10 @@ export default function RoomDetails({
           <button
             type="button"
             onClick={onContinue}
-            className="group w-full inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#C66B4E] text-white text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#241B1A] transition-colors cursor-pointer"
+            className="group w-full inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#B96649] text-white text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#211914] transition-colors cursor-pointer"
           >
             <span>Continue to Booking</span>
-            <ArrowRight className="w-4 h-4 text-[#D7B77C] transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight className="w-4 h-4 text-[#C9A96B] transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
       </div>

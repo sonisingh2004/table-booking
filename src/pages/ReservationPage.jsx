@@ -51,7 +51,7 @@ export default function ReservationPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#241B1A]">
+    <div className="min-h-screen flex flex-col bg-[#F4EDE2] text-[#211914]">
       <Navbar />
 
       <main className="flex-1">
@@ -65,16 +65,16 @@ export default function ReservationPage() {
         />
 
         {/* Clear Separation Banner: Switch to Hotel Stay */}
-        <div className="bg-[#241B1A] text-[#F8F5EF] border-y border-[#D7B77C]/25">
+        <div className="bg-[#211914] text-[#F4EDE2] border-y border-[#C9A96B]/25">
           <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <span className="uppercase tracking-[0.2em] text-[#D7B77C] font-medium">
+            <span className="uppercase tracking-[0.2em] text-[#C9A96B] font-medium">
               Shakti Swaad • Table Reservations
             </span>
             <Link
               to="/hotel-booking"
-              className="inline-flex items-center gap-2 text-[#F8F5EF]/85 hover:text-[#C66B4E] transition-colors"
+              className="inline-flex items-center gap-2 text-[#F4EDE2]/85 hover:text-[#B96649] transition-colors"
             >
-              <BedDouble className="w-3.5 h-3.5 text-[#D7B77C]" aria-hidden="true" />
+              <BedDouble className="w-3.5 h-3.5 text-[#C9A96B]" aria-hidden="true" />
               <span>Looking to book a Hotel Room? Switch to Hotel Stay →</span>
             </Link>
           </div>
@@ -108,7 +108,7 @@ export default function ReservationPage() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className="rounded-2xl bg-white/80 backdrop-blur-lg border border-[#D7B77C]/40 p-6 sm:p-8 lg:p-10 shadow-lg"
+                      className="rounded-2xl bg-white/80 backdrop-blur-lg border border-[#C9A96B]/40 p-6 sm:p-8 lg:p-10 shadow-lg"
                     >
                       {step === 1 && (
                         <StepOneVisit

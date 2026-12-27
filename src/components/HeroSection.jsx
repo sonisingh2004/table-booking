@@ -18,13 +18,13 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#241B1A] text-[#F8F5EF]"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#211914] text-[#F4EDE2]"
     >
-      {/* Full-bleed Native-Scale Background Video for Maximum Sharpness */}
+      {/* Full-bleed Background Video with Subtle Cinematic Zoom */}
       <motion.div
-        initial={{ clipPath: 'inset(4% 2% 4% 2%)' }}
-        animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ clipPath: 'inset(3% 1.5% 3% 1.5%)', scale: 1.07 }}
+        animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
+        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         className="absolute inset-0 z-0 overflow-hidden"
       >
         <video
@@ -39,14 +39,14 @@ export default function HeroSection() {
           className="w-full h-full object-cover object-center"
         />
 
-        {/* Subtle Scrim Only Behind Text Areas so Video Clarity Shines */}
+        {/* Balanced Directional Gradient Scrim for Crisp Editorial Readability */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#241B1A]/75 via-[#241B1A]/25 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#211914]/80 via-[#211914]/35 to-[#211914]/15"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#241B1A]/80 via-transparent to-[#241B1A]/30"
+          className="absolute inset-0 bg-gradient-to-t from-[#211914]/85 via-transparent to-[#211914]/35"
         />
       </motion.div>
 
@@ -58,16 +58,19 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
           {/* Left: Oversized Editorial Typography */}
           <motion.div style={{ y: titleY }} className="lg:col-span-8">
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-[11px] uppercase tracking-[0.32em] text-[#D7B77C] font-medium mb-6 drop-shadow"
+              className="flex items-center gap-3 mb-6"
             >
-              {BRAND.name} — Bhubaneswar, Odisha
-            </motion.p>
+              <span className="h-[1px] w-8 bg-[#C9A96B]" aria-hidden="true" />
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[#C9A96B] font-medium drop-shadow">
+                {BRAND.name} &mdash; Bhubaneswar, Odisha
+              </p>
+            </motion.div>
 
-            <h1 className="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] font-normal text-white leading-[0.98] tracking-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]">
+            <h1 className="font-serif text-5xl sm:text-7xl lg:text-[5.25rem] font-normal text-white leading-[0.98] tracking-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]">
               <span className="block overflow-hidden">
                 <motion.span
                   initial={{ y: '100%' }}
@@ -83,7 +86,7 @@ export default function HeroSection() {
                   initial={{ y: '100%' }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.9, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                  className="block italic text-[#D7B77C]"
+                  className="block italic text-[#C9A96B]"
                 >
                   Craft &amp; Hospitality
                 </motion.span>
@@ -106,19 +109,19 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4 lg:border-l lg:border-[#D7B77C]/50 lg:pl-8 space-y-6 pb-2"
+            className="lg:col-span-4 lg:border-l lg:border-[#C9A96B]/50 lg:pl-8 space-y-6 pb-2"
           >
-            <p className="text-sm sm:text-base text-[#F8F5EF]/95 leading-relaxed font-light max-w-sm drop-shadow">
+            <p className="text-sm sm:text-base text-[#F4EDE2]/95 leading-relaxed font-light max-w-sm drop-shadow">
               {HERO_CONTENT.description}
             </p>
 
             <div>
               <Link
                 to="/reservation"
-                className="group inline-flex items-center gap-2.5 px-7 py-4 bg-[#C66B4E] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#D7B77C] hover:text-[#241B1A] transition-colors shadow-lg"
+                className="group inline-flex items-center gap-2.5 px-7 py-4 bg-[#B96649] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#C9A96B] hover:text-[#211914] hover:-translate-y-0.5 transition-all duration-300 shadow-lg"
               >
                 <span>Reserve a Table</span>
-                <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </Link>
             </div>
           </motion.div>
@@ -126,8 +129,8 @@ export default function HeroSection() {
       </div>
 
       {/* Bottom Editorial Bar */}
-      <div className="relative z-20 border-t border-white/15 bg-[#241B1A]/65 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3.5 flex items-center justify-between text-[11px] uppercase tracking-[0.24em] text-[#D7B77C]/85">
+      <div className="relative z-20 border-t border-white/15 bg-[#211914]/65 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3.5 flex items-center justify-between text-[11px] uppercase tracking-[0.24em] text-[#C9A96B]/85">
           <span>Shakti Swaad &bull; Plot No. 2, Bapuji Nagar</span>
           <a
             href="#booking-intro"

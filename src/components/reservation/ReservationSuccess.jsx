@@ -36,21 +36,21 @@ export default function ReservationSuccess({ data, onReset }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="bg-white border border-[#D7B77C]/40 p-8 sm:p-10 lg:p-12"
+      className="bg-white border border-[#C9A96B]/40 p-8 sm:p-10 lg:p-12"
     >
       <div className="text-center max-w-lg mx-auto mb-10">
         <CheckCircle2
-          className="w-12 h-12 text-[#D7B77C] mx-auto mb-5"
+          className="w-12 h-12 text-[#C9A96B] mx-auto mb-5"
           strokeWidth={1.35}
           aria-hidden="true"
         />
-        <p className="text-xs uppercase tracking-[0.26em] text-[#C66B4E] font-semibold mb-2">
+        <p className="text-xs uppercase tracking-[0.26em] text-[#B96649] font-semibold mb-2">
           WHATSAPP REQUEST PREPARED
         </p>
-        <h2 className="font-serif text-3xl sm:text-4xl text-[#241B1A] font-medium mb-4">
+        <h2 className="font-serif text-3xl sm:text-4xl text-[#211914] font-medium mb-4">
           Your Request Is Ready
         </h2>
-        <div className="w-14 h-[1px] bg-[#D7B77C] mx-auto mb-5" aria-hidden="true" />
+        <div className="w-14 h-[1px] bg-[#C9A96B] mx-auto mb-5" aria-hidden="true" />
         <p className="text-sm sm:text-base text-[#77716C] leading-relaxed">
           Your booking details are ready. Continue to WhatsApp and press Send to
           send your request to our restaurant team. Table availability will be
@@ -59,45 +59,45 @@ export default function ReservationSuccess({ data, onReset }) {
       </div>
 
       {/* Entered Details Summary */}
-      <div className="bg-[#F8F5EF]/70 border border-[#D7B77C]/25 p-6 mb-10">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-[#C66B4E] font-semibold mb-4">
+      <div className="bg-[#F4EDE2]/70 border border-[#C9A96B]/25 p-6 mb-10">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-[#B96649] font-semibold mb-4">
           ENTERED REQUEST SUMMARY — {BRAND.name}
         </p>
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm">
           <div>
             <dt className="text-xs text-[#77716C]">Date</dt>
-            <dd className="font-medium text-[#241B1A]">
+            <dd className="font-medium text-[#211914]">
               {formatSummaryDate(data.diningDate)}
             </dd>
           </div>
           <div>
             <dt className="text-xs text-[#77716C]">Preferred Time</dt>
-            <dd className="font-medium text-[#241B1A]">{data.preferredTime}</dd>
+            <dd className="font-medium text-[#211914]">{data.preferredTime}</dd>
           </div>
           <div>
             <dt className="text-xs text-[#77716C]">Guests</dt>
-            <dd className="font-medium text-[#241B1A]">
+            <dd className="font-medium text-[#211914]">
               {data.guestCount} {data.guestCount === 1 ? 'Guest' : 'Guests'}
             </dd>
           </div>
           <div>
             <dt className="text-xs text-[#77716C]">Occasion</dt>
-            <dd className="font-medium text-[#241B1A]">
+            <dd className="font-medium text-[#211914]">
               {data.occasion || 'Regular Dining'}
             </dd>
           </div>
           <div>
             <dt className="text-xs text-[#77716C]">Email</dt>
-            <dd className="font-medium text-[#241B1A] break-all">{data.email}</dd>
+            <dd className="font-medium text-[#211914] break-all">{data.email}</dd>
           </div>
           <div>
             <dt className="text-xs text-[#77716C]">Mobile</dt>
-            <dd className="font-medium text-[#241B1A]">{data.mobile}</dd>
+            <dd className="font-medium text-[#211914]">{data.mobile}</dd>
           </div>
           {data.specialRequests.trim() && (
             <div className="sm:col-span-2">
               <dt className="text-xs text-[#77716C]">Special Requests</dt>
-              <dd className="text-[#241B1A]">{data.specialRequests}</dd>
+              <dd className="text-[#211914]">{data.specialRequests}</dd>
             </div>
           )}
         </dl>
@@ -116,16 +116,16 @@ export default function ReservationSuccess({ data, onReset }) {
 
         <Link
           to="/"
-          className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#241B1A] text-[#F8F5EF] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#C66B4E] transition-colors"
+          className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#211914] text-[#F4EDE2] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#B96649] transition-colors"
         >
-          <Home className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+          <Home className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
           <span>Return to Homepage</span>
         </Link>
 
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-[#241B1A]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#241B1A] hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-[#211914]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#211914] hover:border-[#B96649] hover:text-[#B96649] transition-colors cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" />
           <span>Start Another Reservation</span>

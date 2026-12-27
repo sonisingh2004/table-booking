@@ -1,12 +1,19 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { HeartHandshake, Sparkles, Users, UtensilsCrossed } from 'lucide-react';
+import { RevealMask } from './RevealText';
 import { DINING_EXPERIENCES } from '../data/homeContent';
 
 const EXPERIENCE_ICONS = [Users, Sparkles, UtensilsCrossed];
 
 export default function ExperiencesAmenitiesSection() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const imageWrapRef = useRef(null);
+  const isImageInView = useInView(imageWrapRef, {
+    once: true,
+    amount: 0.2,
+    margin: '0px 0px -60px 0px',
+  });
   const activeItem =
     DINING_EXPERIENCES.highlights[activeIdx] ||
     DINING_EXPERIENCES.highlights[0];
@@ -14,23 +21,27 @@ export default function ExperiencesAmenitiesSection() {
   return (
     <section
       id="experiences"
-      className="bg-[#F8F5EF] text-[#241B1A] py-24 lg:py-36 overflow-hidden"
+      className="bg-[#F4EDE2] text-[#211914] py-24 lg:py-36 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Top Heading */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
           <div className="lg:col-span-7">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#78816A] font-semibold mb-4">
-              03 — EXPERIENCES &amp; HOSPITALITY
-            </p>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#241B1A] leading-[1.06]">
-              {DINING_EXPERIENCES.heading}
-            </h2>
+            <RevealMask>
+              <p className="text-xs uppercase tracking-[0.28em] text-[#777B68] font-semibold mb-4">
+                03 — EXPERIENCES &amp; HOSPITALITY
+              </p>
+            </RevealMask>
+            <RevealMask delay={0.08}>
+              <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#211914] leading-[1.06]">
+                {DINING_EXPERIENCES.heading}
+              </h2>
+            </RevealMask>
           </div>
 
           <div className="lg:col-span-5 flex items-start gap-3 text-sm text-[#77716C] leading-relaxed">
             <HeartHandshake
-              className="w-5 h-5 text-[#C66B4E] shrink-0 mt-0.5"
+              className="w-5 h-5 text-[#B96649] shrink-0 mt-0.5"
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -40,9 +51,18 @@ export default function ExperiencesAmenitiesSection() {
 
         {/* Interactive Split: Masked Image Frame + Oversized Typographic List */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: Dynamic Large Photograph */}
-          <div className="lg:col-span-6">
-            <div className="relative overflow-hidden aspect-[4/3] bg-[#241B1A] shadow-xl">
+          {/* Left: Dynamic Large Photograph with Curtain Reveal */}
+          <div ref={imageWrapRef} className="lg:col-span-6">
+            <motion.div
+              initial={{ clipPath: 'inset(0% 100% 0% 0%)', scale: 1.08 }}
+              animate={
+                isImageInView
+                  ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }
+                  : { clipPath: 'inset(0% 100% 0% 0%)', scale: 1.08 }
+              }
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="relative overflow-hidden aspect-[4/3] bg-[#211914] shadow-xl"
+            >
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeItem.id}
@@ -55,14 +75,14 @@ export default function ExperiencesAmenitiesSection() {
                   className="w-full h-full object-cover"
                 />
               </AnimatePresence>
-              <div className="absolute top-4 left-4 bg-[#241B1A]/80 backdrop-blur-sm px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#D7B77C]">
+              <div className="absolute top-4 left-4 bg-[#211914]/80 backdrop-blur-sm px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#C9A96B]">
                 {activeItem.number} — {activeItem.title}
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* Right: Interactive Editorial List */}
-          <div className="lg:col-span-6 divide-y divide-[#D7B77C]/40 border-y border-[#D7B77C]/40">
+          <div className="lg:col-span-6 divide-y divide-[#C9A96B]/40 border-y border-[#C9A96B]/40">
             {DINING_EXPERIENCES.highlights.map((item, idx) => {
               const Icon = EXPERIENCE_ICONS[idx % EXPERIENCE_ICONS.length];
               const isActive = idx === activeIdx;
@@ -79,7 +99,7 @@ export default function ExperiencesAmenitiesSection() {
                     <div className="flex items-center gap-4">
                       <Icon
                         className={`w-5 h-5 transition-colors ${
-                          isActive ? 'text-[#C66B4E]' : 'text-[#78816A]/60'
+                          isActive ? 'text-[#B96649]' : 'text-[#777B68]/60'
                         }`}
                         strokeWidth={1.5}
                         aria-hidden="true"
@@ -87,8 +107,8 @@ export default function ExperiencesAmenitiesSection() {
                       <h3
                         className={`font-serif text-3xl sm:text-4xl transition-colors ${
                           isActive
-                            ? 'text-[#241B1A] font-medium'
-                            : 'text-[#241B1A]/50 group-hover:text-[#241B1A]'
+                            ? 'text-[#211914] font-medium'
+                            : 'text-[#211914]/50 group-hover:text-[#211914]'
                         }`}
                       >
                         {item.title}
@@ -97,7 +117,7 @@ export default function ExperiencesAmenitiesSection() {
 
                     <span
                       className={`font-serif text-xl transition-colors ${
-                        isActive ? 'text-[#C66B4E]' : 'text-[#77716C]/60'
+                        isActive ? 'text-[#B96649]' : 'text-[#77716C]/60'
                       }`}
                     >
                       {item.number}

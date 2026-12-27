@@ -16,7 +16,7 @@ export default function PageHero({
   });
   const titleY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
 
-  const bgClass = variant === 'burgundy' ? 'bg-[#3B1E1B]' : 'bg-[#241B1A]';
+  const bgClass = variant === 'burgundy' ? 'bg-[#3B1E1B]' : 'bg-[#211914]';
 
   return (
     <section
@@ -40,11 +40,11 @@ export default function PageHero({
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-10 bg-gradient-to-r from-[#241B1A]/85 via-[#241B1A]/45 to-[#241B1A]/20"
+        className="absolute inset-0 z-10 bg-gradient-to-r from-[#211914]/85 via-[#211914]/45 to-[#211914]/20"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-10 bg-gradient-to-t from-[#241B1A] via-transparent to-[#241B1A]/35"
+        className="absolute inset-0 z-10 bg-gradient-to-t from-[#211914] via-transparent to-[#211914]/35"
       />
 
       <motion.div
@@ -59,8 +59,8 @@ export default function PageHero({
               transition={{ duration: 0.65 }}
               className="flex items-center gap-3 mb-4"
             >
-              <span className="h-[1px] w-8 bg-[#C66B4E]" aria-hidden="true" />
-              <p className="text-[11px] uppercase tracking-[0.28em] text-[#D7B77C] font-medium">
+              <span className="h-[1px] w-8 bg-[#B96649]" aria-hidden="true" />
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#C9A96B] font-medium">
                 {eyebrow}
               </p>
             </motion.div>
@@ -82,7 +82,7 @@ export default function PageHero({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.25 }}
-              className="lg:col-span-4 lg:border-l lg:border-[#D7B77C]/40 lg:pl-6 text-sm sm:text-base text-[#F8F5EF]/80 leading-relaxed font-light"
+              className="lg:col-span-4 lg:border-l lg:border-[#C9A96B]/40 lg:pl-6 text-sm sm:text-base text-[#F4EDE2]/80 leading-relaxed font-light"
             >
               {description}
             </motion.p>

@@ -3,6 +3,7 @@ import { HeartHandshake, UtensilsCrossed, Users } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import PageHero from '../components/PageHero';
 import ReservationCTA from '../components/ReservationCTA';
+import { RevealLine, RevealMask } from '../components/RevealText';
 import Footer from '../components/Footer';
 import { ABOUT_PAGE_CONTENT } from '../data/aboutData';
 
@@ -16,7 +17,7 @@ export default function AboutPage() {
   const { hero, introduction, philosophy, atmosphere } = ABOUT_PAGE_CONTENT;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#241B1A]">
+    <div className="min-h-screen flex flex-col bg-[#F4EDE2] text-[#211914]">
       <Navbar />
 
       <main className="flex-1">
@@ -29,7 +30,7 @@ export default function AboutPage() {
         />
 
         {/* 01 — Editorial Introduction */}
-        <section className="py-24 lg:py-36 bg-[#F8F5EF] overflow-hidden">
+        <section className="py-24 lg:py-36 bg-[#F4EDE2] overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               <motion.div
@@ -49,7 +50,7 @@ export default function AboutPage() {
                 </div>
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute -bottom-5 -right-5 lg:right-8 w-36 h-36 border border-[#D7B77C]/50 pointer-events-none"
+                  className="hidden sm:block absolute -bottom-5 -right-5 lg:right-8 w-36 h-36 border border-[#C9A96B]/50 pointer-events-none"
                 />
               </motion.div>
 
@@ -62,17 +63,21 @@ export default function AboutPage() {
               >
                 <span
                   aria-hidden="true"
-                  className="font-serif text-7xl sm:text-8xl text-[#C66B4E]/35 leading-none select-none block mb-2"
+                  className="font-serif text-7xl sm:text-8xl text-[#B96649]/35 leading-none select-none block mb-2"
                 >
                   01
                 </span>
-                <p className="text-xs uppercase tracking-[0.26em] text-[#C66B4E] font-semibold mb-4">
-                  {introduction.eyebrow}
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#241B1A] leading-[1.12] mb-6">
-                  {introduction.heading}
-                </h2>
-                <div className="w-16 h-[2px] bg-[#D7B77C] mb-7" aria-hidden="true" />
+                <RevealMask>
+                  <p className="text-xs uppercase tracking-[0.26em] text-[#B96649] font-semibold mb-4">
+                    {introduction.eyebrow}
+                  </p>
+                </RevealMask>
+                <RevealMask delay={0.08}>
+                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#211914] leading-[1.12] mb-6">
+                    {introduction.heading}
+                  </h2>
+                </RevealMask>
+                <RevealLine className="w-16 h-[2px] bg-[#C9A96B] mb-7" />
                 <div className="space-y-5 text-base sm:text-lg text-[#4F4844] leading-relaxed">
                   {introduction.paragraphs.map((text, idx) => (
                     <p key={idx}>{text}</p>
@@ -84,7 +89,7 @@ export default function AboutPage() {
         </section>
 
         {/* 02 — Property Highlights (Typographic Editorial Rows) */}
-        <section className="py-24 lg:py-32 bg-[#241B1A] text-[#F8F5EF] overflow-hidden">
+        <section className="py-24 lg:py-32 bg-[#211914] text-[#F4EDE2] overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <motion.div
@@ -96,19 +101,23 @@ export default function AboutPage() {
               >
                 <span
                   aria-hidden="true"
-                  className="font-serif text-7xl text-[#D7B77C]/20 leading-none select-none block mb-2"
+                  className="font-serif text-7xl text-[#C9A96B]/20 leading-none select-none block mb-2"
                 >
                   02
                 </span>
-                <p className="text-xs uppercase tracking-[0.26em] text-[#D7B77C] font-medium mb-4">
-                  {philosophy.eyebrow}
-                </p>
-                <h2 className="font-serif text-4xl sm:text-5xl font-normal text-white leading-[1.1]">
-                  {philosophy.heading}
-                </h2>
+                <RevealMask>
+                  <p className="text-xs uppercase tracking-[0.26em] text-[#C9A96B] font-medium mb-4">
+                    {philosophy.eyebrow}
+                  </p>
+                </RevealMask>
+                <RevealMask delay={0.08}>
+                  <h2 className="font-serif text-4xl sm:text-5xl font-normal text-white leading-[1.1]">
+                    {philosophy.heading}
+                  </h2>
+                </RevealMask>
               </motion.div>
 
-              <div className="lg:col-span-7 divide-y divide-[#D7B77C]/25 border-y border-[#D7B77C]/25">
+              <div className="lg:col-span-7 divide-y divide-[#C9A96B]/25 border-y border-[#C9A96B]/25">
                 {philosophy.pillars.map((pillar, idx) => {
                   const Icon = PILLAR_ICONS[pillar.id] || UtensilsCrossed;
                   return (
@@ -121,15 +130,15 @@ export default function AboutPage() {
                       className="py-8 sm:py-10 flex items-start gap-6 group"
                     >
                       <Icon
-                        className="w-6 h-6 text-[#C66B4E] shrink-0 mt-1"
+                        className="w-6 h-6 text-[#B96649] shrink-0 mt-1"
                         strokeWidth={1.35}
                         aria-hidden="true"
                       />
                       <div>
-                        <h3 className="font-serif text-2xl sm:text-3xl text-white font-medium mb-2 group-hover:text-[#D7B77C] transition-colors">
+                        <h3 className="font-serif text-2xl sm:text-3xl text-white font-medium mb-2 group-hover:text-[#C9A96B] transition-colors">
                           {pillar.title}
                         </h3>
-                        <p className="text-sm sm:text-base text-[#F8F5EF]/75 leading-relaxed font-light">
+                        <p className="text-sm sm:text-base text-[#F4EDE2]/75 leading-relaxed font-light">
                           {pillar.description}
                         </p>
                       </div>
@@ -142,7 +151,7 @@ export default function AboutPage() {
         </section>
 
         {/* 03 — Asymmetric Space Collage */}
-        <section className="py-24 lg:py-36 bg-[#F8F5EF] overflow-hidden">
+        <section className="py-24 lg:py-36 bg-[#F4EDE2] overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -152,12 +161,16 @@ export default function AboutPage() {
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16"
             >
               <div className="lg:col-span-7">
-                <p className="text-xs uppercase tracking-[0.26em] text-[#78816A] font-semibold mb-3">
-                  03 — {atmosphere.eyebrow}
-                </p>
-                <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#241B1A] leading-[1.1]">
-                  {atmosphere.heading}
-                </h2>
+                <RevealMask>
+                  <p className="text-xs uppercase tracking-[0.26em] text-[#777B68] font-semibold mb-3">
+                    03 — {atmosphere.eyebrow}
+                  </p>
+                </RevealMask>
+                <RevealMask delay={0.08}>
+                  <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#211914] leading-[1.1]">
+                    {atmosphere.heading}
+                  </h2>
+                </RevealMask>
               </div>
               <p className="lg:col-span-5 text-base text-[#4F4844] leading-relaxed">
                 {atmosphere.description}

@@ -59,7 +59,7 @@ export default function GalleryPage() {
     selectedIndex !== null ? filteredItems[selectedIndex] : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#241B1A]">
+    <div className="min-h-screen flex flex-col bg-[#F4EDE2] text-[#211914]">
       <Navbar />
 
       <main className="flex-1">
@@ -72,7 +72,7 @@ export default function GalleryPage() {
         />
 
         {/* Category Filter Bar */}
-        <div className="sticky top-[60px] sm:top-[64px] z-30 bg-[#F8F5EF]/95 backdrop-blur-md border-b border-[#D7B77C]/35">
+        <div className="sticky top-[60px] sm:top-[64px] z-30 bg-[#F4EDE2]/95 backdrop-blur-md border-b border-[#C9A96B]/35">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div
               role="tablist"
@@ -94,7 +94,7 @@ export default function GalleryPage() {
                     className={`relative z-10 shrink-0 px-5 py-2 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-300 cursor-pointer ${
                       isActive
                         ? 'text-white'
-                        : 'text-[#241B1A]/75 hover:text-[#C66B4E]'
+                        : 'text-[#211914]/75 hover:text-[#B96649]'
                     }`}
                   >
                     {isActive && (
@@ -105,7 +105,7 @@ export default function GalleryPage() {
                           stiffness: 380,
                           damping: 30,
                         }}
-                        className="absolute inset-0 rounded-full bg-[#241B1A] -z-10 shadow-sm"
+                        className="absolute inset-0 rounded-full bg-[#211914] -z-10 shadow-sm"
                       />
                     )}
                     {category}
@@ -117,7 +117,7 @@ export default function GalleryPage() {
         </div>
 
         {/* Asymmetric Editorial Gallery Grid */}
-        <section className="py-16 lg:py-24 bg-[#F8F5EF]">
+        <section className="py-16 lg:py-24 bg-[#F4EDE2]">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <AnimatePresence mode="wait">
               <motion.div
@@ -139,7 +139,7 @@ export default function GalleryPage() {
                       delay: (idx % 6) * 0.05,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className={`group relative overflow-hidden bg-[#241B1A] border border-[#D7B77C]/25 hover:border-[#C66B4E]/60 shadow-md transition-colors duration-500 ${
+                    className={`group relative overflow-hidden bg-[#211914] border border-[#C9A96B]/25 hover:border-[#B96649]/60 shadow-md transition-colors duration-500 ${
                       activeCategory === 'All'
                         ? item.span
                         : 'md:col-span-4 md:row-span-1'
@@ -159,18 +159,18 @@ export default function GalleryPage() {
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#241B1A]/85 via-[#241B1A]/10 to-transparent opacity-65 group-hover:opacity-90 transition-opacity duration-500"
+                        className="absolute inset-0 bg-gradient-to-t from-[#211914]/85 via-[#211914]/10 to-transparent opacity-65 group-hover:opacity-90 transition-opacity duration-500"
                       />
                       <figcaption className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
                         <div>
-                          <span className="block text-[10px] uppercase tracking-[0.22em] text-[#D7B77C] mb-1">
+                          <span className="block text-[10px] uppercase tracking-[0.22em] text-[#C9A96B] mb-1">
                             {item.category}
                           </span>
                           <span className="font-serif text-lg sm:text-xl text-white tracking-wide">
                             {item.title}
                           </span>
                         </div>
-                        <span className="p-2 bg-[#241B1A]/75 border border-[#D7B77C]/40 text-[#F8F5EF] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span className="p-2 bg-[#211914]/75 border border-[#C9A96B]/40 text-[#F4EDE2] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                           <Expand className="w-4 h-4" aria-hidden="true" />
                         </span>
                       </figcaption>
@@ -199,13 +199,13 @@ export default function GalleryPage() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={closeLightbox}
-            className="fixed inset-0 z-50 bg-[#150F0E]/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#140F0C]/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
           >
             <button
               type="button"
               onClick={closeLightbox}
               aria-label="Close image viewer"
-              className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20 p-3 text-[#F8F5EF] hover:text-[#D7B77C] transition-colors cursor-pointer"
+              className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20 p-3 text-[#F4EDE2] hover:text-[#C9A96B] transition-colors cursor-pointer"
             >
               <X className="w-7 h-7" />
             </button>
@@ -218,7 +218,7 @@ export default function GalleryPage() {
                   showPrev();
                 }}
                 aria-label="Previous image"
-                className="absolute left-3 sm:left-6 z-20 p-3 bg-[#241B1A]/85 border border-[#D7B77C]/30 text-[#F8F5EF] hover:text-[#D7B77C] hover:border-[#D7B77C] transition-colors cursor-pointer"
+                className="absolute left-3 sm:left-6 z-20 p-3 bg-[#211914]/85 border border-[#C9A96B]/30 text-[#F4EDE2] hover:text-[#C9A96B] hover:border-[#C9A96B] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
@@ -236,10 +236,10 @@ export default function GalleryPage() {
               <img
                 src={activeItem.image}
                 alt={activeItem.alt}
-                className="max-h-[74vh] w-auto max-w-full object-contain border border-[#D7B77C]/25 shadow-2xl"
+                className="max-h-[74vh] w-auto max-w-full object-contain border border-[#C9A96B]/25 shadow-2xl"
               />
               <div className="mt-4 text-center px-4">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-[#D7B77C] mb-1">
+                <p className="text-[11px] uppercase tracking-[0.24em] text-[#C9A96B] mb-1">
                   {activeItem.category}
                 </p>
                 <p className="font-serif text-2xl text-white">
@@ -259,7 +259,7 @@ export default function GalleryPage() {
                   showNext();
                 }}
                 aria-label="Next image"
-                className="absolute right-3 sm:right-6 z-20 p-3 bg-[#241B1A]/85 border border-[#D7B77C]/30 text-[#F8F5EF] hover:text-[#D7B77C] hover:border-[#D7B77C] transition-colors cursor-pointer"
+                className="absolute right-3 sm:right-6 z-20 p-3 bg-[#211914]/85 border border-[#C9A96B]/30 text-[#F4EDE2] hover:text-[#C9A96B] hover:border-[#C9A96B] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>

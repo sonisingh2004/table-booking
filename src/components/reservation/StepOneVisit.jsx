@@ -119,9 +119,9 @@ export default function StepOneVisit({ data, onChange, onNext }) {
         <div>
           <label
             htmlFor="diningDate"
-            className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-3"
+            className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-3"
           >
-            <Calendar className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+            <Calendar className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
             <span>Dining Date *</span>
           </label>
           <input
@@ -133,14 +133,14 @@ export default function StepOneVisit({ data, onChange, onNext }) {
             onChange={handleDateChange}
             aria-invalid={Boolean(errors.diningDate)}
             aria-describedby={errors.diningDate ? 'diningDate-error' : undefined}
-            className={`w-full px-4 py-3.5 bg-white border text-sm text-[#241B1A] transition-colors focus:outline-none ${
+            className={`w-full px-4 py-3.5 bg-white border text-sm text-[#211914] transition-colors focus:outline-none ${
               errors.diningDate
-                ? 'border-[#C66B4E] ring-1 ring-[#C66B4E]/30'
-                : 'border-[#D7B77C]/40 focus:border-[#C66B4E]'
+                ? 'border-[#B96649] ring-1 ring-[#B96649]/30'
+                : 'border-[#C9A96B]/40 focus:border-[#B96649]'
             }`}
           />
           {data.diningDate && !errors.diningDate && (
-            <p className="mt-2 text-xs text-[#C66B4E] font-medium">
+            <p className="mt-2 text-xs text-[#B96649] font-medium">
               Selected: {formatDisplayDate(data.diningDate)}
             </p>
           )}
@@ -148,7 +148,7 @@ export default function StepOneVisit({ data, onChange, onNext }) {
             <p
               id="diningDate-error"
               role="alert"
-              className="mt-2 text-xs text-[#C66B4E] font-medium"
+              className="mt-2 text-xs text-[#B96649] font-medium"
             >
               {errors.diningDate}
             </p>
@@ -170,8 +170,8 @@ export default function StepOneVisit({ data, onChange, onNext }) {
                 }}
                 className={`px-3 py-1 text-[11px] border transition-colors cursor-pointer ${
                   data.diningDate === preset.value
-                    ? 'bg-[#241B1A] text-white border-[#241B1A]'
-                    : 'bg-white/80 text-[#77716C] border-[#D7B77C]/35 hover:border-[#C66B4E] hover:text-[#241B1A]'
+                    ? 'bg-[#211914] text-white border-[#211914]'
+                    : 'bg-white/80 text-[#77716C] border-[#C9A96B]/35 hover:border-[#B96649] hover:text-[#211914]'
                 }`}
               >
                 {preset.label}
@@ -184,29 +184,29 @@ export default function StepOneVisit({ data, onChange, onNext }) {
         <div>
           <span
             id="guest-count-label"
-            className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-3"
+            className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-3"
           >
-            <Users className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+            <Users className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
             <span>Number of Guests *</span>
           </span>
 
           <div
             role="group"
             aria-labelledby="guest-count-label"
-            className="flex items-center justify-between bg-white border border-[#D7B77C]/40 px-3 py-2"
+            className="flex items-center justify-between bg-white border border-[#C9A96B]/40 px-3 py-2"
           >
             <button
               type="button"
               onClick={() => adjustGuests(-1)}
               disabled={data.guestCount <= GUEST_LIMITS.min}
               aria-label="Decrease number of guests"
-              className="w-10 h-10 flex items-center justify-center border border-[#D7B77C]/30 text-[#241B1A] hover:bg-[#F8F5EF] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="w-10 h-10 flex items-center justify-center border border-[#C9A96B]/30 text-[#211914] hover:bg-[#F4EDE2] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <Minus className="w-4 h-4" />
             </button>
 
             <div className="text-center">
-              <span className="font-serif text-2xl font-medium text-[#241B1A]">
+              <span className="font-serif text-2xl font-medium text-[#211914]">
                 {data.guestCount}
               </span>
               <span className="text-xs text-[#77716C] ml-1.5">
@@ -219,15 +219,15 @@ export default function StepOneVisit({ data, onChange, onNext }) {
               onClick={() => adjustGuests(1)}
               disabled={data.guestCount >= GUEST_LIMITS.max}
               aria-label="Increase number of guests"
-              className="w-10 h-10 flex items-center justify-center border border-[#D7B77C]/30 text-[#241B1A] hover:bg-[#F8F5EF] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="w-10 h-10 flex items-center justify-center border border-[#C9A96B]/30 text-[#211914] hover:bg-[#F4EDE2] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
             </button>
           </div>
 
           {data.guestCount >= GUEST_LIMITS.max ? (
-            <p className="mt-2 text-xs text-[#C66B4E] flex items-start gap-1.5">
-              <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#D7B77C]" aria-hidden="true" />
+            <p className="mt-2 text-xs text-[#B96649] flex items-start gap-1.5">
+              <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#C9A96B]" aria-hidden="true" />
               <span>
                 Maximum online request is 12 guests. Larger groups require
                 direct restaurant confirmation.
@@ -239,7 +239,7 @@ export default function StepOneVisit({ data, onChange, onNext }) {
             </p>
           )}
           {errors.guestCount && (
-            <p role="alert" className="mt-1 text-xs text-[#C66B4E] font-medium">
+            <p role="alert" className="mt-1 text-xs text-[#B96649] font-medium">
               {errors.guestCount}
             </p>
           )}
@@ -249,8 +249,8 @@ export default function StepOneVisit({ data, onChange, onNext }) {
       {/* 3. Preferred Dining Time */}
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-          <span className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold">
-            <Clock className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+          <span className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold">
+            <Clock className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
             <span>Preferred Dining Time *</span>
           </span>
           <span className="text-[11px] text-[#77716C] italic">
@@ -258,7 +258,7 @@ export default function StepOneVisit({ data, onChange, onNext }) {
           </span>
         </div>
 
-        <div className="space-y-5 bg-white/75 border border-[#D7B77C]/30 p-5 sm:p-6">
+        <div className="space-y-5 bg-white/75 border border-[#C9A96B]/30 p-5 sm:p-6">
           {/* Lunch Slots */}
           <div>
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#77716C] font-medium mb-3">
@@ -275,8 +275,8 @@ export default function StepOneVisit({ data, onChange, onNext }) {
                     onClick={() => selectTime(slot)}
                     className={`py-2.5 px-3 text-xs sm:text-sm font-medium border transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#C66B4E] text-white border-[#D7B77C] shadow-sm'
-                        : 'bg-white text-[#241B1A] border-[#D7B77C]/35 hover:border-[#C66B4E] hover:text-[#C66B4E]'
+                        ? 'bg-[#B96649] text-white border-[#C9A96B] shadow-sm'
+                        : 'bg-white text-[#211914] border-[#C9A96B]/35 hover:border-[#B96649] hover:text-[#B96649]'
                     }`}
                   >
                     {slot}
@@ -287,7 +287,7 @@ export default function StepOneVisit({ data, onChange, onNext }) {
           </div>
 
           {/* Dinner Slots */}
-          <div className="pt-4 border-t border-[#D7B77C]/20">
+          <div className="pt-4 border-t border-[#C9A96B]/20">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#77716C] font-medium mb-3">
               Dinner Seating
             </p>
@@ -302,8 +302,8 @@ export default function StepOneVisit({ data, onChange, onNext }) {
                     onClick={() => selectTime(slot)}
                     className={`py-2.5 px-3 text-xs sm:text-sm font-medium border transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#C66B4E] text-white border-[#D7B77C] shadow-sm'
-                        : 'bg-white text-[#241B1A] border-[#D7B77C]/35 hover:border-[#C66B4E] hover:text-[#C66B4E]'
+                        ? 'bg-[#B96649] text-white border-[#C9A96B] shadow-sm'
+                        : 'bg-white text-[#211914] border-[#C9A96B]/35 hover:border-[#B96649] hover:text-[#B96649]'
                     }`}
                   >
                     {slot}
@@ -315,7 +315,7 @@ export default function StepOneVisit({ data, onChange, onNext }) {
         </div>
 
         {errors.preferredTime && (
-          <p role="alert" className="mt-2 text-xs text-[#C66B4E] font-medium">
+          <p role="alert" className="mt-2 text-xs text-[#B96649] font-medium">
             {errors.preferredTime}
           </p>
         )}
@@ -325,7 +325,7 @@ export default function StepOneVisit({ data, onChange, onNext }) {
       <div>
         <label
           htmlFor="occasion"
-          className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-3"
+          className="block text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-3"
         >
           Occasion <span className="text-[#77716C] font-normal">(Optional)</span>
         </label>
@@ -340,8 +340,8 @@ export default function StepOneVisit({ data, onChange, onNext }) {
                 onClick={() => onChange('occasion', opt)}
                 className={`px-4 py-2 text-xs tracking-wide border transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#241B1A] text-[#F8F5EF] border-[#241B1A]'
-                    : 'bg-white text-[#241B1A]/80 border-[#D7B77C]/35 hover:border-[#C66B4E]'
+                    ? 'bg-[#211914] text-[#F4EDE2] border-[#211914]'
+                    : 'bg-white text-[#211914]/80 border-[#C9A96B]/35 hover:border-[#B96649]'
                 }`}
               >
                 {opt}
@@ -352,13 +352,13 @@ export default function StepOneVisit({ data, onChange, onNext }) {
       </div>
 
       {/* Continue Action */}
-      <div className="pt-4 border-t border-[#D7B77C]/25 flex justify-end">
+      <div className="pt-4 border-t border-[#C9A96B]/25 flex justify-end">
         <button
           type="submit"
-          className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#241B1A] text-[#F8F5EF] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#C66B4E] transition-colors cursor-pointer"
+          className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#211914] text-[#F4EDE2] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#B96649] transition-colors cursor-pointer"
         >
           <span>Continue</span>
-          <ArrowRight className="w-4 h-4 text-[#D7B77C] transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRight className="w-4 h-4 text-[#C9A96B] transition-transform duration-300 group-hover:translate-x-1" />
         </button>
       </div>
     </form>

@@ -46,14 +46,14 @@ export default function HotelSearchForm({ data, onChange, onSearch }) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl bg-white/80 backdrop-blur-lg border border-[#D7B77C]/40 p-6 sm:p-8 lg:p-10 shadow-lg space-y-8"
+      className="rounded-2xl bg-white/80 backdrop-blur-lg border border-[#C9A96B]/40 p-6 sm:p-8 lg:p-10 shadow-lg space-y-8"
     >
-      <div className="border-b border-[#D7B77C]/20 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="border-b border-[#C9A96B]/20 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#C66B4E] font-semibold">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#B96649] font-semibold">
             STAY SEARCH
           </p>
-          <h2 className="font-serif text-2xl sm:text-3xl text-[#241B1A] font-medium">
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#211914] font-medium">
             Select Dates &amp; Guests
           </h2>
         </div>
@@ -88,9 +88,9 @@ export default function HotelSearchForm({ data, onChange, onSearch }) {
       <div className="pt-2 flex justify-end">
         <button
           type="submit"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#C66B4E] text-white text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#241B1A] hover:-translate-y-0.5 transition-all cursor-pointer shadow-md"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#B96649] text-white text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#211914] hover:-translate-y-0.5 transition-all cursor-pointer shadow-md"
         >
-          <Search className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+          <Search className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
           <span>Search Rooms</span>
         </button>
       </div>

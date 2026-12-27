@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F8F5EF;
-  --color-espresso: #241B1A;
-  --color-terracotta: #C66B4E;
-  --color-olive: #78816A;
-  --color-champagne: #D7B77C;
+  --color-ivory: #F4EDE2;
+  --color-espresso: #211914;
+  --color-terracotta: #B96649;
+  --color-olive: #777B68;
+  --color-champagne: #C9A96B;
   --color-white: #FFFFFF;
   --color-muted: #77716C;
 
@@ -16,9 +16,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #241B1A;
-    background-color: #F8F5EF;
-    scroll-behavior: smooth;
+    color: #211914;
+    background-color: #F4EDE2;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -26,7 +25,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #C66B4E;
+    outline: 2px solid #B96649;
     outline-offset: 3px;
   }
 }

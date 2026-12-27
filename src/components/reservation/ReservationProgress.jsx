@@ -17,7 +17,7 @@ export default function ReservationProgress({ currentStep, isSubmitted }) {
               className="relative flex flex-col"
             >
               {/* Top Indicator Bar */}
-              <div className="h-[2px] w-full bg-[#D7B77C]/25 mb-3 overflow-hidden">
+              <div className="h-[2px] w-full bg-[#C9A96B]/25 mb-3 overflow-hidden">
                 <motion.div
                   initial={false}
                   animate={{
@@ -25,7 +25,7 @@ export default function ReservationProgress({ currentStep, isSubmitted }) {
                   }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className={`h-full ${
-                    isActive ? 'bg-[#C66B4E]' : 'bg-[#D7B77C]'
+                    isActive ? 'bg-[#B96649]' : 'bg-[#C9A96B]'
                   }`}
                 />
               </div>
@@ -34,10 +34,10 @@ export default function ReservationProgress({ currentStep, isSubmitted }) {
                 <span
                   className={`w-6 h-6 shrink-0 flex items-center justify-center text-xs font-medium border transition-colors duration-300 ${
                     isCompleted
-                      ? 'bg-[#D7B77C] border-[#D7B77C] text-[#241B1A]'
+                      ? 'bg-[#C9A96B] border-[#C9A96B] text-[#211914]'
                       : isActive
-                        ? 'bg-[#C66B4E] border-[#C66B4E] text-white'
-                        : 'bg-transparent border-[#D7B77C]/40 text-[#77716C]'
+                        ? 'bg-[#B96649] border-[#B96649] text-white'
+                        : 'bg-transparent border-[#C9A96B]/40 text-[#77716C]'
                   }`}
                 >
                   {isCompleted ? (
@@ -50,9 +50,9 @@ export default function ReservationProgress({ currentStep, isSubmitted }) {
                 <span
                   className={`text-xs sm:text-sm tracking-wide transition-colors ${
                     isActive
-                      ? 'text-[#241B1A] font-semibold'
+                      ? 'text-[#211914] font-semibold'
                       : isCompleted
-                        ? 'text-[#C66B4E] font-medium'
+                        ? 'text-[#B96649] font-medium'
                         : 'text-[#77716C]'
                   }`}
                 >

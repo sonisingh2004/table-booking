@@ -33,7 +33,7 @@ export default function HotelBookingIntro() {
     <section
       id="booking-intro"
       aria-label="Hotel Stay Quick Search"
-      className="relative z-30 bg-gradient-to-b from-[#241B1A] via-[#241B1A] to-[#F8F5EF]/0 text-[#F8F5EF]"
+      className="relative z-30 bg-gradient-to-b from-[#211914] via-[#211914] to-[#F4EDE2]/0 text-[#F4EDE2]"
     >
       <motion.div
         initial={{ opacity: 0, y: 18 }}
@@ -44,13 +44,13 @@ export default function HotelBookingIntro() {
       >
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-0 items-end border border-[#D7B77C]/35 bg-[#241B1A]/80 backdrop-blur-xl shadow-2xl"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-0 items-end border border-[#C9A96B]/35 bg-[#211914]/85 backdrop-blur-md shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]"
         >
           {/* Check-in */}
-          <div className="lg:col-span-3 p-5 lg:border-r border-[#D7B77C]/20">
+          <div className="lg:col-span-3 p-5 lg:border-r border-[#C9A96B]/20">
             <label
               htmlFor="home-checkin"
-              className="block text-[10px] uppercase tracking-[0.24em] text-[#D7B77C] font-medium mb-2"
+              className="block text-[10px] uppercase tracking-[0.24em] text-[#C9A96B] font-medium mb-2"
             >
               01 / Check-in
             </label>
@@ -60,15 +60,15 @@ export default function HotelBookingIntro() {
               min={todayStr}
               value={checkIn}
               onChange={handleCheckInChange}
-              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#C66B4E] focus:outline-none [color-scheme:dark]"
+              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#B96649] focus:outline-none [color-scheme:dark]"
             />
           </div>
 
           {/* Check-out */}
-          <div className="lg:col-span-3 p-5 lg:border-r border-[#D7B77C]/20">
+          <div className="lg:col-span-3 p-5 lg:border-r border-[#C9A96B]/20">
             <label
               htmlFor="home-checkout"
-              className="block text-[10px] uppercase tracking-[0.24em] text-[#D7B77C] font-medium mb-2"
+              className="block text-[10px] uppercase tracking-[0.24em] text-[#C9A96B] font-medium mb-2"
             >
               02 / Check-out
             </label>
@@ -78,15 +78,15 @@ export default function HotelBookingIntro() {
               min={minCheckOut}
               value={checkOut}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#C66B4E] focus:outline-none [color-scheme:dark]"
+              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#B96649] focus:outline-none [color-scheme:dark]"
             />
           </div>
 
           {/* Guests */}
-          <div className="lg:col-span-2 p-5 lg:border-r border-[#D7B77C]/20">
+          <div className="lg:col-span-2 p-5 lg:border-r border-[#C9A96B]/20">
             <label
               htmlFor="home-guests"
-              className="block text-[10px] uppercase tracking-[0.24em] text-[#D7B77C] font-medium mb-2"
+              className="block text-[10px] uppercase tracking-[0.24em] text-[#C9A96B] font-medium mb-2"
             >
               03 / Guests
             </label>
@@ -94,7 +94,7 @@ export default function HotelBookingIntro() {
               id="home-guests"
               value={guests}
               onChange={(e) => setGuests(Number(e.target.value))}
-              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#C66B4E] focus:outline-none [&>option]:bg-[#241B1A]"
+              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#B96649] focus:outline-none [&>option]:bg-[#211914]"
             >
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <option key={n} value={n}>
@@ -105,10 +105,10 @@ export default function HotelBookingIntro() {
           </div>
 
           {/* Rooms */}
-          <div className="lg:col-span-2 p-5 lg:border-r border-[#D7B77C]/20">
+          <div className="lg:col-span-2 p-5 lg:border-r border-[#C9A96B]/20">
             <label
               htmlFor="home-rooms"
-              className="block text-[10px] uppercase tracking-[0.24em] text-[#D7B77C] font-medium mb-2"
+              className="block text-[10px] uppercase tracking-[0.24em] text-[#C9A96B] font-medium mb-2"
             >
               04 / Rooms
             </label>
@@ -116,7 +116,7 @@ export default function HotelBookingIntro() {
               id="home-rooms"
               value={rooms}
               onChange={(e) => setRooms(Number(e.target.value))}
-              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#C66B4E] focus:outline-none [&>option]:bg-[#241B1A]"
+              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#B96649] focus:outline-none [&>option]:bg-[#211914]"
             >
               {[1, 2, 3, 4, 5].map((n) => (
                 <option key={n} value={n}>
@@ -130,7 +130,7 @@ export default function HotelBookingIntro() {
           <div className="lg:col-span-2 h-full">
             <button
               type="submit"
-              className="group w-full h-full min-h-[72px] flex items-center justify-center gap-2.5 bg-[#C66B4E] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#D7B77C] hover:text-[#241B1A] transition-colors cursor-pointer px-5"
+              className="group w-full h-full min-h-[72px] flex items-center justify-center gap-2.5 bg-[#B96649] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#C9A96B] hover:text-[#211914] transition-colors cursor-pointer px-5"
             >
               <span>Explore Rooms</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

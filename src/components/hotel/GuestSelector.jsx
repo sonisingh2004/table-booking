@@ -22,21 +22,21 @@ export default function GuestSelector({ adults, childrenCount, onChange }) {
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {/* Adults */}
       <div>
-        <span className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2.5">
-          <Users className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+        <span className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-2.5">
+          <Users className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
           <span>Adults</span>
         </span>
-        <div className="flex items-center justify-between bg-white border border-[#D7B77C]/40 px-3 py-2">
+        <div className="flex items-center justify-between bg-white border border-[#C9A96B]/40 px-3 py-2">
           <button
             type="button"
             onClick={() => adjustAdults(-1)}
             disabled={adults <= HOTEL_LIMITS.minAdults}
             aria-label="Decrease adults"
-            className="w-9 h-9 flex items-center justify-center border border-[#D7B77C]/30 text-[#241B1A] hover:bg-[#F8F5EF] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center border border-[#C9A96B]/30 text-[#211914] hover:bg-[#F4EDE2] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
-          <span className="font-serif text-xl font-medium text-[#241B1A]">
+          <span className="font-serif text-xl font-medium text-[#211914]">
             {adults} {adults === 1 ? 'Adult' : 'Adults'}
           </span>
           <button
@@ -44,7 +44,7 @@ export default function GuestSelector({ adults, childrenCount, onChange }) {
             onClick={() => adjustAdults(1)}
             disabled={adults >= HOTEL_LIMITS.maxAdults}
             aria-label="Increase adults"
-            className="w-9 h-9 flex items-center justify-center border border-[#D7B77C]/30 text-[#241B1A] hover:bg-[#F8F5EF] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center border border-[#C9A96B]/30 text-[#211914] hover:bg-[#F4EDE2] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
           </button>
@@ -53,21 +53,21 @@ export default function GuestSelector({ adults, childrenCount, onChange }) {
 
       {/* Children */}
       <div>
-        <span className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2.5">
-          <Users className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+        <span className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-2.5">
+          <Users className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
           <span>Children</span>
         </span>
-        <div className="flex items-center justify-between bg-white border border-[#D7B77C]/40 px-3 py-2">
+        <div className="flex items-center justify-between bg-white border border-[#C9A96B]/40 px-3 py-2">
           <button
             type="button"
             onClick={() => adjustChildren(-1)}
             disabled={childrenCount <= HOTEL_LIMITS.minChildren}
             aria-label="Decrease children"
-            className="w-9 h-9 flex items-center justify-center border border-[#D7B77C]/30 text-[#241B1A] hover:bg-[#F8F5EF] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center border border-[#C9A96B]/30 text-[#211914] hover:bg-[#F4EDE2] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
-          <span className="font-serif text-xl font-medium text-[#241B1A]">
+          <span className="font-serif text-xl font-medium text-[#211914]">
             {childrenCount} {childrenCount === 1 ? 'Child' : 'Children'}
           </span>
           <button
@@ -75,7 +75,7 @@ export default function GuestSelector({ adults, childrenCount, onChange }) {
             onClick={() => adjustChildren(1)}
             disabled={childrenCount >= HOTEL_LIMITS.maxChildren}
             aria-label="Increase children"
-            className="w-9 h-9 flex items-center justify-center border border-[#D7B77C]/30 text-[#241B1A] hover:bg-[#F8F5EF] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center border border-[#C9A96B]/30 text-[#211914] hover:bg-[#F4EDE2] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
           </button>

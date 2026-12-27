@@ -39,7 +39,7 @@ export default function TiltCard({
   const glareBackground = useTransform(
     [glareX, glareY],
     ([x, y]) =>
-      `radial-gradient(circle at ${x} ${y}, rgba(215, 183, 124, 0.14), transparent 60%)`
+      `radial-gradient(circle at ${x} ${y}, rgba(201, 169, 107, 0.12), transparent 60%)`
   );
 
   const isEnabled = canHover && !shouldReduceMotion;

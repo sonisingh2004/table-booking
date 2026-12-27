@@ -41,9 +41,9 @@ export default function DateRangeSelector({
       <div>
         <label
           htmlFor="checkIn"
-          className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2.5"
+          className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-2.5"
         >
-          <Calendar className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+          <Calendar className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
           <span>Check-in Date *</span>
         </label>
         <input
@@ -54,19 +54,19 @@ export default function DateRangeSelector({
           value={checkIn}
           onChange={handleCheckInChange}
           aria-invalid={Boolean(errors.checkIn)}
-          className={`w-full px-4 py-3.5 bg-white border text-sm text-[#241B1A] focus:outline-none transition-colors ${
+          className={`w-full px-4 py-3.5 bg-white border text-sm text-[#211914] focus:outline-none transition-colors ${
             errors.checkIn
-              ? 'border-[#C66B4E] ring-1 ring-[#C66B4E]/30'
-              : 'border-[#D7B77C]/40 focus:border-[#C66B4E]'
+              ? 'border-[#B96649] ring-1 ring-[#B96649]/30'
+              : 'border-[#C9A96B]/40 focus:border-[#B96649]'
           }`}
         />
         {checkIn && !errors.checkIn && (
-          <p className="mt-1.5 text-xs text-[#C66B4E]">
+          <p className="mt-1.5 text-xs text-[#B96649]">
             Check-in: {formatStayDate(checkIn)}
           </p>
         )}
         {errors.checkIn && (
-          <p role="alert" className="mt-1.5 text-xs text-[#C66B4E] font-medium">
+          <p role="alert" className="mt-1.5 text-xs text-[#B96649] font-medium">
             {errors.checkIn}
           </p>
         )}
@@ -75,9 +75,9 @@ export default function DateRangeSelector({
       <div>
         <label
           htmlFor="checkOut"
-          className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2.5"
+          className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#B96649] font-semibold mb-2.5"
         >
-          <Calendar className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
+          <Calendar className="w-4 h-4 text-[#C9A96B]" aria-hidden="true" />
           <span>Check-out Date *</span>
         </label>
         <input
@@ -88,19 +88,19 @@ export default function DateRangeSelector({
           value={checkOut}
           onChange={(e) => onChange('checkOut', e.target.value)}
           aria-invalid={Boolean(errors.checkOut)}
-          className={`w-full px-4 py-3.5 bg-white border text-sm text-[#241B1A] focus:outline-none transition-colors ${
+          className={`w-full px-4 py-3.5 bg-white border text-sm text-[#211914] focus:outline-none transition-colors ${
             errors.checkOut
-              ? 'border-[#C66B4E] ring-1 ring-[#C66B4E]/30'
-              : 'border-[#D7B77C]/40 focus:border-[#C66B4E]'
+              ? 'border-[#B96649] ring-1 ring-[#B96649]/30'
+              : 'border-[#C9A96B]/40 focus:border-[#B96649]'
           }`}
         />
         {checkOut && nights > 0 && !errors.checkOut && (
-          <p className="mt-1.5 text-xs text-[#C66B4E]">
+          <p className="mt-1.5 text-xs text-[#B96649]">
             {formatStayDate(checkOut)} ({nights} {nights === 1 ? 'Night' : 'Nights'})
           </p>
         )}
         {errors.checkOut && (
-          <p role="alert" className="mt-1.5 text-xs text-[#C66B4E] font-medium">
+          <p role="alert" className="mt-1.5 text-xs text-[#B96649] font-medium">
             {errors.checkOut}
           </p>
         )}
@@ -120,7 +120,7 @@ export default function DateRangeSelector({
             key={preset.label}
             type="button"
             onClick={() => handleQuickStay(preset.offset, preset.nightsCount)}
-            className="px-3 py-1 text-[11px] bg-[#F8F5EF]/70 border border-[#D7B77C]/40 text-[#241B1A]/80 hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors cursor-pointer"
+            className="px-3 py-1 text-[11px] bg-[#F4EDE2]/70 border border-[#C9A96B]/40 text-[#211914]/80 hover:border-[#B96649] hover:text-[#B96649] transition-colors cursor-pointer"
           >
             {preset.label}
           </button>
