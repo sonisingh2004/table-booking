@@ -4,7 +4,7 @@ import reception from '../assets/images/real/reception.jpg';
 import roomDeluxe from '../assets/images/real/room-deluxe.jpg';
 import roomSuperDeluxe from '../assets/images/real/room-super-deluxe.jpg';
 import roomSuite from '../assets/images/real/room-suite.jpg';
-import exterior from '../assets/images/real/exterior.jpg';
+import exterior from '../assets/images/real/heritage.png';
 import heritageSculpture from '../assets/images/real/heritage-sculpture.jpg';
 
 export const HOTEL_HERO = {

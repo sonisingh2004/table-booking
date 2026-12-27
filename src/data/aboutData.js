@@ -1,4 +1,4 @@
-import exterior from '../assets/images/real/exterior.jpg';
+import exterior from '../assets/images/real/heritage.png';
 import lobbyWide from '../assets/images/real/lobby-wide.jpg';
 import reception from '../assets/images/real/reception.jpg';
 import restaurantWindow from '../assets/images/real/restaurant-window.jpg';

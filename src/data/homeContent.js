@@ -3,7 +3,7 @@ import restaurantMain from '../assets/images/real/restaurant-main.jpg';
 import restaurantWindow from '../assets/images/real/restaurant-window.jpg';
 import diningBanquet from '../assets/images/real/dining-banquet.jpg';
 import reception from '../assets/images/real/reception.jpg';
-import exterior from '../assets/images/real/exterior.jpg';
+import exterior from '../assets/images/real/heritage.png';
 import roomDeluxe from '../assets/images/real/room-deluxe.jpg';
 import heritageSculpture from '../assets/images/real/heritage-sculpture.jpg';
 import dishPaneerParatha from '../assets/images/real/dish-paneer-paratha.jpg';

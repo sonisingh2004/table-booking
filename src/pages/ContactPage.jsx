@@ -12,7 +12,7 @@ import PageHero from '../components/PageHero';
 import TiltCard from '../components/TiltCard';
 import Footer from '../components/Footer';
 import { RESTAURANT_INFO } from '../data/restaurantInfo';
-import exterior from '../assets/images/real/exterior.jpg';
+import exterior from '../assets/images/real/heritage.png';
 
 export default function ContactPage() {
   const {
