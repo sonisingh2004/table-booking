@@ -21,7 +21,7 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-[86vh] flex flex-col justify-between overflow-hidden bg-[#211914] text-[#F4EDE2]"
+      className="relative min-h-[88vh] flex flex-col justify-between overflow-hidden bg-[#211914] text-[#F4EDE2]"
     >
       {/* Sharp, Vivid Full-Bleed Background Video */}
       <motion.div

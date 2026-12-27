@@ -40,7 +40,7 @@ export default function HotelBookingIntro() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.7 }}
-        className="max-w-7xl mx-auto px-6 lg:px-10 -mt-10 lg:-mt-14 pb-10 lg:pb-14"
+        className="max-w-7xl mx-auto px-6 lg:px-10 -mt-12 lg:-mt-16 pb-10 lg:pb-12"
       >
         <form
           onSubmit={handleSubmit}
