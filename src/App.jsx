@@ -8,6 +8,7 @@ import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 import ReservationPage from './pages/ReservationPage';
 import HotelBookingPage from './pages/HotelBookingPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   return (
@@ -26,7 +27,7 @@ function App() {
             path="/reserve"
             element={<Navigate to="/reservation" replace />}
           />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </MotionConfig>

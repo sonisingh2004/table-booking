@@ -52,20 +52,20 @@ export default function HotelBookingSummary({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-8">
       {/* Hotel & Room Details */}
-      <div className="bg-white border border-[#B99A62]/30 p-6 sm:p-8">
-        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#B99A62]/20">
+      <div className="bg-white border border-[#D7B77C]/30 p-6 sm:p-8">
+        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#D7B77C]/20">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#642B35] font-semibold">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#C66B4E] font-semibold">
               HOTEL &amp; ROOM DETAILS
             </p>
-            <h3 className="font-serif text-2xl text-[#211B1B] mt-0.5">
+            <h3 className="font-serif text-2xl text-[#241B1A] mt-0.5">
               {BRAND.name}
             </h3>
           </div>
           <button
             type="button"
             onClick={onEditRoom}
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#642B35] hover:text-[#211B1B] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#C66B4E] hover:text-[#241B1A] cursor-pointer"
           >
             <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Change Room</span>
@@ -77,14 +77,14 @@ export default function HotelBookingSummary({
             <img
               src={coverImage.src}
               alt={coverImage.alt}
-              className="w-full sm:w-40 aspect-[16/10] object-cover border border-[#B99A62]/25 shrink-0"
+              className="w-full sm:w-40 aspect-[16/10] object-cover border border-[#D7B77C]/25 shrink-0"
             />
           )}
           <div>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#B99A62] font-semibold">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#D7B77C] font-semibold">
               {room.category}
             </span>
-            <h4 className="font-serif text-2xl text-[#211B1B] font-medium mb-2">
+            <h4 className="font-serif text-2xl text-[#241B1A] font-medium mb-2">
               {room.name}
             </h4>
             <p className="text-sm text-[#77716C] leading-relaxed">
@@ -95,15 +95,15 @@ export default function HotelBookingSummary({
       </div>
 
       {/* Stay Details */}
-      <div className="bg-white border border-[#B99A62]/30 p-6 sm:p-8">
-        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#B99A62]/20">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#642B35] font-semibold">
+      <div className="bg-white border border-[#D7B77C]/30 p-6 sm:p-8">
+        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#D7B77C]/20">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-[#C66B4E] font-semibold">
             STAY DETAILS
           </p>
           <button
             type="button"
             onClick={onEditStay}
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#642B35] hover:text-[#211B1B] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#C66B4E] hover:text-[#241B1A] cursor-pointer"
           >
             <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Edit</span>
@@ -115,7 +115,7 @@ export default function HotelBookingSummary({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Check-in
             </dt>
-            <dd className="font-medium text-[#211B1B]">
+            <dd className="font-medium text-[#241B1A]">
               {formatStayDate(data.checkIn)}
             </dd>
           </div>
@@ -123,7 +123,7 @@ export default function HotelBookingSummary({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Check-out
             </dt>
-            <dd className="font-medium text-[#211B1B]">
+            <dd className="font-medium text-[#241B1A]">
               {formatStayDate(data.checkOut)}
             </dd>
           </div>
@@ -131,7 +131,7 @@ export default function HotelBookingSummary({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Total Nights
             </dt>
-            <dd className="font-medium text-[#211B1B]">
+            <dd className="font-medium text-[#241B1A]">
               {nights} {nights === 1 ? 'Night' : 'Nights'}
             </dd>
           </div>
@@ -139,7 +139,7 @@ export default function HotelBookingSummary({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Rooms
             </dt>
-            <dd className="font-medium text-[#211B1B]">
+            <dd className="font-medium text-[#241B1A]">
               {data.numberOfRooms} {data.numberOfRooms === 1 ? 'Room' : 'Rooms'}
             </dd>
           </div>
@@ -147,27 +147,27 @@ export default function HotelBookingSummary({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Adults
             </dt>
-            <dd className="font-medium text-[#211B1B]">{data.adults}</dd>
+            <dd className="font-medium text-[#241B1A]">{data.adults}</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Children
             </dt>
-            <dd className="font-medium text-[#211B1B]">{data.children}</dd>
+            <dd className="font-medium text-[#241B1A]">{data.children}</dd>
           </div>
         </dl>
       </div>
 
       {/* Guest Details */}
-      <div className="bg-white border border-[#B99A62]/30 p-6 sm:p-8">
-        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#B99A62]/20">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#642B35] font-semibold">
+      <div className="bg-white border border-[#D7B77C]/30 p-6 sm:p-8">
+        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#D7B77C]/20">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-[#C66B4E] font-semibold">
             GUEST DETAILS
           </p>
           <button
             type="button"
             onClick={onEditGuest}
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#642B35] hover:text-[#211B1B] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#C66B4E] hover:text-[#241B1A] cursor-pointer"
           >
             <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Edit</span>
@@ -179,32 +179,32 @@ export default function HotelBookingSummary({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Guest Name
             </dt>
-            <dd className="font-medium text-[#211B1B]">{data.guestName}</dd>
+            <dd className="font-medium text-[#241B1A]">{data.guestName}</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Email
             </dt>
-            <dd className="font-medium text-[#211B1B] break-all">{data.email}</dd>
+            <dd className="font-medium text-[#241B1A] break-all">{data.email}</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Mobile
             </dt>
-            <dd className="font-medium text-[#211B1B]">{data.mobile}</dd>
+            <dd className="font-medium text-[#241B1A]">{data.mobile}</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Country
             </dt>
-            <dd className="font-medium text-[#211B1B]">{data.country}</dd>
+            <dd className="font-medium text-[#241B1A]">{data.country}</dd>
           </div>
           {data.specialRequests.trim() && (
             <div className="sm:col-span-2">
               <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
                 Special Requests
               </dt>
-              <dd className="text-[#211B1B] leading-relaxed">
+              <dd className="text-[#241B1A] leading-relaxed">
                 {data.specialRequests}
               </dd>
             </div>
@@ -213,11 +213,11 @@ export default function HotelBookingSummary({
       </div>
 
       {/* WhatsApp Request Notice */}
-      <div className="bg-[#211B1B] text-[#F5F0E7] border border-[#B99A62]/30 p-6 sm:p-8">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-[#B99A62] font-semibold mb-2">
+      <div className="bg-[#241B1A] text-[#F8F5EF] border border-[#D7B77C]/30 p-6 sm:p-8">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-[#D7B77C] font-semibold mb-2">
           WHATSAPP BOOKING ENQUIRY
         </p>
-        <p className="text-sm text-[#F5F0E7]/85 leading-relaxed font-light">
+        <p className="text-sm text-[#F8F5EF]/85 leading-relaxed font-light">
           Your booking details are ready. Continuing will open WhatsApp with a
           pre-filled enquiry for our hotel team—simply press Send in WhatsApp.
           Room availability and applicable pricing will be confirmed directly by
@@ -235,14 +235,14 @@ export default function HotelBookingSummary({
               setConfirmed(e.target.checked);
               if (e.target.checked) setError('');
             }}
-            className="mt-1 h-4 w-4 accent-[#642B35] cursor-pointer"
+            className="mt-1 h-4 w-4 accent-[#C66B4E] cursor-pointer"
           />
-          <span className="text-sm text-[#211B1B]">
+          <span className="text-sm text-[#241B1A]">
             I confirm that the booking details provided above are correct.
           </span>
         </label>
         {error && (
-          <p role="alert" className="mt-2 text-xs text-[#642B35] font-medium">
+          <p role="alert" className="mt-2 text-xs text-[#C66B4E] font-medium">
             {error}
           </p>
         )}
@@ -251,15 +251,15 @@ export default function HotelBookingSummary({
       {configError && (
         <div
           role="alert"
-          className="bg-[#642B35]/10 border border-[#642B35]/40 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#642B35]"
+          className="bg-[#C66B4E]/10 border border-[#C66B4E]/40 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#C66B4E]"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <p>{configError}</p>
         </div>
       )}
 
-      <div className="bg-[#211B1B]/5 border border-[#B99A62]/30 p-4 flex items-start gap-3 text-xs text-[#77716C]">
-        <Info className="w-4 h-4 text-[#B99A62] shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="bg-[#241B1A]/5 border border-[#D7B77C]/30 p-4 flex items-start gap-3 text-xs text-[#77716C]">
+        <Info className="w-4 h-4 text-[#D7B77C] shrink-0 mt-0.5" aria-hidden="true" />
         <p>
           Your stay is not confirmed until our hotel team replies to your
           WhatsApp enquiry.
@@ -270,7 +270,7 @@ export default function HotelBookingSummary({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211B1B]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#211B1B] hover:border-[#642B35] hover:text-[#642B35] transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#241B1A]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#241B1A] hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>

@@ -108,7 +108,7 @@ export default function ReservationPage() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className="rounded-2xl bg-[#F5F0E7] sm:bg-white/85 sm:border sm:border-[#B99A62]/30 sm:p-8 lg:p-10 shadow-sm"
+                      className="rounded-2xl bg-white/80 backdrop-blur-lg border border-[#D7B77C]/40 p-6 sm:p-8 lg:p-10 shadow-lg"
                     >
                       {step === 1 && (
                         <StepOneVisit

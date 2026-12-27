@@ -33,18 +33,18 @@ export default function HotelBookingIntro() {
     <section
       id="booking-intro"
       aria-label="Hotel Stay Quick Search"
-      className="bg-[#241B1A] text-[#F8F5EF] border-b border-[#D7B77C]/25"
+      className="relative z-30 bg-gradient-to-b from-[#241B1A] via-[#241B1A] to-[#F8F5EF]/0 text-[#F8F5EF]"
     >
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.7 }}
-        className="max-w-7xl mx-auto px-6 lg:px-10 py-10 lg:py-12"
+        className="max-w-7xl mx-auto px-6 lg:px-10 -mt-8 lg:-mt-12 pb-10 lg:pb-12"
       >
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-0 items-end border border-[#D7B77C]/30 bg-[#1B1413]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-0 items-end border border-[#D7B77C]/35 bg-[#241B1A]/80 backdrop-blur-xl shadow-2xl"
         >
           {/* Check-in */}
           <div className="lg:col-span-3 p-5 lg:border-r border-[#D7B77C]/20">
@@ -94,7 +94,7 @@ export default function HotelBookingIntro() {
               id="home-guests"
               value={guests}
               onChange={(e) => setGuests(Number(e.target.value))}
-              className="w-full bg-[#1B1413] text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#C66B4E] focus:outline-none"
+              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#C66B4E] focus:outline-none [&>option]:bg-[#241B1A]"
             >
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <option key={n} value={n}>
@@ -116,7 +116,7 @@ export default function HotelBookingIntro() {
               id="home-rooms"
               value={rooms}
               onChange={(e) => setRooms(Number(e.target.value))}
-              className="w-full bg-[#1B1413] text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#C66B4E] focus:outline-none"
+              className="w-full bg-transparent text-sm text-white border-b border-white/20 pb-1.5 focus:border-[#C66B4E] focus:outline-none [&>option]:bg-[#241B1A]"
             >
               {[1, 2, 3, 4, 5].map((n) => (
                 <option key={n} value={n}>

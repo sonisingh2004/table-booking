@@ -1,7 +1,10 @@
 import dishPaneerParatha from '../assets/images/real/dish-paneer-paratha.jpg';
 import dishEggMasala from '../assets/images/real/dish-egg-masala.jpg';
 import dishHakkaNoodles from '../assets/images/real/dish-hakka-noodles.jpg';
+import dish1 from '../assets/images/dish-1.jpg';
+import dish2 from '../assets/images/dish-2.jpg';
 import dish3 from '../assets/images/dish-3.jpg';
+import dish4 from '../assets/images/dish-4.jpg';
 import restaurantMain from '../assets/images/real/restaurant-main.jpg';
 
 export const MENU_HERO = {
@@ -33,8 +36,8 @@ export const MENU_ITEMS = [
     price: '₹90',
     isVegetarian: true,
     featured: true,
-    image: dishEggMasala,
-    imageAlt: 'Indian Egg Masala curry simmered in spiced gravy',
+    image: dish1,
+    imageAlt: 'Warm stuffed Indian flatbread served with accompaniments',
   },
   {
     id: 'bread-paneer-paratha',
@@ -57,8 +60,8 @@ export const MENU_ITEMS = [
     price: '₹150',
     isVegetarian: true,
     featured: true,
-    image: dishEggMasala,
-    imageAlt: 'Indian Egg Masala curry simmered in spiced gravy',
+    image: dish2,
+    imageAlt: 'Traditional Indian breakfast plate with puris and bhaji',
   },
   {
     id: 'combo-jeera-chicken',
@@ -81,8 +84,8 @@ export const MENU_ITEMS = [
     price: '₹199',
     isVegetarian: false,
     featured: true,
-    image: dishEggMasala,
-    imageAlt: 'Indian Egg Masala curry simmered in spiced gravy',
+    image: dish4,
+    imageAlt: 'Rich Indian curry paired with warm butter naan',
   },
   {
     id: 'combo-paratha-kassa',

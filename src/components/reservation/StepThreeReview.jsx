@@ -72,20 +72,20 @@ export default function StepThreeReview({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-8">
       {/* Visit Details Card */}
-      <div className="bg-white border border-[#B99A62]/30 p-6 sm:p-8">
-        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#B99A62]/20">
+      <div className="bg-white border border-[#D7B77C]/30 p-6 sm:p-8">
+        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#D7B77C]/20">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#642B35] font-semibold">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#C66B4E] font-semibold">
               VISIT SUMMARY
             </p>
-            <h3 className="font-serif text-2xl text-[#211B1B] mt-0.5">
+            <h3 className="font-serif text-2xl text-[#241B1A] mt-0.5">
               {BRAND.name}
             </h3>
           </div>
           <button
             type="button"
             onClick={() => onEditStep(1)}
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#642B35] hover:text-[#211B1B] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#C66B4E] hover:text-[#241B1A] transition-colors cursor-pointer"
           >
             <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Edit</span>
@@ -97,7 +97,7 @@ export default function StepThreeReview({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Date
             </dt>
-            <dd className="font-medium text-[#211B1B]">
+            <dd className="font-medium text-[#241B1A]">
               {formatSummaryDate(data.diningDate)}
             </dd>
           </div>
@@ -105,13 +105,13 @@ export default function StepThreeReview({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Preferred Time
             </dt>
-            <dd className="font-medium text-[#211B1B]">{data.preferredTime}</dd>
+            <dd className="font-medium text-[#241B1A]">{data.preferredTime}</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Party Size
             </dt>
-            <dd className="font-medium text-[#211B1B]">
+            <dd className="font-medium text-[#241B1A]">
               {data.guestCount} {data.guestCount === 1 ? 'Guest' : 'Guests'}
             </dd>
           </div>
@@ -119,7 +119,7 @@ export default function StepThreeReview({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Occasion
             </dt>
-            <dd className="font-medium text-[#211B1B]">
+            <dd className="font-medium text-[#241B1A]">
               {data.occasion || 'Regular Dining'}
             </dd>
           </div>
@@ -127,15 +127,15 @@ export default function StepThreeReview({
       </div>
 
       {/* Guest Details Card */}
-      <div className="bg-white border border-[#B99A62]/30 p-6 sm:p-8">
-        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#B99A62]/20">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#642B35] font-semibold">
+      <div className="bg-white border border-[#D7B77C]/30 p-6 sm:p-8">
+        <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-[#D7B77C]/20">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-[#C66B4E] font-semibold">
             GUEST DETAILS
           </p>
           <button
             type="button"
             onClick={() => onEditStep(2)}
-            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#642B35] hover:text-[#211B1B] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#C66B4E] hover:text-[#241B1A] transition-colors cursor-pointer"
           >
             <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Edit</span>
@@ -147,26 +147,26 @@ export default function StepThreeReview({
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Full Name
             </dt>
-            <dd className="font-medium text-[#211B1B]">{data.customerName}</dd>
+            <dd className="font-medium text-[#241B1A]">{data.customerName}</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Email Address
             </dt>
-            <dd className="font-medium text-[#211B1B] break-all">{data.email}</dd>
+            <dd className="font-medium text-[#241B1A] break-all">{data.email}</dd>
           </div>
           <div>
             <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
               Mobile Number
             </dt>
-            <dd className="font-medium text-[#211B1B]">{data.mobile}</dd>
+            <dd className="font-medium text-[#241B1A]">{data.mobile}</dd>
           </div>
           {data.specialRequests.trim() && (
             <div className="sm:col-span-2">
               <dt className="text-xs uppercase tracking-[0.16em] text-[#77716C] mb-1">
                 Special Requests
               </dt>
-              <dd className="text-[#211B1B] leading-relaxed">
+              <dd className="text-[#241B1A] leading-relaxed">
                 {data.specialRequests}
               </dd>
             </div>
@@ -175,9 +175,9 @@ export default function StepThreeReview({
       </div>
 
       {/* WhatsApp Request Notice */}
-      <div className="bg-[#211B1B]/5 border border-[#B99A62]/30 p-4 flex items-start gap-3 text-xs text-[#77716C] leading-relaxed">
+      <div className="bg-[#241B1A]/5 border border-[#D7B77C]/30 p-4 flex items-start gap-3 text-xs text-[#77716C] leading-relaxed">
         <Info
-          className="w-4 h-4 text-[#B99A62] shrink-0 mt-0.5"
+          className="w-4 h-4 text-[#D7B77C] shrink-0 mt-0.5"
           aria-hidden="true"
         />
         <p>
@@ -197,14 +197,14 @@ export default function StepThreeReview({
               setConfirmed(e.target.checked);
               if (e.target.checked) setError('');
             }}
-            className="mt-1 h-4 w-4 accent-[#642B35] cursor-pointer"
+            className="mt-1 h-4 w-4 accent-[#C66B4E] cursor-pointer"
           />
-          <span className="text-sm text-[#211B1B]">
+          <span className="text-sm text-[#241B1A]">
             I confirm that the reservation details above are correct.
           </span>
         </label>
         {error && (
-          <p role="alert" className="mt-2 text-xs text-[#642B35] font-medium">
+          <p role="alert" className="mt-2 text-xs text-[#C66B4E] font-medium">
             {error}
           </p>
         )}
@@ -213,7 +213,7 @@ export default function StepThreeReview({
       {configError && (
         <div
           role="alert"
-          className="bg-[#642B35]/10 border border-[#642B35]/40 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#642B35]"
+          className="bg-[#C66B4E]/10 border border-[#C66B4E]/40 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#C66B4E]"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <p>{configError}</p>
@@ -221,11 +221,11 @@ export default function StepThreeReview({
       )}
 
       {/* Navigation Buttons */}
-      <div className="pt-4 border-t border-[#B99A62]/25 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="pt-4 border-t border-[#D7B77C]/25 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211B1B]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#211B1B] hover:border-[#642B35] hover:text-[#642B35] transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#241B1A]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#241B1A] hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>

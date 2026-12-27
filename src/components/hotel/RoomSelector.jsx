@@ -12,21 +12,21 @@ export default function RoomSelector({ numberOfRooms, onChange }) {
 
   return (
     <div>
-      <span className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#642B35] font-semibold mb-2.5">
-        <BedDouble className="w-4 h-4 text-[#B99A62]" aria-hidden="true" />
+      <span className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2.5">
+        <BedDouble className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
         <span>Number of Rooms</span>
       </span>
-      <div className="flex items-center justify-between bg-white border border-[#B99A62]/40 px-3 py-2">
+      <div className="flex items-center justify-between bg-white border border-[#D7B77C]/40 px-3 py-2">
         <button
           type="button"
           onClick={() => adjustRooms(-1)}
           disabled={numberOfRooms <= HOTEL_LIMITS.minRooms}
           aria-label="Decrease number of rooms"
-          className="w-9 h-9 flex items-center justify-center border border-[#B99A62]/30 text-[#211B1B] hover:bg-[#F5F0E7] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+          className="w-9 h-9 flex items-center justify-center border border-[#D7B77C]/30 text-[#241B1A] hover:bg-[#F8F5EF] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
         >
           <Minus className="w-3.5 h-3.5" />
         </button>
-        <span className="font-serif text-xl font-medium text-[#211B1B]">
+        <span className="font-serif text-xl font-medium text-[#241B1A]">
           {numberOfRooms} {numberOfRooms === 1 ? 'Room' : 'Rooms'}
         </span>
         <button
@@ -34,7 +34,7 @@ export default function RoomSelector({ numberOfRooms, onChange }) {
           onClick={() => adjustRooms(1)}
           disabled={numberOfRooms >= HOTEL_LIMITS.maxRooms}
           aria-label="Increase number of rooms"
-          className="w-9 h-9 flex items-center justify-center border border-[#B99A62]/30 text-[#211B1B] hover:bg-[#F5F0E7] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+          className="w-9 h-9 flex items-center justify-center border border-[#D7B77C]/30 text-[#241B1A] hover:bg-[#F8F5EF] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
         </button>

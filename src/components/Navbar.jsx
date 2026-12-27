@@ -40,7 +40,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isSolid
-            ? 'bg-[#241B1A]/95 backdrop-blur-md border-b border-[#D7B77C]/20 py-3.5 shadow-lg'
+            ? 'bg-[#241B1A]/80 backdrop-blur-xl border-b border-[#D7B77C]/25 py-3.5 shadow-lg'
             : 'bg-gradient-to-b from-[#241B1A]/80 via-[#241B1A]/40 to-transparent py-5'
         }`}
       >

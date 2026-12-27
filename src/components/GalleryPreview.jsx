@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import TiltCard from './TiltCard';
 import { GALLERY_PREVIEW } from '../data/homeContent';
 
 export default function GalleryPreview() {
@@ -207,38 +208,40 @@ export default function GalleryPreview() {
 
 function GalleryTile({ tile, aspect, onOpen }) {
   return (
-    <motion.figure
-      initial={{ clipPath: 'inset(6% 0 6% 0)', opacity: 0.6 }}
-      whileInView={{ clipPath: 'inset(0% 0 0% 0)', opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative overflow-hidden border border-[#D7B77C]/20 bg-[#1B1413] ${aspect}`}
-    >
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={`Open ${tile.caption} in gallery viewer`}
-        className="w-full h-full block text-left cursor-pointer focus-visible:outline-none"
+    <TiltCard maxTilt={3.5}>
+      <motion.figure
+        initial={{ clipPath: 'inset(6% 0 6% 0)', opacity: 0.6 }}
+        whileInView={{ clipPath: 'inset(0% 0 0% 0)', opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className={`group relative overflow-hidden border border-[#D7B77C]/20 bg-[#1B1413] ${aspect}`}
       >
-        <img
-          src={tile.image}
-          alt={tile.alt}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#241B1A]/80 via-transparent to-transparent opacity-65 group-hover:opacity-90 transition-opacity duration-500"
-        />
-        <figcaption className="absolute bottom-4 left-5 right-5 flex items-center justify-between">
-          <span className="font-serif text-lg sm:text-xl text-white tracking-wide">
-            {tile.caption}
-          </span>
-          <span className="p-2 bg-[#241B1A]/75 border border-[#D7B77C]/40 text-[#F8F5EF] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <Expand className="w-4 h-4" aria-hidden="true" />
-          </span>
-        </figcaption>
-      </button>
-    </motion.figure>
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`Open ${tile.caption} in gallery viewer`}
+          className="w-full h-full block text-left cursor-pointer focus-visible:outline-none"
+        >
+          <img
+            src={tile.image}
+            alt={tile.alt}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#241B1A]/80 via-transparent to-transparent opacity-65 group-hover:opacity-90 transition-opacity duration-500"
+          />
+          <figcaption className="absolute bottom-4 left-5 right-5 flex items-center justify-between">
+            <span className="font-serif text-lg sm:text-xl text-white tracking-wide">
+              {tile.caption}
+            </span>
+            <span className="p-2 bg-[#241B1A]/75 border border-[#D7B77C]/40 text-[#F8F5EF] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <Expand className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </figcaption>
+        </button>
+      </motion.figure>
+    </TiltCard>
   );
 }

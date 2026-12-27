@@ -141,13 +141,13 @@ export default function HotelBookingPage() {
                         aria-current={isActive ? 'step' : undefined}
                         className="flex flex-col"
                       >
-                        <div className="h-[2px] w-full bg-[#B99A62]/25 mb-2.5">
+                        <div className="h-[2px] w-full bg-[#D7B77C]/25 mb-2.5">
                           <div
                             className={`h-full transition-all duration-300 ${
                               isActive
-                                ? 'w-full bg-[#642B35]'
+                                ? 'w-full bg-[#C66B4E]'
                                 : isCompleted
-                                  ? 'w-full bg-[#B99A62]'
+                                  ? 'w-full bg-[#D7B77C]'
                                   : 'w-0'
                             }`}
                           />
@@ -155,9 +155,9 @@ export default function HotelBookingPage() {
                         <span
                           className={`text-xs tracking-wide ${
                             isActive
-                              ? 'text-[#211B1B] font-semibold'
+                              ? 'text-[#241B1A] font-semibold'
                               : isCompleted
-                                ? 'text-[#642B35] font-medium'
+                                ? 'text-[#C66B4E] font-medium'
                                 : 'text-[#77716C]'
                           }`}
                         >
@@ -181,10 +181,10 @@ export default function HotelBookingPage() {
                   className="space-y-14"
                 >
                   {hasSearched && !showSearchForm ? (
-                    <div className="rounded-2xl bg-white border border-[#B99A62]/35 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#211B1B]">
+                    <div className="rounded-2xl bg-white border border-[#D7B77C]/35 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#241B1A]">
                         <span className="inline-flex items-center gap-2 font-medium">
-                          <Calendar className="w-4 h-4 text-[#B99A62]" aria-hidden="true" />
+                          <Calendar className="w-4 h-4 text-[#D7B77C]" aria-hidden="true" />
                           {formatStayDate(bookingData.checkIn)} –{' '}
                           {formatStayDate(bookingData.checkOut)} (
                           {calculateNights(bookingData.checkIn, bookingData.checkOut)}{' '}
@@ -209,7 +209,7 @@ export default function HotelBookingPage() {
                       <button
                         type="button"
                         onClick={() => setShowSearchForm(true)}
-                        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#642B35] hover:text-[#211B1B] cursor-pointer self-start sm:self-auto"
+                        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#C66B4E] hover:text-[#241B1A] cursor-pointer self-start sm:self-auto"
                       >
                         <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Modify Search</span>
@@ -226,12 +226,12 @@ export default function HotelBookingPage() {
                   {/* Room Results Section */}
                   {hasSearched && (
                     <div ref={resultsRef} className="space-y-8 scroll-mt-24">
-                      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#B99A62]/25">
+                      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#D7B77C]/25">
                         <div>
-                          <p className="text-xs uppercase tracking-[0.26em] text-[#642B35] font-semibold mb-2">
+                          <p className="text-xs uppercase tracking-[0.26em] text-[#C66B4E] font-semibold mb-2">
                             AVAILABLE OPTIONS
                           </p>
-                          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#211B1B]">
+                          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#241B1A]">
                             Select Your Room
                           </h2>
                         </div>
@@ -247,8 +247,8 @@ export default function HotelBookingPage() {
                                 onClick={() => setActiveCategory(cat)}
                                 className={`relative z-10 shrink-0 px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                                   isActive
-                                    ? 'text-[#F5F0E7]'
-                                    : 'text-[#211B1B]/80 hover:text-[#642B35]'
+                                    ? 'text-[#F8F5EF]'
+                                    : 'text-[#241B1A]/80 hover:text-[#C66B4E]'
                                 }`}
                               >
                                 {isActive && (
@@ -259,7 +259,7 @@ export default function HotelBookingPage() {
                                       stiffness: 380,
                                       damping: 30,
                                     }}
-                                    className="absolute inset-0 rounded-full bg-[#211B1B] -z-10"
+                                    className="absolute inset-0 rounded-full bg-[#241B1A] -z-10"
                                   />
                                 )}
                                 {cat}

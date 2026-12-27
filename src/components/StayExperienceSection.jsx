@@ -1,16 +1,25 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import TiltCard from './TiltCard';
 import { SAMPLE_ROOMS } from '../data/hotelData';
 import heritageSculpture from '../assets/images/real/heritage-sculpture.jpg';
 
 export default function StayExperienceSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRef = useRef(null);
   const activeRoom = SAMPLE_ROOMS[activeIndex] || SAMPLE_ROOMS[0];
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const sculptureY = useTransform(scrollYProgress, [0, 1], [24, -24]);
 
   return (
     <section
+      ref={sectionRef}
       id="stay"
       className="bg-[#F8F5EF] text-[#241B1A] py-24 lg:py-36 overflow-hidden"
     >
@@ -120,35 +129,54 @@ export default function StayExperienceSection() {
             </div>
           </div>
 
-          {/* Right: Crossfading Masked Architectural Frame + Overlapping Detail */}
+          {/* Right: 3D Perspective Room Showcase Frame + Overlapping Detail */}
           <div className="lg:col-span-7 relative">
-            <div className="relative overflow-hidden aspect-[4/3] bg-[#241B1A] shadow-2xl">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeRoom.id}
-                  src={activeRoom.images[0].src}
-                  alt={activeRoom.images[0].alt}
-                  initial={{ opacity: 0.3, scale: 1.06 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0.3 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full object-cover"
+            <TiltCard maxTilt={3}>
+              <div className="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-[#241B1A] border border-[#D7B77C]/30 shadow-[0_26px_55px_-28px_rgba(36,27,26,0.55)]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeRoom.id}
+                    src={activeRoom.images[0].src}
+                    alt={activeRoom.images[0].alt}
+                    initial={{ opacity: 0.3, scale: 1.06 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0.3 }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-full h-full object-cover"
+                  />
+                </AnimatePresence>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#241B1A]/80 via-transparent to-transparent"
                 />
-              </AnimatePresence>
-              <div className="absolute bottom-5 left-5 bg-[#241B1A]/80 backdrop-blur-sm px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-[#D7B77C]">
-                {activeRoom.category} Concept
+                <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/15 bg-[#241B1A]/55 px-4 py-3 backdrop-blur-md flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-[0.22em] text-[#D7B77C] font-semibold">
+                      {activeRoom.category} Concept
+                    </span>
+                    <span className="font-serif text-lg sm:text-xl text-white">
+                      {activeRoom.name}
+                    </span>
+                  </div>
+                  <span className="text-[11px] uppercase tracking-[0.16em] text-[#F8F5EF]/85">
+                    Up to {activeRoom.maxGuests} Guests &bull; {activeRoom.bedConfiguration}
+                  </span>
+                </div>
               </div>
-            </div>
+            </TiltCard>
 
             {/* Overlapping Architectural Detail */}
-            <div className="hidden md:block absolute -bottom-10 -left-10 w-44 aspect-[3/4] overflow-hidden border-4 border-[#F8F5EF] shadow-xl">
+            <motion.div
+              style={{ y: sculptureY }}
+              className="hidden md:block absolute -bottom-10 -left-10 w-44 aspect-[3/4] overflow-hidden rounded-2xl border-4 border-[#F8F5EF] shadow-2xl will-change-transform z-10"
+            >
               <img
                 src={heritageSculpture}
                 alt="Carved stone heritage sculpture at Shakti Heritage Inn"
                 loading="lazy"
                 className="w-full h-full object-cover scale-[1.28] origin-[66%_48%]"
               />
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

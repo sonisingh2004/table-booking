@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Leaf, Sparkles } from 'lucide-react';
+import { ArrowRight, Leaf, Search, Sparkles, X } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import PageHero from '../components/PageHero';
 import Footer from '../components/Footer';
@@ -14,11 +14,27 @@ import {
 
 export default function MenuPage() {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [vegOnly, setVegOnly] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const filteredItems = useMemo(() => {
-    if (activeCategory === 'All') return MENU_ITEMS;
-    return MENU_ITEMS.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+    const query = searchQuery.trim().toLowerCase();
+    return MENU_ITEMS.filter((item) => {
+      if (activeCategory !== 'All' && item.category !== activeCategory) {
+        return false;
+      }
+      if (vegOnly && !item.isVegetarian) {
+        return false;
+      }
+      if (query) {
+        return (
+          item.name.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query)
+        );
+      }
+      return true;
+    });
+  }, [activeCategory, vegOnly, searchQuery]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F5EF] text-[#241B1A]">
@@ -78,13 +94,13 @@ export default function MenuPage() {
           </div>
         </section>
 
-        {/* Sticky Horizontal Category Navigation */}
+        {/* Sticky Horizontal Category Navigation + Search & Veg Filter */}
         <div className="sticky top-[60px] sm:top-[64px] z-30 bg-[#F8F5EF]/95 backdrop-blur-md border-b border-[#D7B77C]/35">
-          <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="max-w-7xl mx-auto px-6 lg:px-10 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div
               role="tablist"
               aria-label="Menu Categories"
-              className="relative z-0 flex items-center gap-2 sm:gap-3 overflow-x-auto py-3.5 no-scrollbar"
+              className="relative z-0 flex items-center gap-2 sm:gap-3 overflow-x-auto py-0.5 no-scrollbar"
             >
               {MENU_CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
@@ -117,6 +133,47 @@ export default function MenuPage() {
                 );
               })}
             </div>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <div className="relative flex-1 sm:w-56">
+                <Search
+                  className="w-3.5 h-3.5 text-[#77716C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search dishes..."
+                  aria-label="Search menu dishes"
+                  className="w-full pl-9 pr-8 py-2 rounded-full bg-white/80 border border-[#D7B77C]/40 text-xs text-[#241B1A] placeholder:text-[#77716C] focus:border-[#C66B4E] focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear dish search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#77716C] hover:text-[#241B1A] cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="button"
+                aria-pressed={vegOnly}
+                onClick={() => setVegOnly((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium border transition-colors cursor-pointer shrink-0 ${
+                  vegOnly
+                    ? 'bg-emerald-800 text-white border-emerald-800'
+                    : 'bg-white/80 text-[#241B1A]/80 border-[#D7B77C]/40 hover:border-emerald-700 hover:text-emerald-800'
+                }`}
+              >
+                <Leaf className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Veg Only</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -139,15 +196,42 @@ export default function MenuPage() {
             </div>
 
             <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCategory}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-2"
-              >
-                {filteredItems.map((dish, idx) => (
+              {filteredItems.length === 0 ? (
+                <motion.div
+                  key="empty-menu"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="py-16 text-center bg-white/60 border border-[#D7B77C]/30 rounded-2xl"
+                >
+                  <p className="font-serif text-2xl text-[#241B1A] mb-2">
+                    No matching dishes found
+                  </p>
+                  <p className="text-sm text-[#77716C] mb-6">
+                    Try clearing your search or switching back to all categories.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveCategory('All');
+                      setVegOnly(false);
+                      setSearchQuery('');
+                    }}
+                    className="px-6 py-2.5 rounded-full bg-[#241B1A] text-white text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#C66B4E] transition-colors cursor-pointer"
+                  >
+                    Reset Filters
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={`${activeCategory}-${vegOnly}-${searchQuery}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-2"
+                >
+                  {filteredItems.map((dish, idx) => (
                   <article
                     key={dish.id}
                     className="group py-6 border-b border-[#D7B77C]/35 flex gap-5 items-start"
@@ -199,8 +283,9 @@ export default function MenuPage() {
                       </p>
                     </div>
                   </article>
-                ))}
-              </motion.div>
+                  ))}
+                </motion.div>
+              )}
             </AnimatePresence>
           </div>
         </section>

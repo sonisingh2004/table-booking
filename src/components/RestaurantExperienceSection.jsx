@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import TiltCard from './TiltCard';
 import { SIGNATURE_DISHES } from '../data/homeContent';
 import restaurantMain from '../assets/images/real/restaurant-main.jpg';
 
@@ -84,42 +85,44 @@ export default function RestaurantExperienceSection() {
           {SIGNATURE_DISHES.items.map((dish, idx) => {
             const isPortrait = idx % 2 === 0;
             return (
-              <motion.article
+              <TiltCard
                 key={dish.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, delay: idx * 0.08 }}
-                className={`group flex flex-col ${
-                  idx % 2 === 1 ? 'lg:mt-10' : ''
-                }`}
+                className={idx % 2 === 1 ? 'lg:mt-10' : ''}
               >
-                <div
-                  className={`relative overflow-hidden bg-[#241B1A] mb-5 ${
-                    isPortrait ? 'aspect-[3/4]' : 'aspect-[4/3]'
-                  }`}
+                <motion.article
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.7, delay: idx * 0.08 }}
+                  className="group flex flex-col"
                 >
-                  <img
-                    src={dish.image}
-                    alt={dish.imageAlt}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <span className="absolute top-3.5 left-3.5 font-serif text-2xl text-white/95 drop-shadow">
-                    0{idx + 1}
-                  </span>
-                </div>
+                  <div
+                    className={`relative overflow-hidden bg-[#241B1A] mb-5 shadow-md ${
+                      isPortrait ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                    }`}
+                  >
+                    <img
+                      src={dish.image}
+                      alt={dish.imageAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <span className="absolute top-3.5 left-3.5 font-serif text-2xl text-white/95 drop-shadow">
+                      0{idx + 1}
+                    </span>
+                  </div>
 
-                <span className="text-[10px] uppercase tracking-[0.22em] text-[#C66B4E] font-semibold mb-1.5">
-                  {dish.category}
-                </span>
-                <h4 className="font-serif text-2xl text-[#241B1A] font-medium mb-2 group-hover:text-[#C66B4E] transition-colors">
-                  {dish.name}
-                </h4>
-                <p className="text-sm text-[#77716C] leading-relaxed">
-                  {dish.description}
-                </p>
-              </motion.article>
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-[#C66B4E] font-semibold mb-1.5">
+                    {dish.category}
+                  </span>
+                  <h4 className="font-serif text-2xl text-[#241B1A] font-medium mb-2 group-hover:text-[#C66B4E] transition-colors">
+                    {dish.name}
+                  </h4>
+                  <p className="text-sm text-[#77716C] leading-relaxed">
+                    {dish.description}
+                  </p>
+                </motion.article>
+              </TiltCard>
             );
           })}
         </div>

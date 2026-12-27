@@ -51,7 +51,7 @@ test('formatHotelWhatsAppMessage formats stay details, nights, and optional requ
 
   assert.match(msg, /\*STAY DETAILS\*/);
   assert.match(msg, /\*Total Nights:\* 2 Nights/);
-  assert.match(msg, /\*Selected Room:\* Heritage Classic Room \(Sample\)/);
+  assert.match(msg, /\*Selected Room:\* Heritage Classic Room/);
   assert.match(msg, /\*Full Name:\* Aarav Patel/);
   assert.match(msg, /\*SPECIAL REQUESTS\*\nNone/);
 });

@@ -60,13 +60,13 @@ export default function GuestInformationForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-[#B99A62]/35 p-6 sm:p-8 lg:p-10 space-y-7"
+      className="bg-white border border-[#D7B77C]/35 p-6 sm:p-8 lg:p-10 space-y-7"
     >
-      <div className="border-b border-[#B99A62]/20 pb-4">
-        <p className="text-[11px] uppercase tracking-[0.24em] text-[#642B35] font-semibold">
+      <div className="border-b border-[#D7B77C]/20 pb-4">
+        <p className="text-[11px] uppercase tracking-[0.24em] text-[#C66B4E] font-semibold">
           GUEST INFORMATION
         </p>
-        <h2 className="font-serif text-2xl sm:text-3xl text-[#211B1B] font-medium">
+        <h2 className="font-serif text-2xl sm:text-3xl text-[#241B1A] font-medium">
           Your Contact Details
         </h2>
       </div>
@@ -75,7 +75,7 @@ export default function GuestInformationForm({
         <div>
           <label
             htmlFor="guestName"
-            className="block text-xs uppercase tracking-[0.2em] text-[#642B35] font-semibold mb-2"
+            className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2"
           >
             Full Name *
           </label>
@@ -87,14 +87,14 @@ export default function GuestInformationForm({
             value={data.guestName}
             onChange={(e) => handleFieldChange('guestName', e.target.value)}
             aria-invalid={Boolean(errors.guestName)}
-            className={`w-full px-4 py-3.5 bg-[#F5F0E7]/30 border text-sm text-[#211B1B] focus:outline-none ${
+            className={`w-full px-4 py-3.5 bg-[#F8F5EF]/30 border text-sm text-[#241B1A] focus:outline-none ${
               errors.guestName
-                ? 'border-[#642B35] ring-1 ring-[#642B35]/30'
-                : 'border-[#B99A62]/40 focus:border-[#642B35]'
+                ? 'border-[#C66B4E] ring-1 ring-[#C66B4E]/30'
+                : 'border-[#D7B77C]/40 focus:border-[#C66B4E]'
             }`}
           />
           {errors.guestName && (
-            <p role="alert" className="mt-1.5 text-xs text-[#642B35] font-medium">
+            <p role="alert" className="mt-1.5 text-xs text-[#C66B4E] font-medium">
               {errors.guestName}
             </p>
           )}
@@ -103,7 +103,7 @@ export default function GuestInformationForm({
         <div>
           <label
             htmlFor="hotelEmail"
-            className="block text-xs uppercase tracking-[0.2em] text-[#642B35] font-semibold mb-2"
+            className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2"
           >
             Email Address *
           </label>
@@ -115,14 +115,14 @@ export default function GuestInformationForm({
             value={data.email}
             onChange={(e) => handleFieldChange('email', e.target.value)}
             aria-invalid={Boolean(errors.email)}
-            className={`w-full px-4 py-3.5 bg-[#F5F0E7]/30 border text-sm text-[#211B1B] focus:outline-none ${
+            className={`w-full px-4 py-3.5 bg-[#F8F5EF]/30 border text-sm text-[#241B1A] focus:outline-none ${
               errors.email
-                ? 'border-[#642B35] ring-1 ring-[#642B35]/30'
-                : 'border-[#B99A62]/40 focus:border-[#642B35]'
+                ? 'border-[#C66B4E] ring-1 ring-[#C66B4E]/30'
+                : 'border-[#D7B77C]/40 focus:border-[#C66B4E]'
             }`}
           />
           {errors.email && (
-            <p role="alert" className="mt-1.5 text-xs text-[#642B35] font-medium">
+            <p role="alert" className="mt-1.5 text-xs text-[#C66B4E] font-medium">
               {errors.email}
             </p>
           )}
@@ -131,7 +131,7 @@ export default function GuestInformationForm({
         <div>
           <label
             htmlFor="hotelCountry"
-            className="block text-xs uppercase tracking-[0.2em] text-[#642B35] font-semibold mb-2"
+            className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2"
           >
             Country *
           </label>
@@ -139,7 +139,7 @@ export default function GuestInformationForm({
             id="hotelCountry"
             value={data.country}
             onChange={(e) => handleFieldChange('country', e.target.value)}
-            className="w-full px-4 py-3.5 bg-[#F5F0E7]/30 border border-[#B99A62]/40 text-sm text-[#211B1B] focus:border-[#642B35] focus:outline-none"
+            className="w-full px-4 py-3.5 bg-[#F8F5EF]/30 border border-[#D7B77C]/40 text-sm text-[#241B1A] focus:border-[#C66B4E] focus:outline-none"
           >
             {COUNTRY_OPTIONS.map((c) => (
               <option key={c} value={c}>
@@ -152,7 +152,7 @@ export default function GuestInformationForm({
         <div>
           <label
             htmlFor="hotelMobile"
-            className="block text-xs uppercase tracking-[0.2em] text-[#642B35] font-semibold mb-2"
+            className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2"
           >
             Mobile Number *
           </label>
@@ -166,14 +166,14 @@ export default function GuestInformationForm({
             value={data.mobile}
             onChange={(e) => handleFieldChange('mobile', e.target.value)}
             aria-invalid={Boolean(errors.mobile)}
-            className={`w-full px-4 py-3.5 bg-[#F5F0E7]/30 border text-sm text-[#211B1B] focus:outline-none ${
+            className={`w-full px-4 py-3.5 bg-[#F8F5EF]/30 border text-sm text-[#241B1A] focus:outline-none ${
               errors.mobile
-                ? 'border-[#642B35] ring-1 ring-[#642B35]/30'
-                : 'border-[#B99A62]/40 focus:border-[#642B35]'
+                ? 'border-[#C66B4E] ring-1 ring-[#C66B4E]/30'
+                : 'border-[#D7B77C]/40 focus:border-[#C66B4E]'
             }`}
           />
           {errors.mobile && (
-            <p role="alert" className="mt-1.5 text-xs text-[#642B35] font-medium">
+            <p role="alert" className="mt-1.5 text-xs text-[#C66B4E] font-medium">
               {errors.mobile}
             </p>
           )}
@@ -183,7 +183,7 @@ export default function GuestInformationForm({
       <div>
         <label
           htmlFor="hotelRequests"
-          className="block text-xs uppercase tracking-[0.2em] text-[#642B35] font-semibold mb-2"
+          className="block text-xs uppercase tracking-[0.2em] text-[#C66B4E] font-semibold mb-2"
         >
           Special Requests{' '}
           <span className="text-[#77716C] font-normal">(Optional)</span>
@@ -194,15 +194,15 @@ export default function GuestInformationForm({
           placeholder="Arrival notes, preferences, or special requests..."
           value={data.specialRequests}
           onChange={(e) => handleFieldChange('specialRequests', e.target.value)}
-          className="w-full px-4 py-3 bg-[#F5F0E7]/30 border border-[#B99A62]/40 text-sm text-[#211B1B] focus:border-[#642B35] focus:outline-none resize-y"
+          className="w-full px-4 py-3 bg-[#F8F5EF]/30 border border-[#D7B77C]/40 text-sm text-[#241B1A] focus:border-[#C66B4E] focus:outline-none resize-y"
         />
       </div>
 
-      <div className="pt-4 border-t border-[#B99A62]/20 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="pt-4 border-t border-[#D7B77C]/20 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211B1B]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#211B1B] hover:border-[#642B35] hover:text-[#642B35] transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#241B1A]/30 text-xs uppercase tracking-[0.2em] font-medium text-[#241B1A] hover:border-[#C66B4E] hover:text-[#C66B4E] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
@@ -210,10 +210,10 @@ export default function GuestInformationForm({
 
         <button
           type="submit"
-          className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#211B1B] text-[#F5F0E7] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#642B35] transition-colors cursor-pointer"
+          className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#241B1A] text-[#F8F5EF] text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#C66B4E] transition-colors cursor-pointer"
         >
           <span>Continue to Review</span>
-          <ArrowRight className="w-4 h-4 text-[#B99A62] transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRight className="w-4 h-4 text-[#D7B77C] transition-transform duration-300 group-hover:translate-x-1" />
         </button>
       </div>
     </form>
