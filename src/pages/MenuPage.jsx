@@ -319,10 +319,14 @@ export default function MenuPage() {
               </p>
               <Link
                 to="/reservation"
-                className="group inline-flex items-center gap-3 px-8 py-4 bg-[#B96649] text-white text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#C9A96B] hover:text-[#211914] transition-colors"
+                className="btn-border-shine group relative overflow-hidden inline-flex items-center gap-3 px-8 py-4 bg-[#B96649] text-white text-xs uppercase tracking-[0.22em] font-semibold hover:bg-[#C9A96B] hover:text-[#211914] hover:-translate-y-0.5 transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_28px_-10px_rgba(185,102,73,0.75)]"
               >
-                <span>Reserve a Table</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-btn-shine"
+                />
+                <span className="relative">Reserve a Table</span>
+                <ArrowRight className="relative w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </motion.div>
           </div>

@@ -43,3 +43,89 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes shiny-sweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.animate-shiny-text {
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-sweep var(--shiny-speed, 4.5s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shiny-text {
+    animation: none;
+    background-position: 50% 0;
+  }
+  .btn-border-shine::before,
+  .animate-btn-shine {
+    animation: none;
+  }
+}
+
+@keyframes btn-shine-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.animate-btn-shine {
+  animation: btn-shine-sweep 4.2s ease-in-out infinite;
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-shine-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.btn-border-shine {
+  position: relative;
+}
+
+.btn-border-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 215deg,
+    rgba(255, 255, 255, 0.55) 265deg,
+    #ffffff 310deg,
+    rgba(201, 169, 107, 0.85) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: border-shine-spin 3s linear infinite;
+  pointer-events: none;
+  z-index: 20;
+}

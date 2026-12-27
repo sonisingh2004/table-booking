@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import PageHero from '../components/PageHero';
+import TiltCard from '../components/TiltCard';
 import Footer from '../components/Footer';
 import { RESTAURANT_INFO } from '../data/restaurantInfo';
 import exterior from '../assets/images/real/exterior.jpg';
@@ -115,26 +116,38 @@ export default function ContactPage() {
                 <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-lg">
                   <Link
                     to="/reservation"
-                    className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#B96649] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#211914] transition-colors"
+                    className="btn-border-shine group relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-[#B96649] bg-[#B96649] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#211914] hover:border-[#211914] hover:-translate-y-0.5 transition-all duration-300 ease-out shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
                   >
-                    <span>Reserve a Table</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-btn-shine"
+                    />
+                    <span className="relative">Reserve a Table</span>
+                    <ArrowRight className="relative w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
 
                   <Link
                     to="/hotel-booking"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#211914] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#B96649] transition-colors"
+                    className="btn-border-shine group relative overflow-hidden inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211914] bg-[#211914] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#B96649] hover:border-[#B96649] hover:-translate-y-0.5 transition-all duration-300 ease-out shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
                   >
-                    <span>Book a Room</span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-btn-shine"
+                    />
+                    <span className="relative">Book a Room</span>
                   </Link>
 
                   {phone && (
                     <a
                       href={`tel:${phone}`}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211914]/30 text-xs uppercase tracking-[0.2em] font-semibold text-[#211914] hover:border-[#B96649] hover:text-[#B96649] transition-colors"
+                      className="btn-border-shine relative overflow-hidden inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211914]/30 bg-white/60 backdrop-blur-sm text-xs uppercase tracking-[0.2em] font-semibold text-[#211914] hover:border-[#B96649] hover:text-[#B96649] hover:-translate-y-0.5 transition-all duration-300 ease-out"
                     >
-                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Call Us</span>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#C9A96B]/30 to-transparent animate-btn-shine"
+                      />
+                      <Phone className="relative w-3.5 h-3.5" aria-hidden="true" />
+                      <span className="relative">Call Us</span>
                     </a>
                   )}
 
@@ -143,10 +156,14 @@ export default function ContactPage() {
                       href={mapsDirectionsUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211914]/30 text-xs uppercase tracking-[0.2em] font-semibold text-[#211914] hover:border-[#B96649] hover:text-[#B96649] transition-colors"
+                      className="btn-border-shine relative overflow-hidden inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211914]/30 bg-white/60 backdrop-blur-sm text-xs uppercase tracking-[0.2em] font-semibold text-[#211914] hover:border-[#B96649] hover:text-[#B96649] hover:-translate-y-0.5 transition-all duration-300 ease-out"
                     >
-                      <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Get Directions</span>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#C9A96B]/30 to-transparent animate-btn-shine"
+                      />
+                      <Navigation className="relative w-3.5 h-3.5" aria-hidden="true" />
+                      <span className="relative">Get Directions</span>
                     </a>
                   )}
                 </div>
@@ -160,33 +177,35 @@ export default function ContactPage() {
                 transition={{ duration: 0.75, delay: 0.1 }}
                 className="lg:col-span-5"
               >
-                <div className="bg-[#211914] text-[#F4EDE2] p-8 sm:p-10 border border-[#C9A96B]/35 shadow-[0_12px_36px_rgba(36,27,26,0.08)]">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Clock className="w-5 h-5 text-[#B96649]" aria-hidden="true" />
-                    <p className="text-xs uppercase tracking-[0.24em] text-[#C9A96B] font-medium">
-                      02 — TIMINGS
+                <TiltCard maxTilt={4}>
+                  <div className="btn-border-shine relative overflow-hidden bg-[#211914] text-[#F4EDE2] p-8 sm:p-10 border border-[#C9A96B]/35 shadow-[0_24px_56px_-18px_rgba(33,25,20,0.45),inset_0_1px_0_rgba(255,255,255,0.16)]">
+                    <div className="flex items-center gap-3 mb-4">
+                      <Clock className="w-5 h-5 text-[#B96649]" aria-hidden="true" />
+                      <p className="text-xs uppercase tracking-[0.24em] text-[#C9A96B] font-medium">
+                        02 — TIMINGS
+                      </p>
+                    </div>
+                    <h3 className="font-serif text-3xl sm:text-4xl text-white font-normal mb-6">
+                      Opening Hours
+                    </h3>
+
+                    <dl className="divide-y divide-[#C9A96B]/20">
+                      {hours.map((entry) => (
+                        <div
+                          key={entry.day}
+                          className="py-4 flex items-center justify-between gap-4 text-sm"
+                        >
+                          <dt className="text-[#F4EDE2] font-medium">{entry.day}</dt>
+                          <dd className="text-[#C9A96B]">{entry.time}</dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <p className="mt-6 pt-5 border-t border-[#C9A96B]/20 text-xs text-[#F4EDE2]/65 leading-relaxed">
+                      {hoursNote}
                     </p>
                   </div>
-                  <h3 className="font-serif text-3xl sm:text-4xl text-white font-normal mb-6">
-                    Opening Hours
-                  </h3>
-
-                  <dl className="divide-y divide-[#C9A96B]/20">
-                    {hours.map((entry) => (
-                      <div
-                        key={entry.day}
-                        className="py-4 flex items-center justify-between gap-4 text-sm"
-                      >
-                        <dt className="text-[#F4EDE2] font-medium">{entry.day}</dt>
-                        <dd className="text-[#C9A96B]">{entry.time}</dd>
-                      </div>
-                    ))}
-                  </dl>
-
-                  <p className="mt-6 pt-5 border-t border-[#C9A96B]/20 text-xs text-[#F4EDE2]/65 leading-relaxed">
-                    {hoursNote}
-                  </p>
-                </div>
+                </TiltCard>
               </motion.div>
             </div>
           </div>

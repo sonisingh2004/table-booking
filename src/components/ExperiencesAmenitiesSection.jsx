@@ -21,7 +21,7 @@ export default function ExperiencesAmenitiesSection() {
   return (
     <section
       id="experiences"
-      className="bg-[#F4EDE2] text-[#211914] py-24 lg:py-36 overflow-hidden"
+      className="bg-[#F4EDE2] text-[#211914] pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Top Heading */}
@@ -61,21 +61,21 @@ export default function ExperiencesAmenitiesSection() {
                   : { clipPath: 'inset(0% 100% 0% 0%)', scale: 1.08 }
               }
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative overflow-hidden aspect-[4/3] bg-[#211914] shadow-xl"
+              className="relative overflow-hidden aspect-[4/3] bg-[#F4EDE2] shadow-xl"
             >
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 <motion.img
                   key={activeItem.id}
                   src={activeItem.image}
                   alt={activeItem.imageAlt}
-                  initial={{ opacity: 0.35, scale: 1.05 }}
+                  initial={{ opacity: 0, scale: 1.04 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0.35 }}
+                  exit={{ opacity: 0 }}
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </AnimatePresence>
-              <div className="absolute top-4 left-4 bg-[#211914]/80 backdrop-blur-sm px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#C9A96B]">
+              <div className="absolute top-4 left-4 z-10 bg-[#211914]/80 backdrop-blur-sm px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#C9A96B]">
                 {activeItem.number} — {activeItem.title}
               </div>
             </motion.div>

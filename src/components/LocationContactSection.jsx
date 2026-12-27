@@ -70,26 +70,38 @@ export default function LocationContactSection() {
             <div className="pt-4 flex flex-col sm:flex-row flex-wrap gap-3.5">
               <Link
                 to="/hotel-booking"
-                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#211914] text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#B96649] transition-colors"
+                className="btn-border-shine group relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-[#211914] bg-[#211914] text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#B96649] hover:border-[#B96649] hover:-translate-y-0.5 transition-all duration-300 ease-out shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
               >
-                <BedDouble className="w-4 h-4 text-[#C9A96B] group-hover:text-white" aria-hidden="true" />
-                <span>Hotel Enquiry</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-btn-shine"
+                />
+                <BedDouble className="relative w-4 h-4 text-[#C9A96B] group-hover:text-white transition-colors" aria-hidden="true" />
+                <span className="relative">Hotel Enquiry</span>
               </Link>
 
               <Link
                 to="/reservation"
-                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#B96649] text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#211914] transition-colors"
+                className="btn-border-shine group relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-6 py-3.5 border border-[#B96649] bg-[#B96649] text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#211914] hover:border-[#211914] hover:-translate-y-0.5 transition-all duration-300 ease-out shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
               >
-                <UtensilsCrossed className="w-4 h-4" aria-hidden="true" />
-                <span>Restaurant Enquiry</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-btn-shine"
+                />
+                <UtensilsCrossed className="relative w-4 h-4" aria-hidden="true" />
+                <span className="relative">Restaurant Enquiry</span>
               </Link>
 
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211914]/30 text-xs uppercase tracking-[0.18em] font-semibold text-[#211914] hover:border-[#B96649] hover:text-[#B96649] transition-colors"
+                className="btn-border-shine group relative overflow-hidden inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-[#211914]/35 bg-white/60 backdrop-blur-sm text-xs uppercase tracking-[0.18em] font-semibold text-[#211914] hover:border-[#B96649] hover:text-[#B96649] hover:-translate-y-0.5 transition-all duration-300 ease-out"
               >
-                <span>Contact Page</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#C9A96B]/30 to-transparent animate-btn-shine"
+                />
+                <span className="relative">Contact Page</span>
+                <ArrowRight className="relative w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </motion.div>
@@ -104,7 +116,7 @@ export default function LocationContactSection() {
                   : { clipPath: 'inset(0% 100% 0% 0%)', scale: 1.08 }
               }
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white border border-[#C9A96B]/40 overflow-hidden shadow-md"
+              className="bg-white border border-[#C9A96B]/55 overflow-hidden shadow-[0_24px_50px_-18px_rgba(33,25,20,0.3)]"
             >
               {mapsEmbedUrl ? (
                 <iframe

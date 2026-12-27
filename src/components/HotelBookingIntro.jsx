@@ -40,14 +40,14 @@ export default function HotelBookingIntro() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.7 }}
-        className="max-w-7xl mx-auto px-6 lg:px-10 -mt-8 lg:-mt-12 pb-10 lg:pb-12"
+        className="max-w-7xl mx-auto px-6 lg:px-10 -mt-10 lg:-mt-14 pb-10 lg:pb-14"
       >
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-0 items-end border border-[#C9A96B]/35 bg-[#211914]/85 backdrop-blur-md shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]"
+          className="btn-border-shine relative overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-0 items-end border border-[#C9A96B]/45 bg-gradient-to-r from-[#211914]/85 via-[#2B201A]/80 to-[#211914]/85 backdrop-blur-xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.22)]"
         >
           {/* Check-in */}
-          <div className="lg:col-span-3 p-5 lg:border-r border-[#C9A96B]/20">
+          <div className="lg:col-span-3 p-5 lg:border-r border-[#C9A96B]/20 hover:bg-white/[0.04] transition-colors duration-300">
             <label
               htmlFor="home-checkin"
               className="block text-[10px] uppercase tracking-[0.24em] text-[#C9A96B] font-medium mb-2"
@@ -65,7 +65,7 @@ export default function HotelBookingIntro() {
           </div>
 
           {/* Check-out */}
-          <div className="lg:col-span-3 p-5 lg:border-r border-[#C9A96B]/20">
+          <div className="lg:col-span-3 p-5 lg:border-r border-[#C9A96B]/20 hover:bg-white/[0.04] transition-colors duration-300">
             <label
               htmlFor="home-checkout"
               className="block text-[10px] uppercase tracking-[0.24em] text-[#C9A96B] font-medium mb-2"
@@ -83,7 +83,7 @@ export default function HotelBookingIntro() {
           </div>
 
           {/* Guests */}
-          <div className="lg:col-span-2 p-5 lg:border-r border-[#C9A96B]/20">
+          <div className="lg:col-span-2 p-5 lg:border-r border-[#C9A96B]/20 hover:bg-white/[0.04] transition-colors duration-300">
             <label
               htmlFor="home-guests"
               className="block text-[10px] uppercase tracking-[0.24em] text-[#C9A96B] font-medium mb-2"
@@ -105,7 +105,7 @@ export default function HotelBookingIntro() {
           </div>
 
           {/* Rooms */}
-          <div className="lg:col-span-2 p-5 lg:border-r border-[#C9A96B]/20">
+          <div className="lg:col-span-2 p-5 lg:border-r border-[#C9A96B]/20 hover:bg-white/[0.04] transition-colors duration-300">
             <label
               htmlFor="home-rooms"
               className="block text-[10px] uppercase tracking-[0.24em] text-[#C9A96B] font-medium mb-2"
@@ -130,10 +130,14 @@ export default function HotelBookingIntro() {
           <div className="lg:col-span-2 h-full">
             <button
               type="submit"
-              className="group w-full h-full min-h-[72px] flex items-center justify-center gap-2.5 bg-[#B96649] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#C9A96B] hover:text-[#211914] transition-colors cursor-pointer px-5"
+              className="group relative overflow-hidden w-full h-full min-h-[72px] flex items-center justify-center gap-2.5 bg-[#B96649] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#C9A96B] hover:text-[#211914] transition-colors cursor-pointer px-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
             >
-              <span>Explore Rooms</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-btn-shine"
+              />
+              <span className="relative">Explore Rooms</span>
+              <ArrowRight className="relative w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
         </form>

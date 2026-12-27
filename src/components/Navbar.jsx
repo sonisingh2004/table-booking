@@ -97,9 +97,13 @@ export default function Navbar() {
           <div className="hidden md:flex items-center">
             <Link
               to="/reservation"
-              className="px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-semibold bg-[#C9A96B] text-[#211914] hover:bg-[#B96649] hover:text-white hover:-translate-y-0.5 transition-all duration-300"
+              className="btn-border-shine relative overflow-hidden inline-flex items-center px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-semibold bg-[#E2AE3B] text-[#211914] hover:bg-[#B96649] hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)]"
             >
-              Reserve a Table
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent animate-btn-shine"
+              />
+              <span className="relative">Reserve a Table</span>
             </Link>
           </div>
 

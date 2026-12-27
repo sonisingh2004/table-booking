@@ -72,14 +72,14 @@ export default function TiltCard({
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className="relative h-full will-change-transform"
+        className="group/tilt relative h-full will-change-transform"
       >
         {children}
         {glare && (
           <motion.div
             aria-hidden="true"
             style={{ background: glareBackground }}
-            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100"
           />
         )}
       </motion.div>

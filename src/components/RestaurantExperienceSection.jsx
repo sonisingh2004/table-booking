@@ -5,6 +5,7 @@ import {
   useInView,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
@@ -16,8 +17,14 @@ import restaurantMain from '../assets/images/real/restaurant-main.jpg';
 const LUXURY_EASE = [0.16, 1, 0.3, 1];
 
 export default function RestaurantExperienceSection() {
+  const diningImgRef = useRef(null);
   const gridRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+  const isDiningImgInView = useInView(diningImgRef, {
+    once: true,
+    amount: 0.25,
+    margin: '0px 0px -60px 0px',
+  });
   const isGridInView = useInView(gridRef, {
     once: true,
     amount: 0.15,
@@ -29,13 +36,15 @@ export default function RestaurantExperienceSection() {
     offset: ['start end', 'end start'],
   });
 
-  const oddY = useTransform(scrollYProgress, [0, 1], [24, -24]);
-  const evenY = useTransform(scrollYProgress, [0, 1], [-24, 24]);
+  const rawOddY = useTransform(scrollYProgress, [0, 1], [48, -48]);
+  const rawEvenY = useTransform(scrollYProgress, [0, 1], [-40, 40]);
+  const oddY = useSpring(rawOddY, { stiffness: 120, damping: 24, mass: 0.5 });
+  const evenY = useSpring(rawEvenY, { stiffness: 120, damping: 24, mass: 0.5 });
 
   return (
     <section
       id="restaurant"
-      className="bg-white text-[#211914] py-24 lg:py-36 overflow-hidden border-y border-[#C9A96B]/25"
+      className="bg-white text-[#211914] py-20 lg:py-24 overflow-hidden border-y border-[#C9A96B]/25"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Asymmetric Editorial Dining Intro */}
@@ -61,34 +70,82 @@ export default function RestaurantExperienceSection() {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 to="/menu"
-                className="group inline-flex items-center gap-3 px-7 py-3.5 bg-[#B96649] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#211914] transition-colors duration-300"
+                className="btn-border-shine group relative overflow-hidden inline-flex items-center gap-3 px-7 py-3.5 border border-[#B96649] bg-[#B96649] text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#211914] hover:border-[#211914] hover:-translate-y-0.5 transition-all duration-300 ease-out shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
               >
-                <span>Explore Menu</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-btn-shine"
+                />
+                <span className="relative">Explore Menu</span>
+                <ArrowRight className="relative w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/reservation"
-                className="inline-flex items-center justify-center px-7 py-3.5 border border-[#777B68] text-[#211914] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#777B68] hover:text-white transition-colors duration-300"
+                className="btn-border-shine relative overflow-hidden inline-flex items-center justify-center px-7 py-3.5 border border-[#777B68] bg-transparent text-[#211914] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#777B68] hover:text-white hover:-translate-y-0.5 transition-all duration-300 ease-out"
               >
-                Reserve a Table
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#C9A96B]/30 to-transparent animate-btn-shine"
+                />
+                <span className="relative">Reserve a Table</span>
               </Link>
             </div>
           </div>
 
-          <motion.div
-            initial={{ clipPath: 'inset(6% 0 6% 0)', opacity: 0.7 }}
-            whileInView={{ clipPath: 'inset(0% 0 0% 0)', opacity: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 overflow-hidden aspect-[16/10] shadow-xl"
-          >
-            <img
-              src={restaurantMain}
-              alt="Shakti Swaad Multi-Cuisine Restaurant dining room at Shakti Heritage Inn"
-              loading="lazy"
-              className="w-full h-full object-cover"
+          <div ref={diningImgRef} className="lg:col-span-6 relative">
+            {/* Offset Architectural Gold Frame for 3D Depth */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute -bottom-4 -right-4 w-full h-full border border-[#C9A96B]/45 pointer-events-none"
             />
-          </motion.div>
+            <TiltCard maxTilt={5.5}>
+              <motion.div
+                initial={{ clipPath: 'inset(0% 100% 0% 0%)', scale: 1.12 }}
+                animate={
+                  isDiningImgInView
+                    ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }
+                    : { clipPath: 'inset(0% 100% 0% 0%)', scale: 1.12 }
+                }
+                transition={{ duration: 1.25, ease: LUXURY_EASE }}
+                className="group relative overflow-hidden aspect-[16/10] bg-[#211914] border border-[#C9A96B]/35 shadow-[0_32px_64px_-16px_rgba(33,25,20,0.45),0_12px_28px_-10px_rgba(185,102,73,0.28)]"
+              >
+                <img
+                  src={restaurantMain}
+                  alt="Shakti Swaad Multi-Cuisine Restaurant dining room at Shakti Heritage Inn"
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                {/* Glossy Reflective Sheen */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.14] via-transparent to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]"
+                />
+                {/* Hover-Triggered Diagonal Light Sweep */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-y-8 left-0 w-1/3 -translate-x-[130%] -skew-x-[24deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[380%]"
+                />
+                {/* On-Scroll Diagonal Light Sweep (Preserves skewX alongside x) */}
+                {!shouldReduceMotion && (
+                  <motion.div
+                    aria-hidden="true"
+                    initial={{ x: '-130%', skewX: -24 }}
+                    animate={
+                      isDiningImgInView
+                        ? { x: '380%', skewX: -24 }
+                        : { x: '-130%', skewX: -24 }
+                    }
+                    transition={{
+                      duration: 1.15,
+                      delay: 0.55,
+                      ease: 'easeOut',
+                    }}
+                    className="pointer-events-none absolute -inset-y-8 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+                  />
+                )}
+              </motion.div>
+            </TiltCard>
+          </div>
         </div>
 
         {/* Culinary Showcase Header */}
@@ -129,7 +186,7 @@ export default function RestaurantExperienceSection() {
                 style={{ y: parallaxY }}
                 className={`will-change-transform ${!isOddCard ? 'lg:mt-10' : ''}`}
               >
-                <TiltCard>
+                <TiltCard maxTilt={5.5}>
                   <motion.article
                     initial={{ opacity: 0, y: 40 }}
                     animate={
@@ -145,7 +202,7 @@ export default function RestaurantExperienceSection() {
                     className="group flex flex-col"
                   >
                     <div
-                      className={`relative overflow-hidden bg-[#211914] mb-5 shadow-md ${
+                      className={`relative overflow-hidden bg-[#F4EDE2] mb-5 shadow-[0_14px_30px_-14px_rgba(33,25,20,0.3)] group-hover:-translate-y-1.5 group-hover:shadow-[0_28px_56px_-16px_rgba(33,25,20,0.45),0_12px_28px_-10px_rgba(185,102,73,0.28)] transition-all duration-500 ease-out ${
                         isOddCard ? 'aspect-[3/4]' : 'aspect-[4/3]'
                       }`}
                     >
@@ -153,9 +210,32 @@ export default function RestaurantExperienceSection() {
                         src={dish.image}
                         alt={dish.imageAlt}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                       />
-                      <span className="absolute top-3.5 left-3.5 font-serif text-2xl text-white/95 drop-shadow">
+                      {/* Diagonal Reflective Light Sweep on Hover */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -inset-y-8 left-0 w-1/3 -translate-x-[130%] -skew-x-[24deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[380%]"
+                      />
+                      {/* Staggered Diagonal Light Sweep on Scroll */}
+                      {!shouldReduceMotion && (
+                        <motion.div
+                          aria-hidden="true"
+                          initial={{ x: '-130%', skewX: -24 }}
+                          animate={
+                            isGridInView
+                              ? { x: '380%', skewX: -24 }
+                              : { x: '-130%', skewX: -24 }
+                          }
+                          transition={{
+                            duration: 1.0,
+                            delay: 0.35 + idx * 0.16,
+                            ease: 'easeOut',
+                          }}
+                          className="pointer-events-none absolute -inset-y-8 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                        />
+                      )}
+                      <span className="absolute top-3.5 left-3.5 font-serif text-2xl text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
                         0{idx + 1}
                       </span>
                     </div>
