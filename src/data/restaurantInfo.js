@@ -18,6 +18,12 @@ export const RESTAURANT_INFO = {
     'https://www.google.com/maps/search/?api=1&query=Shakti+Heritage+Inn+Plot+No+2+near+Nidan+Diagnostic+Bapuji+Nagar+Bhubaneswar+Odisha+751009',
   mapsEmbedUrl:
     'https://www.google.com/maps?q=Shakti+Heritage+Inn+Plot+No.2+Bapuji+Nagar+Bhubaneswar+Odisha+751009&output=embed',
+  deliveryPartners: {
+    swiggy:
+      'https://www.swiggy.com/city/bhubaneswar/shakti-heritage-inn-old-bbsr-rest1216095',
+    zomato:
+      'https://www.zomato.com/bhubaneswar/shakti-swaad-bapuji-nagar-bhubaneshwar',
+  },
   socialLinks: [],
   hours: [
     { day: 'Restaurant (Shakti Swaad)', time: '11:00 AM – 10:00 PM (Daily)' },
